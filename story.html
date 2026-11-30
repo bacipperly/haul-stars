@@ -14,11 +14,23 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--space);font:13.5
 #seasonBar{display:flex;gap:3px;margin-top:9px}
 #seasonBar i{width:15px;height:7px;background:#f6ecd622}#seasonBar i.on{background:var(--mustard)}#seasonBar i.now{background:var(--tomato)}
 #hint{position:fixed;left:0;right:var(--P);bottom:18px;text-align:center;color:var(--cream);opacity:.85;pointer-events:none;font-size:13px;letter-spacing:.03em}
-#toast{position:fixed;right:calc(var(--P) + 16px);bottom:16px;z-index:20;width:330px;display:none;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+/* letters: small chips bottom-right. Hover to peek, click to read, right-click to dismiss */
+#toast{position:fixed;right:calc(var(--P) + 16px);bottom:16px;z-index:20;display:none;flex-direction:column;align-items:flex-end;gap:5px;pointer-events:none}
 #toast.on{display:flex}
-.tst{pointer-events:auto;display:flex;gap:10px;align-items:flex-start;width:100%;box-sizing:border-box;background:var(--mustard);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:8px 8px 8px 12px;font-weight:bold;font-size:13px;line-height:1.35}
-.tst span{flex:1}.tst button,.tst-all{flex:none;border:2px solid var(--ink);background:var(--cream);cursor:pointer;font:700 14px/1 'IBM Plex Mono',monospace;width:22px;height:22px;padding:0}.tst button:hover,.tst-all:hover{background:var(--paper)}
-.tst-all{pointer-events:auto;width:auto;height:auto;padding:3px 9px;font:700 11px 'Archivo Narrow',sans-serif;letter-spacing:.14em;box-shadow:2px 2px 0 var(--ink)}
+.lt{all:unset;box-sizing:border-box;pointer-events:auto;position:relative;display:flex;align-items:center;gap:8px;cursor:pointer;max-width:250px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);padding:3px 4px 3px 9px;font:500 12px 'IBM Plex Mono',monospace}
+.lt:hover{background:var(--cream);transform:translateX(-3px)}
+.lt .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lt .sq{width:26px;height:18px;flex:none;border:2px solid var(--ink);background:var(--mustard);display:flex;align-items:center;justify-content:center;font:700 11px/1 'IBM Plex Mono',monospace;color:var(--ink)}
+.lt.bad .sq,.lrow.bad .sq{background:var(--tomato)}.lt.ach{background:var(--ink);color:var(--cream);border-color:var(--mustard)}.lt.ach .sq,.lrow.ach .sq{background:var(--ink);border-color:var(--mustard);color:var(--mustard)}
+.lt .tip{display:none;position:absolute;right:calc(100% + 12px);bottom:-2px;width:290px;white-space:normal;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:8px 11px;font:500 12.5px/1.4 'IBM Plex Mono',monospace;cursor:default}
+.lt:hover .tip{display:block}.lt .tip small{display:block;margin-top:6px;font:600 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.12em;color:#6f6b5f}
+.lt.more{background:transparent;border:2px dashed var(--mustard);box-shadow:none;color:var(--mustard);font:700 11px 'Archivo Narrow',sans-serif;letter-spacing:.14em;padding:4px 10px}.lt.more:hover{background:#f0b43a22}
+.lmsg .kicker{margin-bottom:6px}.lmsg p{font-size:14px;line-height:1.45;margin:4px 0 12px}
+.llist{display:grid;gap:5px;margin:8px 0 12px;max-height:56vh;overflow-y:auto}
+.lrow{display:flex;gap:9px;align-items:flex-start;border:2px solid var(--ink);background:var(--cream);padding:6px 6px 6px 8px;font-size:12.5px;line-height:1.4}.lrow span:not(.sq){flex:1}
+.lrow .sq{width:22px;height:15px;flex:none;border:2px solid var(--ink);background:var(--mustard);margin-top:1px;display:flex;align-items:center;justify-content:center;font:700 10px/1 'IBM Plex Mono',monospace}
+.lrow button{flex:none;width:22px;height:22px;border:2px solid var(--ink);background:var(--paper);cursor:pointer;font:700 13px/1 'IBM Plex Mono',monospace;padding:0}.lrow button:hover{background:var(--mustard)}
+.tach{background:var(--ink);color:var(--cream);border:2px solid var(--mustard);box-shadow:5px 5px 0 var(--tomato);padding:10px 14px;margin:4px 0 12px}
 /* panel = trucker's logbook on paper */
 #panel{position:fixed;right:0;top:0;width:var(--P);height:100%;overflow-y:auto;background:var(--paper);border-left:4px solid var(--ink)}
 #panel header{background:var(--tomato);color:var(--cream);padding:14px 18px 10px;border-bottom:4px solid var(--ink);position:relative;overflow:hidden}
@@ -233,7 +245,6 @@ footer .sp{flex:1}
 #hudBot .hud{position:relative;left:auto;bottom:auto;top:auto;pointer-events:auto}
 #hudCam{padding:9px 11px 10px;width:auto}#hudCam .camctl{margin-top:6px;flex-wrap:nowrap}
 #ach{position:fixed;top:86px;left:50%;transform:translateX(calc(-50% - var(--P)/2));z-index:40;width:min(440px,60vw);background:var(--ink);color:var(--cream);border:2px solid var(--mustard);box-shadow:5px 5px 0 var(--tomato);padding:10px 14px;pointer-events:none;opacity:0;transition:opacity .3s}
-.tst.tach{background:var(--ink);color:var(--cream);border-color:var(--mustard);box-shadow:5px 5px 0 var(--tomato);font-weight:400}
 .tach em{display:block;font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.2em;color:var(--mustard);font-style:normal}.tach b{font:18px/1.2 'Major Mono Display',monospace;text-transform:lowercase;display:block;margin:3px 0}
 .tach p{margin:2px 0 4px;font-size:13px}.tach i{font-size:12px;color:var(--mint);font-style:normal}
 #ach.on{opacity:1}#ach .ak{font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.2em;color:var(--mustard)}#ach b{font:18px/1.2 'Major Mono Display',monospace;text-transform:lowercase;display:block;margin:3px 0}
@@ -1880,7 +1891,7 @@ function achieve(id) {
   G.ach[id] = G.T; const [title, line, reward, bonus] = ACH[id];
   if (bonus && bonus.respect) G.respect += bonus.respect;
   story(`ACHIEVEMENT: ${title}. ${line}`);
-  TOASTS.push({ id: ++toastN, ach: [title, line, reward] }); trimToasts();
+  TOASTS.push({ id: ++toastN, ach: [title, line, reward], day: day() }); trimToasts();
   sfx.ach(); drawToasts(true);
 }
 function watchAchievements() {   // cheap checks, every frame
@@ -2353,27 +2364,60 @@ function updateLive() {
     correct: 'SPACE applies the navigator fix · ESC keeps drifting' };
   document.getElementById('hint').textContent = simSpeed === 0 && (G.mode === 'fly' || G.mode === 'wait') ? 'PAUSED · press P or pick a speed' : (hints[G.mode] || '');
 }
-// Toasts stay put until you dismiss them. Newest at the bottom, four at most.
+// Letters (toasts and achievements): small chips, bottom-right, until you dismiss them.
+// Hover peeks at the full text; click opens it; right-click dismisses. Past six, a "more" chip opens the whole pile.
 let TOASTS = [], toastN = 0;
+const LT_SHOW = 6, LT_KEEP = 60;
+const ltEsc = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const ltBad = t => /fail|not enough|too late|over:|hold full|stolen|cooled|coughed|dnf|did not finish/i.test(t);
 function toast(t) {
-  if (TOASTS.length && TOASTS[TOASTS.length - 1].t === t) return;   // (achievements join this stack too, see achieve)
-  TOASTS.push({ id: ++toastN, t }); trimToasts();
+  if (TOASTS.length && TOASTS[TOASTS.length - 1].t === t) return;
+  TOASTS.push({ id: ++toastN, t, day: G ? day() : 1 }); trimToasts();
   drawToasts(true);
 }
-function trimToasts() {   // five at most; plain toasts make way before achievements do
-  while (TOASTS.length > 5) { const k = TOASTS.findIndex(x => !x.ach); TOASTS.splice(k >= 0 ? k : 0, 1); }
+function trimToasts() {   // plain letters make way before achievements do
+  while (TOASTS.length > LT_KEEP) { const k = TOASTS.findIndex(x => !x.ach); TOASTS.splice(k >= 0 ? k : 0, 1); }
 }
+const ltLabel = x => x.ach ? x.ach[0] : x.t.length > 40 ? x.t.slice(0, 38).replace(/[\s,.:;]+\S*$/, '') + '…' : x.t;
+const ltKind = x => x.ach ? 'ach' : ltBad(x.t) ? 'bad' : '';
+const ltSq = x => x.ach ? '★' : ltBad(x.t) ? '!' : '';
 function drawToasts(fresh) {
-  const el = document.getElementById('toast'), esc = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const el = document.getElementById('toast'), shown = TOASTS.slice(-LT_SHOW), extra = TOASTS.length - shown.length;
   el.className = TOASTS.length ? 'on' : '';
-  el.innerHTML = TOASTS.map(x => x.ach
-    ? `<div class="tst tach"><span><em>NAVIGATOR · ACHIEVEMENT UNLOCKED</em><b>${x.ach[0]}</b><p>${x.ach[1]}</p><i>${x.ach[2]}</i></span><button data-toastx="${x.id}" title="Dismiss">×</button></div>`
-    : `<div class="tst"><span>${esc(x.t)}</span><button data-toastx="${x.id}" title="Dismiss">×</button></div>`).join('') + (TOASTS.length > 1 ? '<button class="tst-all" data-toastx="all">DISMISS ALL</button>' : '');
-  if (fresh && window.gsap) gsap.from('#toast .tst:last-of-type', { x: 40, opacity: 0, duration: 0.3, ease: 'back.out(2)' });
+  el.innerHTML = (extra > 0 ? `<button class="lt more" data-ltall="1">${extra} MORE… SHOW ALL</button>` : '')
+    + shown.map(x => `<button class="lt ${ltKind(x)}" data-lt="${x.id}"><span class="tx">${ltEsc(ltLabel(x))}</span><span class="sq">${ltSq(x)}</span><span class="tip">${x.ach ? `<b>Achievement: ${x.ach[0]}</b><br>${x.ach[1]}` : ltEsc(x.t)}<small>CLICK TO READ · RIGHT-CLICK TO DISMISS</small></span></button>`).join('');
+  if (fresh && window.gsap) gsap.from('#toast .lt:last-child', { x: 50, opacity: 0, duration: 0.3, ease: 'back.out(2)' });
+  const d = document.getElementById('dlg');   // keep the pile view current if it's open
+  if (d && d.className === 'on' && typeof d.innerHTML === 'string' && d.innerHTML.includes('class="llist"')) openLetters();
+}
+function dismissLetter(id) { TOASTS = id === 'all' ? [] : TOASTS.filter(x => x.id !== +id); drawToasts(); }
+function openDlgHtml(html) {
+  const el = document.getElementById('dlg'), fresh = el.className !== 'on'; el.className = 'on';
+  el.innerHTML = `<div class="dlg-in"><button class="dlg-x" data-dlgclose="1" title="Close (Esc)">×</button>${html}</div>`;
+  if (fresh && window.gsap) gsap.from('#dlg .dlg-in', { scale: 0.85, opacity: 0, duration: 0.3, ease: 'back.out(2)' });
+}
+function openLetter(id) {
+  const x = TOASTS.find(y => y.id === +id); if (!x) return;
+  openDlgHtml(`<div class="lmsg">${x.ach
+    ? `<div class="tach"><div class="kicker" style="color:var(--mustard)">NAVIGATOR · ACHIEVEMENT UNLOCKED</div><h2 style="color:var(--cream)">${x.ach[0]}</h2><p>${x.ach[1]}</p><i style="color:var(--mint);font-style:normal">${x.ach[2]}</i></div>`
+    : `<div class="kicker">MESSAGE · DAY ${x.day || day()}</div><p>${ltEsc(x.t)}</p>`}
+    <div class="row"><button class="btn" data-ltx="${x.id}">Dismiss</button><button class="btn ghost" data-dlgclose="1">Keep it</button></div></div>`);
+}
+function openLetters() {
+  if (!TOASTS.length) { closeDlg(); return; }
+  openDlgHtml(`<div class="lmsg"><div class="kicker">ALL MESSAGES · ${TOASTS.length}</div><div class="llist">${TOASTS.slice().reverse().map(x => `<div class="lrow ${ltKind(x)}"><span class="sq">${ltSq(x)}</span><span>${x.ach ? `<b>${x.ach[0]}</b>: ${x.ach[1]}` : `<b>Day ${x.day || '?'}</b> · ${ltEsc(x.t)}`}</span><button data-ltrow="${x.id}" title="Dismiss">×</button></div>`).join('')}</div>
+    <div class="row"><button class="btn hot" data-ltx="all">Dismiss all</button><button class="btn ghost" data-dlgclose="1">Close</button></div></div>`);
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-toastx]'); if (!b) return;
-  TOASTS = b.dataset.toastx === 'all' ? [] : TOASTS.filter(x => x.id !== +b.dataset.toastx); drawToasts();
+  let b;
+  if ((b = e.target.closest('[data-lt]'))) { sfx.click(); openLetter(b.dataset.lt); return; }
+  if ((b = e.target.closest('[data-ltall]'))) { sfx.click(); openLetters(); return; }
+  if ((b = e.target.closest('[data-ltrow]'))) { dismissLetter(b.dataset.ltrow); openLetters(); return; }
+  if ((b = e.target.closest('[data-ltx]'))) { dismissLetter(b.dataset.ltx); closeDlg(); return; }
+});
+document.addEventListener('contextmenu', e => {
+  const b = e.target.closest && e.target.closest('[data-lt]'); if (!b) return;
+  e.preventDefault(); sfx.click(); dismissLetter(b.dataset.lt);
 });
 
 // ============================ SOUND (tiny synth, no files) ============================
@@ -2848,12 +2892,10 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-dev]
 if (typeof location !== 'undefined' && /[?&]dev\b/.test(location.search || '')) setTimeout(() => toggleDev(true), 300);
 
 // ---- detail dialog: favours, races and the heist, in full ----
+
 function openDlg(kind) {
   const body = kind === 'favour' ? favourCard(G.at) : kind === 'race' ? raceCard(G.at) : heistCard(G.at);
-  if (!body) return;
-  const el = document.getElementById('dlg'); el.className = 'on';
-  el.innerHTML = `<div class="dlg-in"><button class="dlg-x" data-dlgclose="1" title="Close (Esc)">×</button>${body}</div>`;
-  if (window.gsap) gsap.from('#dlg .dlg-in', { scale: 0.85, opacity: 0, duration: 0.3, ease: 'back.out(2)' });
+  if (body) openDlgHtml(body);
 }
 function closeDlg() { const el = document.getElementById('dlg'); if (el) { el.className = ''; el.innerHTML = ''; } }
 const dlgOpen = () => document.getElementById('dlg') && document.getElementById('dlg').className === 'on';
