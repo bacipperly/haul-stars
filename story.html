@@ -14,8 +14,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--space);font:13.5
 #seasonBar{display:flex;gap:3px;margin-top:9px}
 #seasonBar i{width:15px;height:7px;background:#f6ecd622}#seasonBar i.on{background:var(--mustard)}#seasonBar i.now{background:var(--tomato)}
 #hint{position:fixed;left:0;right:var(--P);bottom:18px;text-align:center;color:var(--cream);opacity:.85;pointer-events:none;font-size:13px;letter-spacing:.03em}
-#toast{position:fixed;left:50%;bottom:54px;transform:translateX(calc(-50% - var(--P)/2));background:var(--mustard);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:7px 14px;font-weight:bold;max-width:520px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
-#toast.on{opacity:1}
+#toast{position:fixed;right:calc(var(--P) + 16px);top:96px;z-index:20;width:330px;display:none;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+#toast.on{display:flex}
+.tst{pointer-events:auto;display:flex;gap:10px;align-items:flex-start;width:100%;box-sizing:border-box;background:var(--mustard);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:8px 8px 8px 12px;font-weight:bold;font-size:13px;line-height:1.35}
+.tst span{flex:1}.tst button,.tst-all{flex:none;border:2px solid var(--ink);background:var(--cream);cursor:pointer;font:700 14px/1 'IBM Plex Mono',monospace;width:22px;height:22px;padding:0}.tst button:hover,.tst-all:hover{background:var(--paper)}
+.tst-all{pointer-events:auto;width:auto;height:auto;padding:3px 9px;font:700 11px 'Archivo Narrow',sans-serif;letter-spacing:.14em;box-shadow:2px 2px 0 var(--ink)}
 /* panel = trucker's logbook on paper */
 #panel{position:fixed;right:0;top:0;width:var(--P);height:100%;overflow-y:auto;background:var(--paper);border-left:4px solid var(--ink)}
 #panel header{background:var(--tomato);color:var(--cream);padding:14px 18px 10px;border-bottom:4px solid var(--ink);position:relative;overflow:hidden}
@@ -206,8 +209,8 @@ footer .sp{flex:1}
 .chipbtn{padding:3px 9px;font-size:12.5px;box-shadow:2px 2px 0 var(--ink)}.chipbtn.on{background:var(--ink);color:var(--cream)}
 .bias{font-size:12px;margin:5px 0 0 58px;color:#5b5850;font-style:italic}
 /* top bar: each piece of status in its own slot */
-#hudTop{position:fixed;left:16px;right:calc(var(--P) + 16px);top:12px;z-index:6;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
-.tb{pointer-events:auto;display:flex;gap:8px;align-items:center;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:6px 10px 6px 7px;min-height:44px}
+#hudTop{position:fixed;left:16px;right:calc(var(--P) + 16px);top:12px;z-index:6;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;pointer-events:none}
+.tb{pointer-events:auto;display:flex;gap:8px;align-items:flex-start;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:6px 10px 6px 7px;min-height:44px}
 .tb .hi{width:30px;height:30px;flex:none;border:2px solid var(--ink);border-radius:50%;background:var(--paper2);display:flex;align-items:center;justify-content:center}
 .tb .hi svg{width:20px;height:20px}
 .tl{font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.14em;color:var(--tomato);white-space:nowrap}
@@ -216,9 +219,17 @@ footer .sp{flex:1}
 .tb .status{margin-top:2px;font-size:12px;white-space:nowrap}
 .tb-ship .bar{grid-template-columns:34px 92px 34px;margin:1px 0;font-size:10.5px}.tb-ship .track{height:9px}
 .tb-points .race{gap:2px 8px;min-width:170px}.tb-points .race b{font-size:13.5px}.tb-points .race .nm{font-size:10.5px}
-.tb-status .bar{grid-template-columns:34px 92px 34px;margin:1px 0;font-size:10.5px}.tb-status .track{height:9px}.tb-status .status{margin:2px 0 3px}
+.tb-status .status{margin:3px 0 5px}.tl .shipnm{color:var(--ink);letter-spacing:.1em}
+.gauge{display:grid;grid-template-columns:36px 150px 38px auto;gap:8px;align-items:center;margin:4px 0;font:700 11px 'Archivo Narrow',sans-serif;letter-spacing:.12em}
+.gauge .track{height:16px;border-width:2px}.gauge #fuelTxt,.gauge #hullTxt{font:500 13px 'IBM Plex Mono',monospace;letter-spacing:0}
+.gsv{font:700 11px 'Archivo Narrow',sans-serif;letter-spacing:.1em;padding:3px 8px;border:2px solid var(--ink);background:var(--mint);box-shadow:2px 2px 0 var(--ink);cursor:pointer;white-space:nowrap}
+.gsv:hover{background:var(--mustard)}.gsv:disabled{opacity:.45;cursor:default;background:var(--paper2)}
+.gsv.none{background:none;border:0;box-shadow:none;color:#6f6b5f;cursor:default;padding:3px 0;font-weight:600}
 .holdcol{cursor:pointer;border-left:2px dashed #1d1b2244;padding-left:10px;margin-left:4px}.holdcol .hicons{display:flex;flex-wrap:wrap;gap:3px;max-width:96px}.holdcol .hicons i{width:20px;height:20px}
 #hudBL .pred{font-size:11.5px}
+#hudBot{position:fixed;left:16px;bottom:16px;z-index:5;display:flex;gap:10px;align-items:flex-start;pointer-events:none}
+#hudBot .hud{position:relative;left:auto;bottom:auto;top:auto;pointer-events:auto}
+#hudCam{padding:9px 11px 10px;width:auto}#hudCam .camctl{margin-top:6px;flex-wrap:nowrap}
 #ach{position:fixed;top:86px;left:50%;transform:translateX(calc(-50% - var(--P)/2));z-index:40;width:min(440px,60vw);background:var(--ink);color:var(--cream);border:2px solid var(--mustard);box-shadow:5px 5px 0 var(--tomato);padding:10px 14px;pointer-events:none;opacity:0;transition:opacity .3s}
 #ach.on{opacity:1}#ach .ak{font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.2em;color:var(--mustard)}#ach b{font:18px/1.2 'Major Mono Display',monospace;text-transform:lowercase;display:block;margin:3px 0}
 #ach p{margin:2px 0 4px;font-size:13px}#ach i{font-size:12px;color:var(--mint);font-style:normal}
@@ -250,14 +261,17 @@ footer .sp{flex:1}
 .avs{position:absolute;display:flex;gap:6px;align-items:flex-end;transform:translate(-20px,-100%)}
 .avs .av{margin-bottom:calc(var(--k) * 7px)}   /* a little rising fan */
 .av .dot{position:absolute;right:1px;top:1px;width:9px;height:9px;border-radius:50%;background:var(--tomato);border:1.5px solid var(--cream)}
-.wb.ac{width:340px;max-width:340px;max-height:calc(100vh - 210px);overflow-y:auto;scrollbar-width:thin}
+.wb.ac{width:340px;max-width:340px}
 .wb .ln{margin-top:2px}.wb .moodl{font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:0;color:#5b5850;text-transform:none}
 .wb .acts{border-top:2px dashed #1d1b2244;margin-top:9px;padding-top:4px}.wb .acts .svc{gap:7px;margin-top:6px}.wb .acts .btn{font-size:13px}
 .wb .acts .heistcard,.wb .acts .racecard,.wb .acts .favour{margin:9px 0 3px}.wb .acts h2{font-size:15px}
 .av.sm{position:relative}.av.sm .dot{width:7px;height:7px;right:-1px;top:-1px}
 .note.talk{background:var(--cream);border:2px dashed var(--ink);padding:6px 9px;margin:12px 0 0}
-/* bubble: the header stays put while the contents scroll */
-.wb.ac .who2{position:sticky;top:-7px;z-index:2;margin:-7px -11px 6px;padding:7px 11px 7px;background:var(--cream);border-bottom:2px dashed #1d1b2233;border-radius:12px 12px 0 0}
+/* bubble: a row of portrait tabs, always in the same order */
+.btabs{display:flex;gap:7px;align-items:center;margin:2px 0 7px;padding-bottom:8px;border-bottom:2px dashed #1d1b2233}.btabs .sp{flex:1}
+.btabs .av{width:34px;height:34px;box-shadow:1px 1px 0 var(--ink);opacity:.6;filter:saturate(.6)}
+.btabs .av:hover{opacity:1;filter:none}.btabs .av.on{opacity:1;filter:none;box-shadow:0 0 0 2px var(--cream),0 0 0 4px var(--tomato);transform:none}
+.btabs .av .dot{width:9px;height:9px}
 .arows{display:grid;gap:6px;margin-top:8px}
 .arow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:baseline;cursor:pointer;border:2px solid var(--ink);background:var(--paper);padding:6px 9px;box-shadow:2px 2px 0 var(--ink)}
 .arow:hover{background:var(--mustard)}.arow span{font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.14em;color:var(--tomato)}
@@ -281,7 +295,7 @@ footer .sp{flex:1}
 </style></head><body>
 <canvas id="map"></canvas>
 <div id="bubbles"></div>
-<div id="hudTop"></div><div id="ach"></div><div id="dlg"></div><div id="navsay"></div><div id="hudBL" class="hud"></div>
+<div id="hudTop"></div><div id="ach"></div><div id="dlg"></div><div id="navsay"></div><div id="hudBot"><div id="hudBL" class="hud"></div><div id="hudCam" class="hud"></div></div>
 <div id="splash" class="gone"><div class="burst"></div><div class="splash-in">
   <div class="kick">A TRUCKING SEASON IN THE OUTER ORBITS</div>
   <div class="ttl"></div>
@@ -1628,7 +1642,7 @@ function placeCard() {   // set the broadcast beside the ship (or the dock), nev
   const p = proj(encAnchor[0], encAnchor[1]), w = card.offsetWidth || 470, h = card.offsetHeight || 520;
   let x = p[0] + 60; if (x + w > mapW - 16) x = p[0] - 60 - w;
   x = clamp(x, 16, mapW - w - 16); let y = clamp(p[1] - h / 2, 92, innerHeight - h - 16);
-  const con = document.getElementById('hudBL').getBoundingClientRect();   // never sit on top of the console
+  const con = document.getElementById('hudBot').getBoundingClientRect();   // never sit on top of the console
   if (x < con.right + 12 && y + h > con.top - 12) { if (con.top - h - 12 >= 92) y = con.top - h - 12; else x = Math.min(con.right + 12, mapW - w - 16); }
   card.style.left = x + 'px'; card.style.top = y + 'px';
 }
@@ -2175,12 +2189,27 @@ const HI = (() => {
 })();
 // The top bar: everything about you and your rig, each in its own labelled slot.
 // The bottom-left console keeps the season clock, speed, sound and camera.
+// Refuel and repair right from the ship slot while docked.
+function hudSvc(kind) {
+  if (!(G.mode === 'docked' || G.mode === 'countdown') || G.at < 0 || G.ship) return '';
+  const st = STN[G.at], lock = G.mode !== 'docked';
+  if (kind === 'fuel') {
+    if (!st.fuel) return '<span class="gsv none">no pump</span>';
+    if (G.fuel >= tankMax()) return '<span class="gsv none">full</span>';
+    const fp = fuelPrice(), c = Math.ceil((tankMax() - G.fuel) * fp);
+    return `<button class="gsv" data-act="refuel" title="${fp} cr per unit" ${G.money < fp || lock ? 'disabled' : ''}>REFUEL · ${c} cr</button>`;
+  }
+  if (!st.fix) return '<span class="gsv none">no shop</span>';
+  if (G.hull >= 100) return '<span class="gsv none">mint</span>';
+  const c = Math.ceil((100 - G.hull) * st.fix);
+  return `<button class="gsv" data-act="repair" ${G.money < st.fix || lock ? 'disabled' : ''}>REPAIR · ${c} cr</button>`;
+}
 function renderHud() {
   const c = G.cargo, p = G.passenger, rk = rankOf(G.respect);
   document.getElementById('hudTop').innerHTML = `
-    <div class="tb tb-status"><span class="hi">${HI.status}</span><div><div class="tl">${RIG.name.toUpperCase()}</div><div class="status" id="status">${statusHtml()}</div>
-      <div class="bar">FUEL<div class="track"><div class="fill fuel" id="fuelFill"></div></div><span id="fuelTxt"></span></div>
-      <div class="bar">HULL<div class="track"><div class="fill hull" id="hullFill"></div></div><span id="hullTxt"></span></div></div></div>
+    <div class="tb tb-status"><span class="hi">${HI.status}</span><div><div class="tl">YOUR SHIP: <b class="shipnm">${RIG.name.toUpperCase()}</b></div><div class="status" id="status">${statusHtml()}</div>
+      <div class="gauge"><span>FUEL</span><div class="track"><div class="fill fuel" id="fuelFill"></div></div><span id="fuelTxt"></span>${hudSvc('fuel')}</div>
+      <div class="gauge"><span>HULL</span><div class="track"><div class="fill hull" id="hullFill"></div></div><span id="hullTxt"></span>${hudSvc('hull')}</div></div></div>
     <div class="tb tb-credits"><span class="hi">${HI.credits}</span><div><div class="tl">CREDITS</div><div class="big" id="money"></div></div></div>
     <div class="tb tb-respect" title="Season points = credits + 15 × respect"><span class="hi">${HI.respect}</span><div><div class="tl">RESPECT</div><div class="big"><span id="resp"></span> <small>${rk.name}</small></div>${rk.next ? `<div class="tv2">${rk.next[1]} at ${rk.next[0]}</div>` : ''}</div></div>
     <div class="tb tb-cargo"><span class="hi">${HI.cargo}</span><div><div class="tl">CARGO</div>${c ? `<div class="tv1"><b>${c.name}</b>${c.shady ? '<span class="tag shady">SHADY</span>' : ''}</div><div class="tv2">to ${STN[c.to].short} · ${c.pay} cr · <span id="due"></span></div>` : '<div class="tv1">Empty</div><div class="tv2">Take a job at a dock</div>'}${p ? `<div class="tv2">+ ${p.name}${p.known ? ' <span class="neg">WANTED</span>' : ''}</div>` : ''}</div>
@@ -2192,8 +2221,10 @@ function renderHud() {
     <div class="con-top"><div><div class="lbl">SEASON ONE</div><div class="dayrow"><span class="disp" id="dayTxt"></span><small>OF ${CONFIG.seasonDays}</small><span class="clock" id="clock"></span></div></div></div>
     <div id="seasonBar">${'<i></i>'.repeat(CONFIG.seasonDays)}</div>
     <div class="ctl">${[[0, '❚❚'], [1, '1x'], [2, '2x'], [4, '4x']].map(([s, l]) => `<button class="btn ${s === simSpeed ? 'on' : ''}" data-act="speed" data-arg="${s}" title="${s ? 'Key ' + s : 'Key P'}">${l}</button>`).join('')}<span class="sp"></span><button class="btn" data-act="honk" title="Key H">honk</button><button class="btn ${SND.on ? '' : 'on'}" data-act="mute">${SND.on ? 'sound' : 'muted'}</button></div>
-    <div class="pred">Navigator knows <b>${LANE_ORDER.filter(laneOpen).length} of 4</b> lanes${burnErr() > 0.01 ? ' · <span class="neg">hull wobble</span>' : ''}</div>
-    <div class="sec camctl"><span class="lbl" style="margin:0 4px 0 0">CAMERA</span>${[['ship', 'Ship', 'F'], ['system', 'Sun', 'C']].map(([m, l, k]) => `<button class="btn ${cam.mode === m ? 'on' : ''}" data-cam="${m}" title="Key ${k}">${l}</button>`).join('')}${MAIN.map(i => `<button class="btn ${cam.mode === 'dock' && cam.dock === i ? 'on' : ''}" data-cam="dock" data-arg="${i}">${STN[i].short.replace('the ', '')}</button>`).join('')}<button class="btn" data-cam="rotL" title="Key Q">⟲</button><button class="btn" data-cam="rotR" title="Key E">⟳</button><button class="btn" data-cam="out" title="Key −">−</button><button class="btn" data-cam="in" title="Key +">+</button></div>`;
+    <div class="pred">Navigator knows <b>${LANE_ORDER.filter(laneOpen).length} of 4</b> lanes${burnErr() > 0.01 ? ' · <span class="neg">hull wobble</span>' : ''}</div>`;
+  document.getElementById('hudCam').innerHTML = `<div class="lbl">CAMERA</div>
+    <div class="camctl">${[['ship', 'Ship', 'F'], ['system', 'Sun', 'C']].map(([m, l, k]) => `<button class="btn ${cam.mode === m ? 'on' : ''}" data-cam="${m}" title="Key ${k}">${l}</button>`).join('')}<button class="btn" data-cam="rotL" title="Key Q">⟲</button><button class="btn" data-cam="rotR" title="Key E">⟳</button><button class="btn" data-cam="out" title="Key −">−</button><button class="btn" data-cam="in" title="Key +">+</button></div>
+    <div class="camctl">${MAIN.map(i => `<button class="btn ${cam.mode === 'dock' && cam.dock === i ? 'on' : ''}" data-cam="dock" data-arg="${i}">${STN[i].short.replace('the ', '')}</button>`).join('')}</div>`;
 }
 function holdHtml() {
   const docked = G.mode === 'docked' && G.at >= 0, who = docked ? STN[G.at].who : null;
@@ -2315,7 +2346,24 @@ function updateLive() {
     correct: 'SPACE applies the navigator fix · ESC keeps drifting' };
   document.getElementById('hint').textContent = simSpeed === 0 && (G.mode === 'fly' || G.mode === 'wait') ? 'PAUSED · press P or pick a speed' : (hints[G.mode] || '');
 }
-function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 3200); }
+// Toasts stay put until you dismiss them. Newest at the bottom, four at most.
+let TOASTS = [], toastN = 0;
+function toast(t) {
+  if (TOASTS.length && TOASTS[TOASTS.length - 1].t === t) return;
+  TOASTS.push({ id: ++toastN, t }); if (TOASTS.length > 4) TOASTS.shift();
+  drawToasts(true);
+}
+function drawToasts(fresh) {
+  const el = document.getElementById('toast'), esc = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  el.className = TOASTS.length ? 'on' : '';
+  el.innerHTML = TOASTS.map(x => `<div class="tst"><span>${esc(x.t)}</span><button data-toastx="${x.id}" title="Dismiss">×</button></div>`).join('') + (TOASTS.length > 1 ? '<button class="tst-all" data-toastx="all">DISMISS ALL</button>' : '');
+  try { el.style.top = (document.getElementById('hudTop').getBoundingClientRect().bottom + 12) + 'px'; } catch (e) { }
+  if (fresh && window.gsap) gsap.from('#toast .tst:last-of-type', { x: 40, opacity: 0, duration: 0.3, ease: 'back.out(2)' });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-toastx]'); if (!b) return;
+  TOASTS = b.dataset.toastx === 'all' ? [] : TOASTS.filter(x => x.id !== +b.dataset.toastx); drawToasts();
+});
 
 // ============================ SOUND (tiny synth, no files) ============================
 const SND = { on: true, ctx: null, buf: null };
@@ -2763,6 +2811,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-dlgclose]') || e.target.id === 'dlg') { closeDlg(); return; }
 });
 let bubbleKey = '', bubbleGen = 0;
+function hudBottom() { try { const b = document.getElementById('hudTop').getBoundingClientRect().bottom; return b > 0 ? b : 84; } catch (e) { return 84; } }
 function updateBubbles() {
   const show = (G.mode === 'docked' || G.mode === 'countdown') && G.at >= 0 && G.greeting && modal.className === 'hidden';
   if (!show) { if (bubbleKey) { bubbleLayer.innerHTML = ''; bubbleKey = ''; } return; }
@@ -2778,13 +2827,14 @@ function updateBubbles() {
       const x = ppl.find(y => y.key === BUB.who);
       if (x.key === 'owner') BUB.seen = G.at + '|' + G.greeting;
       const acts = actionsFor(x, G.at), mood2 = x.key === 'owner' && G.rel[x.face] != null ? `<div class="moodl">${mood(G.rel[x.face])} ${meter(G.rel[x.face])}</div>` : '';
-      bubbleLayer.innerHTML = `<div class="wb ac" id="wb"><div class="who2"><span class="mini">${portrait(x.face)}</span><span class="nm2">${x.name.toUpperCase()}${mood2}</span>${ppl.length > 1 ? `<span class="swap">${ppl.filter(y => y.key !== x.key).map(y => `<button class="av sm" data-bub="open" data-arg="${y.key}" title="${y.name}">${portrait(y.face)}${hasBusiness(y, G.at) ? '<i class="dot"></i>' : ''}</button>`).join('')}</span>` : ''}<button class="bmin" data-bub="min" title="Minimize">−</button></div><div class="ln">${x.line}</div>${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
+      const tabs = ppl.map(y => `<button class="av ${y.key === x.key ? 'on' : ''}" data-bub="open" data-arg="${y.key}" title="${y.name}">${portrait(y.face)}${y.key !== x.key && hasBusiness(y, G.at) ? '<i class="dot"></i>' : ''}</button>`).join('');
+      bubbleLayer.innerHTML = `<div class="wb ac" id="wb"><div class="btabs">${tabs}<span class="sp"></span><button class="bmin" data-bub="min" title="Minimize">−</button></div><div class="who2"><span class="nm2">${x.name.toUpperCase()}${mood2}</span></div><div class="ln">${x.line}</div>${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
       if (window.gsap && first) gsap.from('#wb', { scale: 0.6, opacity: 0, duration: 0.45, ease: 'back.out(2)', transformOrigin: '20px 100%' });
       else { const w = document.querySelector('#wb.ac'); if (w) w.scrollTop = keepScroll; }
     }
   }
   const q = stationPos(G.at, G.T), c = proj(q[0], q[1], 22), el = document.getElementById('wb');
-  el.style.left = clamp(c[0] + 8, 30, mapW - 300) + 'px'; el.style.top = Math.max(c[1] - 26 * BS(), el.offsetHeight + 96) + 'px';
+  el.style.left = clamp(c[0] + 8, 30, mapW - 300) + 'px'; el.style.top = Math.max(c[1] - 26 * BS(), el.offsetHeight + hudBottom() + 14) + 'px';
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-bub]'); if (!b) return;
