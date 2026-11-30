@@ -256,6 +256,18 @@ footer .sp{flex:1}
 .wb .acts .heistcard,.wb .acts .racecard,.wb .acts .favour{margin:9px 0 3px}.wb .acts h2{font-size:15px}
 .av.sm{position:relative}.av.sm .dot{width:7px;height:7px;right:-1px;top:-1px}
 .note.talk{background:var(--cream);border:2px dashed var(--ink);padding:6px 9px;margin:12px 0 0}
+/* bubble: the header stays put while the contents scroll */
+.wb.ac .who2{position:sticky;top:-7px;z-index:2;margin:-7px -11px 6px;padding:7px 11px 7px;background:var(--cream);border-bottom:2px dashed #1d1b2233;border-radius:12px 12px 0 0}
+.arows{display:grid;gap:6px;margin-top:8px}
+.arow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:baseline;cursor:pointer;border:2px solid var(--ink);background:var(--paper);padding:6px 9px;box-shadow:2px 2px 0 var(--ink)}
+.arow:hover{background:var(--mustard)}.arow span{font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.14em;color:var(--tomato)}
+.arow b{font:700 13px 'Archivo Narrow',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.arow i{font:400 11px 'IBM Plex Mono',monospace;font-style:normal;color:#5b5850}
+/* detail dialog */
+#dlg{position:fixed;left:0;top:0;bottom:0;right:var(--P);z-index:60;display:none;align-items:center;justify-content:center;background:#13141daa}
+#dlg.on{display:flex}
+.dlg-in{position:relative;width:min(440px,92%);max-height:84vh;overflow-y:auto;background:var(--paper);border:3px solid var(--ink);box-shadow:9px 9px 0 var(--tomato);padding:10px 16px 16px}
+.dlg-in .favour,.dlg-in .racecard,.dlg-in .heistcard{margin:8px 0}
+.dlg-x{position:absolute;right:8px;top:6px;width:26px;height:26px;border:2px solid var(--ink);background:var(--cream);font:700 16px/1 'IBM Plex Mono',monospace;cursor:pointer;z-index:2}.dlg-x:hover{background:var(--mustard)}
 /* splash */
 #splash{position:fixed;inset:0;z-index:100;background:#13141d;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #splash.gone{display:none}
@@ -269,7 +281,7 @@ footer .sp{flex:1}
 </style></head><body>
 <canvas id="map"></canvas>
 <div id="bubbles"></div>
-<div id="hudTop"></div><div id="ach"></div><div id="navsay"></div><div id="hudBL" class="hud"></div>
+<div id="hudTop"></div><div id="ach"></div><div id="dlg"></div><div id="navsay"></div><div id="hudBL" class="hud"></div>
 <div id="splash" class="gone"><div class="burst"></div><div class="splash-in">
   <div class="kick">A TRUCKING SEASON IN THE OUTER ORBITS</div>
   <div class="ttl"></div>
@@ -917,6 +929,7 @@ function finishSearch(hits) {
 const navTarget = () => G.target != null ? G.target : G.cargo ? G.cargo.to : null;
 function launch() {
   if (G.mode !== 'docked') return;
+  closeDlg();
   if (G.sel && G.routes) {
     const r = G.routes[G.sel]; if (r.dv > G.fuel) { toast('Not enough fuel for that route. The navigator suggests walking. It is joking. You would die.'); return; }
     G.route = r; G.lane = G.sel; G.target = r.target;
@@ -2260,7 +2273,7 @@ function renderPanel() {
 document.addEventListener('click', e => {
   if (SND.ctx && SND.ctx.state === 'suspended') SND.ctx.resume();
   const b = e.target.closest('[data-act]');
-  if (b && !b.disabled && !b.closest('#card')) { sfx.click(); act(b.dataset.act, b.dataset.arg); return; }
+  if (b && !b.disabled && !b.closest('#card')) { const inDlg = !!b.closest('#dlg'); sfx.click(); act(b.dataset.act, b.dataset.arg); if (inDlg) closeDlg(); return; }
   const c = e.target.closest('[data-cam]');
   if (c) { sfx.click(); camAct(c.dataset.cam, c.dataset.arg); }
 });
@@ -2724,12 +2737,31 @@ function actionsFor(x, i) {   // what you can do with this person, right here in
         <button class="btn" data-act="upgrade" ${G.up[u.id] || !u.req() || G.money < u.cost || lock ? 'disabled' : ''}>${u.name}<small>${G.up[u.id] ? 'owned' : !u.req() ? u.why : `${u.cost} cr · unlocks ${LANES[u.lane].name}`}</small></button></div>`;
       if (G.passenger && i === 1) h += `<div class="row" style="margin-top:6px"><button class="btn" data-act="turnin" ${lock}>Turn in ${G.passenger.name}<small>${G.passenger.known ? '60 cr bounty, if the rumors are true' : 'on a hunch'}</small></button></div>`;
     }
-    h += heistCard(i) + raceCard(i) + favourCard(i);
+    const rows = [], H = G.heist, F = missionOffer(i), R = raceToday(i);
+    if (heistCard(i)) rows.push(['heist', 'THE BIG SCORE', !H ? 'A proposition' : H.stage === 'recruit' && heistReady() && i === CASINO ? 'Run the job' : 'Recruit for the crew']);
+    if (G.race) rows.push(['race', 'RACING', G.race.def.name]); else if (R) rows.push(['race', 'RACE DAY', R.name]);
+    if (F) rows.push(['favour', 'A FAVOUR', F.title]);
+    if (rows.length) h += `<div class="arows">${rows.map(([k, kick, title]) => `<button class="arow" data-dlg="${k}"><span>${kick}</span><b>${title}</b><i>details ›</i></button>`).join('')}</div>`;
+    else { const q = raceCard(i); if (q) h += q; }   // just the race calendar line
   }
   if (x.key === 'sprocket') h += garageHtml().replace(/<h3>[^<]*<\/h3>/, '');
   return h;
 }
 const hasBusiness = (x, i) => x.key === 'owner' ? !!(favourCard(i) || heistCard(i) || raceToday(i)) : x.key === 'sprocket';
+// ---- detail dialog: favours, races and the heist, in full ----
+function openDlg(kind) {
+  const body = kind === 'favour' ? favourCard(G.at) : kind === 'race' ? raceCard(G.at) : heistCard(G.at);
+  if (!body) return;
+  const el = document.getElementById('dlg'); el.className = 'on';
+  el.innerHTML = `<div class="dlg-in"><button class="dlg-x" data-dlgclose="1" title="Close (Esc)">×</button>${body}</div>`;
+  if (window.gsap) gsap.from('#dlg .dlg-in', { scale: 0.85, opacity: 0, duration: 0.3, ease: 'back.out(2)' });
+}
+function closeDlg() { const el = document.getElementById('dlg'); if (el) { el.className = ''; el.innerHTML = ''; } }
+const dlgOpen = () => document.getElementById('dlg') && document.getElementById('dlg').className === 'on';
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-dlg]'); if (o) { sfx.click(); openDlg(o.dataset.dlg); return; }
+  if (e.target.closest('[data-dlgclose]') || e.target.id === 'dlg') { closeDlg(); return; }
+});
 let bubbleKey = '', bubbleGen = 0;
 function updateBubbles() {
   const show = (G.mode === 'docked' || G.mode === 'countdown') && G.at >= 0 && G.greeting && modal.className === 'hidden';
@@ -2829,6 +2861,7 @@ addEventListener('mouseup', () => { pan = null; });
 cv.addEventListener('wheel', e => { e.preventDefault(); cam.zoomMul = clamp(cam.zoomMul * Math.exp(-e.deltaY * 0.0015), 0.35, 4); }, { passive: false });
 function setSpeed(s) { if (s > 0) lastSpeed = s; simSpeed = s; renderHud(); updateLive(); }
 addEventListener('keydown', e => {
+  if (dlgOpen()) { if (e.key === 'Escape') closeDlg(); if (e.code === 'Space') e.preventDefault(); return; }
   if (G.mode === 'encounter' || G.mode === 'over' || !document.getElementById('splash').className.includes('gone')) return;
   const k = e.key.toLowerCase();
   if (e.code === 'Space') { e.preventDefault();
