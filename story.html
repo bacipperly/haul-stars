@@ -216,7 +216,8 @@ footer .sp{flex:1}
 .tb .status{margin-top:2px;font-size:12px;white-space:nowrap}
 .tb-ship .bar{grid-template-columns:34px 92px 34px;margin:1px 0;font-size:10.5px}.tb-ship .track{height:9px}
 .tb-points .race{gap:2px 8px;min-width:170px}.tb-points .race b{font-size:13.5px}.tb-points .race .nm{font-size:10.5px}
-.tb-hold{cursor:pointer}.tb-hold .hicons i{width:20px;height:20px}
+.tb-status .bar{grid-template-columns:34px 92px 34px;margin:1px 0;font-size:10.5px}.tb-status .track{height:9px}.tb-status .status{margin:2px 0 3px}
+.holdcol{cursor:pointer;border-left:2px dashed #1d1b2244;padding-left:10px;margin-left:4px}.holdcol .hicons{display:flex;flex-wrap:wrap;gap:3px;max-width:96px}.holdcol .hicons i{width:20px;height:20px}
 #hudBL .pred{font-size:11.5px}
 #ach{position:fixed;top:86px;left:50%;transform:translateX(calc(-50% - var(--P)/2));z-index:40;width:min(440px,60vw);background:var(--ink);color:var(--cream);border:2px solid var(--mustard);box-shadow:5px 5px 0 var(--tomato);padding:10px 14px;pointer-events:none;opacity:0;transition:opacity .3s}
 #ach.on{opacity:1}#ach .ak{font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.2em;color:var(--mustard)}#ach b{font:18px/1.2 'Major Mono Display',monospace;text-transform:lowercase;display:block;margin:3px 0}
@@ -239,6 +240,16 @@ footer .sp{flex:1}
 .launchbar{position:sticky;bottom:0;z-index:3;background:var(--paper);border-top:3px solid var(--ink);padding:10px 18px 12px;box-shadow:0 -8px 14px rgba(29,27,34,.10)}
 .launchbar .btn.launch{margin:0}
 .sigs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.btn.sig{padding:3px 9px;font-size:12px;border-style:dashed;background:#e9f6f1;box-shadow:2px 2px 0 var(--ink)}.btn.sig.on{background:var(--ink);color:var(--cream)}
+#bubbles .wb,#bubbles .avs{pointer-events:auto}
+.wb .who2{position:relative}.wb .nm2{flex:1}
+.bmin{width:20px;height:20px;flex:none;border:2px solid var(--ink);background:var(--cream);font:700 14px/1 'IBM Plex Mono',monospace;cursor:pointer;padding:0;margin-left:4px}.bmin:hover{background:var(--mustard)}
+.swap{display:flex;gap:3px}
+.av{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);padding:0;overflow:hidden;cursor:pointer;background:var(--paper2);box-shadow:2px 2px 0 var(--ink);position:relative;flex:none}
+.av svg{width:100%;height:100%;display:block}.av:hover{transform:translateY(-3px) scale(1.06)}
+.av.sm{width:24px;height:24px;box-shadow:1px 1px 0 var(--ink);border-width:1.5px}
+.avs{position:absolute;display:flex;gap:6px;align-items:flex-end;transform:translate(-20px,-100%)}
+.avs .av{margin-bottom:calc(var(--k) * 7px)}   /* a little rising fan */
+.av .dot{position:absolute;right:1px;top:1px;width:9px;height:9px;border-radius:50%;background:var(--tomato);border:1.5px solid var(--cream)}
 /* splash */
 #splash{position:fixed;inset:0;z-index:100;background:#13141d;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #splash.gone{display:none}
@@ -1725,12 +1736,12 @@ function openRigEditor(mode) {
   if (mode === 'garage') { G.mode = 'encounter'; card.className = 'card wide'; modal.className = ''; }
   host.innerHTML = rigEditorHtml(mode);
 }
-function refreshRigEditor() { const host = rigMode === 'start' ? document.querySelector('#splash .splash-in') : card; const n = document.getElementById('rigName'), h = document.getElementById('rigHandle'); RIG_VIEW.name = n.value || RIG_VIEW.name; RIG_VIEW.handle = h.value || RIG_VIEW.handle; host.innerHTML = rigEditorHtml(rigMode); }
+function refreshRigEditor() { const host = rigMode === 'start' ? document.querySelector('#splash .splash-in') : card; host.innerHTML = rigEditorHtml(rigMode); }   // the input listener keeps name and handle in sync as you type
 function rigClick(e) {
   const b = e.target.closest('[data-rig]'); if (!b || b.disabled || !RIG_VIEW) return;
   const k = b.dataset.rig, v = b.dataset.v;
   const n = document.getElementById('rigName'), h = document.getElementById('rigHandle');
-  if (n) RIG_VIEW.name = n.value.trim() || RIG_VIEW.name; if (h) RIG_VIEW.handle = h.value.trim() || RIG_VIEW.handle;
+  if (k !== 'rnd') { if (n) RIG_VIEW.name = n.value.trim() || RIG_VIEW.name; if (h) RIG_VIEW.handle = h.value.trim() || RIG_VIEW.handle; }
   if (k === 'paint' || k === 'trim' || k === 'decal') { RIG_VIEW[k] = v; sfx.click(); refreshRigEditor(); return; }
   if (k === 'horn') { RIG_VIEW.horn = v; hornSound(v); refreshRigEditor(); return; }
   if (k === 'rnd') {   // reroll just this one field
@@ -2144,16 +2155,16 @@ const HI = (() => {
 function renderHud() {
   const c = G.cargo, p = G.passenger, rk = rankOf(G.respect);
   document.getElementById('hudTop').innerHTML = `
-    <div class="tb tb-status"><span class="hi">${HI.status}</span><div><div class="tl">STATUS</div><div class="status" id="status">${statusHtml()}</div></div></div>
-    <div class="tb tb-ship"><span class="hi">${HI.ship}</span><div><div class="tl">${RIG.name.toUpperCase()}</div>
+    <div class="tb tb-status"><span class="hi">${HI.status}</span><div><div class="tl">${RIG.name.toUpperCase()}</div><div class="status" id="status">${statusHtml()}</div>
       <div class="bar">FUEL<div class="track"><div class="fill fuel" id="fuelFill"></div></div><span id="fuelTxt"></span></div>
       <div class="bar">HULL<div class="track"><div class="fill hull" id="hullFill"></div></div><span id="hullTxt"></span></div></div></div>
-    <div class="tb tb-cargo"><span class="hi">${HI.cargo}</span><div><div class="tl">CARGO</div>${c ? `<div class="tv1"><b>${c.name}</b>${c.shady ? '<span class="tag shady">SHADY</span>' : ''}</div><div class="tv2">to ${STN[c.to].short} · ${c.pay} cr · <span id="due"></span></div>` : '<div class="tv1">Empty</div><div class="tv2">Take a job at a dock</div>'}${p ? `<div class="tv2">+ ${p.name}${p.known ? ' <span class="neg">WANTED</span>' : ''}</div>` : ''}</div></div>
-    <div class="tb tb-hold" data-act="tab" data-arg="hold"><span class="hi">${HI.hold}</span><div><div class="tl">HOLD ${G.hold.length}/${holdMax()}</div><span class="hicons">${G.hold.map(it => `<i title="${it.name}">${itemIcon(ITEMS[it.id].icon)}</i>`).join('')}${'<i class="empty"></i>'.repeat(Math.max(0, holdMax() - G.hold.length))}</span></div></div>
-    <div class="tb tb-points"><span class="hi">${HI.points}</span><div><div class="tl">SEASON POINTS</div>
-      <div class="race"><span class="nm">${HANDLE().slice(0, 10)}</span><span class="tr"><i id="barMe" style="background:var(--tomato)"></i></span><b id="scMe"></b><span class="nm">DUSTY</span><span class="tr"><i id="barDu" style="background:var(--teal)"></i></span><b id="scDu"></b></div></div></div>
     <div class="tb tb-credits"><span class="hi">${HI.credits}</span><div><div class="tl">CREDITS</div><div class="big" id="money"></div></div></div>
-    <div class="tb tb-respect" title="Season points = credits + 15 × respect"><span class="hi">${HI.respect}</span><div><div class="tl">RESPECT</div><div class="big"><span id="resp"></span> <small>${rk.name}</small></div>${rk.next ? `<div class="tv2">${rk.next[1]} at ${rk.next[0]}</div>` : ''}</div></div>`;
+    <div class="tb tb-respect" title="Season points = credits + 15 × respect"><span class="hi">${HI.respect}</span><div><div class="tl">RESPECT</div><div class="big"><span id="resp"></span> <small>${rk.name}</small></div>${rk.next ? `<div class="tv2">${rk.next[1]} at ${rk.next[0]}</div>` : ''}</div></div>
+    <div class="tb tb-cargo"><span class="hi">${HI.cargo}</span><div><div class="tl">CARGO</div>${c ? `<div class="tv1"><b>${c.name}</b>${c.shady ? '<span class="tag shady">SHADY</span>' : ''}</div><div class="tv2">to ${STN[c.to].short} · ${c.pay} cr · <span id="due"></span></div>` : '<div class="tv1">Empty</div><div class="tv2">Take a job at a dock</div>'}${p ? `<div class="tv2">+ ${p.name}${p.known ? ' <span class="neg">WANTED</span>' : ''}</div>` : ''}</div>
+      <div class="holdcol" data-act="tab" data-arg="hold"><div class="tl">HOLD ${G.hold.length}/${holdMax()}</div><span class="hicons">${G.hold.map(it => `<i title="${it.name}">${itemIcon(ITEMS[it.id].icon)}</i>`).join('')}${'<i class="empty"></i>'.repeat(Math.max(0, holdMax() - G.hold.length))}</span></div></div>
+    <div class="tb tb-points"><span class="hi">${HI.points}</span><div><div class="tl">SEASON POINTS</div>
+      <div class="race"><span class="nm">${HANDLE().slice(0, 10)}</span><span class="tr"><i id="barMe" style="background:var(--tomato)"></i></span><b id="scMe"></b><span class="nm">DUSTY</span><span class="tr"><i id="barDu" style="background:var(--teal)"></i></span><b id="scDu"></b></div></div></div>`;
+
   document.getElementById('hudBL').innerHTML = `
     <div class="con-top"><div><div class="lbl">SEASON ONE</div><div class="dayrow"><span class="disp" id="dayTxt"></span><small>OF ${CONFIG.seasonDays}</small><span class="clock" id="clock"></span></div></div></div>
     <div id="seasonBar">${'<i></i>'.repeat(CONFIG.seasonDays)}</div>
@@ -2687,18 +2698,42 @@ function drawEncounterLink() {   // a dashed cable from your ship to its broadca
   screenT(); ctx.strokeStyle = '#f0b43a'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(x, y); ctx.stroke(); ctx.setLineDash([]);
   ctx.beginPath(); ctx.arc(p[0], p[1], 15 + 3 * Math.sin(nowS() * 6), 0, TAU); ctx.stroke();
 }
+// Who's here: the owner (or outpost occupant) first, then the regulars at the counter.
+function peopleHere(i) {
+  const who = STN[i].who, list = [{ key: 'owner', face: who, name: CHAR[who].name, line: G.greeting }];
+  if (!isPoi(i)) for (const r of REGULARS[i]) list.push({ key: r.id, face: r.face, name: r.name, line: (G.visit.lines = G.visit.lines || {})[r.id] || (G.visit.lines[r.id] = regularLine(r)) });
+  return list;
+}
+const BUB = { min: (() => { try { return localStorage.getItem('haulstars.bubbleMin') === '1'; } catch (e) { return false; } })(), who: 'owner', seen: '' };
 let bubbleKey = '';
 function updateBubbles() {
   const show = (G.mode === 'docked' || G.mode === 'countdown') && G.at >= 0 && G.greeting && modal.className === 'hidden';
   if (!show) { if (bubbleKey) { bubbleLayer.innerHTML = ''; bubbleKey = ''; } return; }
-  const who = STN[G.at].who, key = G.at + '|' + G.greeting;
+  const ppl = peopleHere(G.at), fresh = BUB.seen !== G.at + '|' + G.greeting;   // the owner has said something you haven't read
+  if (!ppl.find(x => x.key === BUB.who)) BUB.who = 'owner';
+  const key = [G.at, G.greeting, BUB.min, BUB.who, fresh].join('|');
   if (key !== bubbleKey) {
-    bubbleKey = key; bubbleLayer.innerHTML = `<div class="wb" id="wb"><div class="who2"><span class="mini">${portrait(who)}</span>${CHAR[who].name.toUpperCase()}</div>${G.greeting}</div>`;
-    if (window.gsap) gsap.from('#wb', { scale: 0.6, opacity: 0, duration: 0.45, ease: 'back.out(2)', transformOrigin: '20px 100%' });
+    const first = !bubbleKey.startsWith(G.at + '|'); bubbleKey = key;
+    if (BUB.min) {
+      bubbleLayer.innerHTML = `<div class="avs" id="wb">${ppl.map((x, k) => `<button class="av" data-bub="open" data-arg="${x.key}" title="${x.name}" style="--k:${k}">${portrait(x.face)}${x.key === 'owner' && fresh ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>`;
+      if (window.gsap) gsap.from('#wb .av', { scale: 0.3, y: 12, opacity: 0, duration: 0.35, stagger: 0.06, ease: 'back.out(2.2)' });
+    } else {
+      const x = ppl.find(y => y.key === BUB.who);
+      if (x.key === 'owner') BUB.seen = G.at + '|' + G.greeting;
+      bubbleLayer.innerHTML = `<div class="wb" id="wb"><div class="who2"><span class="mini">${portrait(x.face)}</span><span class="nm2">${x.name.toUpperCase()}</span>${ppl.length > 1 ? `<span class="swap">${ppl.filter(y => y.key !== x.key).map(y => `<button class="av sm" data-bub="open" data-arg="${y.key}" title="${y.name}">${portrait(y.face)}</button>`).join('')}</span>` : ''}<button class="bmin" data-bub="min" title="Minimize">−</button></div>${x.line}</div>`;
+      if (window.gsap && first) gsap.from('#wb', { scale: 0.6, opacity: 0, duration: 0.45, ease: 'back.out(2)', transformOrigin: '20px 100%' });
+    }
   }
   const q = stationPos(G.at, G.T), c = proj(q[0], q[1], 22), el = document.getElementById('wb');
   el.style.left = clamp(c[0] + 8, 30, mapW - 300) + 'px'; el.style.top = Math.max(c[1] - 26 * BS(), el.offsetHeight + 96) + 'px';
 }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-bub]'); if (!b) return;
+  if (b.dataset.bub === 'min') BUB.min = true;
+  else { BUB.min = false; BUB.who = b.dataset.arg; }
+  try { localStorage.setItem('haulstars.bubbleMin', BUB.min ? '1' : '0'); } catch (err) { }
+  sfx.click();
+});
 
 // ============================ CARDS WITH GRIN ============================
 function cardHtml(c) { return `<span class="pc ${c.s === '♥' || c.s === '♦' ? 'red' : ''}"><b>${c.v === 1 ? 'A' : c.v}</b><i>${c.s}</i></span>`; }
