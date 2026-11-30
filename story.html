@@ -250,6 +250,12 @@ footer .sp{flex:1}
 .avs{position:absolute;display:flex;gap:6px;align-items:flex-end;transform:translate(-20px,-100%)}
 .avs .av{margin-bottom:calc(var(--k) * 7px)}   /* a little rising fan */
 .av .dot{position:absolute;right:1px;top:1px;width:9px;height:9px;border-radius:50%;background:var(--tomato);border:1.5px solid var(--cream)}
+.wb.ac{width:340px;max-width:340px;max-height:calc(100vh - 210px);overflow-y:auto;scrollbar-width:thin}
+.wb .ln{margin-top:2px}.wb .moodl{font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:0;color:#5b5850;text-transform:none}
+.wb .acts{border-top:2px dashed #1d1b2244;margin-top:9px;padding-top:4px}.wb .acts .svc{gap:7px;margin-top:6px}.wb .acts .btn{font-size:13px}
+.wb .acts .heistcard,.wb .acts .racecard,.wb .acts .favour{margin:9px 0 3px}.wb .acts h2{font-size:15px}
+.av.sm{position:relative}.av.sm .dot{width:7px;height:7px;right:-1px;top:-1px}
+.note.talk{background:var(--cream);border:2px dashed var(--ink);padding:6px 9px;margin:12px 0 0}
 /* splash */
 #splash{position:fixed;inset:0;z-index:100;background:#13141d;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #splash.gone{display:none}
@@ -2163,13 +2169,13 @@ function renderHud() {
     <div class="tb tb-cargo"><span class="hi">${HI.cargo}</span><div><div class="tl">CARGO</div>${c ? `<div class="tv1"><b>${c.name}</b>${c.shady ? '<span class="tag shady">SHADY</span>' : ''}</div><div class="tv2">to ${STN[c.to].short} · ${c.pay} cr · <span id="due"></span></div>` : '<div class="tv1">Empty</div><div class="tv2">Take a job at a dock</div>'}${p ? `<div class="tv2">+ ${p.name}${p.known ? ' <span class="neg">WANTED</span>' : ''}</div>` : ''}</div>
       <div class="holdcol" data-act="tab" data-arg="hold"><div class="tl">HOLD ${G.hold.length}/${holdMax()}</div><span class="hicons">${G.hold.map(it => `<i title="${it.name}">${itemIcon(ITEMS[it.id].icon)}</i>`).join('')}${'<i class="empty"></i>'.repeat(Math.max(0, holdMax() - G.hold.length))}</span></div></div>
     <div class="tb tb-points"><span class="hi">${HI.points}</span><div><div class="tl">SEASON POINTS</div>
-      <div class="race"><span class="nm">${HANDLE().slice(0, 10)}</span><span class="tr"><i id="barMe" style="background:var(--tomato)"></i></span><b id="scMe"></b><span class="nm">DUSTY</span><span class="tr"><i id="barDu" style="background:var(--teal)"></i></span><b id="scDu"></b></div></div></div>`;
+      <div class="race"><span class="nm">${HANDLE().slice(0, 10)}</span><span class="tr"><i id="barMe" style="background:var(--tomato)"></i></span><b id="scMe"></b><span class="nm">DUSTY</span><span class="tr"><i id="barDu" style="background:var(--teal)"></i></span><b id="scDu"></b></div><div class="tv2">points = credits + 15 × respect</div></div></div>`;
 
   document.getElementById('hudBL').innerHTML = `
     <div class="con-top"><div><div class="lbl">SEASON ONE</div><div class="dayrow"><span class="disp" id="dayTxt"></span><small>OF ${CONFIG.seasonDays}</small><span class="clock" id="clock"></span></div></div></div>
     <div id="seasonBar">${'<i></i>'.repeat(CONFIG.seasonDays)}</div>
     <div class="ctl">${[[0, '❚❚'], [1, '1x'], [2, '2x'], [4, '4x']].map(([s, l]) => `<button class="btn ${s === simSpeed ? 'on' : ''}" data-act="speed" data-arg="${s}" title="${s ? 'Key ' + s : 'Key P'}">${l}</button>`).join('')}<span class="sp"></span><button class="btn" data-act="honk" title="Key H">honk</button><button class="btn ${SND.on ? '' : 'on'}" data-act="mute">${SND.on ? 'sound' : 'muted'}</button></div>
-    <div class="pred">Navigator knows <b>${LANE_ORDER.filter(laneOpen).length} of 4</b> lanes${burnErr() > 0.01 ? ' · <span class="neg">hull wobble</span>' : ''} · <span class="dim">points = credits + 15 × respect</span></div>
+    <div class="pred">Navigator knows <b>${LANE_ORDER.filter(laneOpen).length} of 4</b> lanes${burnErr() > 0.01 ? ' · <span class="neg">hull wobble</span>' : ''}</div>
     <div class="sec camctl"><span class="lbl" style="margin:0 4px 0 0">CAMERA</span>${[['ship', 'Ship', 'F'], ['system', 'Sun', 'C']].map(([m, l, k]) => `<button class="btn ${cam.mode === m ? 'on' : ''}" data-cam="${m}" title="Key ${k}">${l}</button>`).join('')}${MAIN.map(i => `<button class="btn ${cam.mode === 'dock' && cam.dock === i ? 'on' : ''}" data-cam="dock" data-arg="${i}">${STN[i].short.replace('the ', '')}</button>`).join('')}<button class="btn" data-cam="rotL" title="Key Q">⟲</button><button class="btn" data-cam="rotR" title="Key E">⟳</button><button class="btn" data-cam="out" title="Key −">−</button><button class="btn" data-cam="in" title="Key +">+</button></div>`;
 }
 function holdHtml() {
@@ -2187,8 +2193,7 @@ function poiPanel() {
   const i = G.at, st = STN[i], who = st.who, lock = G.mode !== 'docked' ? 'disabled' : '', fp = fuelPrice(), acts = POI_ACTS[i] || [];
   const fuelCost = Math.ceil((tankMax() - G.fuel) * fp), fixCost = Math.ceil((100 - G.hull) * st.fix), extras = (typeof heistCard === 'function' ? heistCard(i) : '') + raceCard(i) + favourCard(i);
   return `<section class="dockp"><div class="dock-card"><div class="por">${portrait(who)}</div><div><div class="kicker">OUTPOST · ON YOUR MAP</div><h2>${st.name}</h2><div class="who">${CHAR[who].name} · ${CHAR[who].role}</div></div></div>
-    ${fold('extras', 'SCHEMES, RACES & FAVOURS', 'something is on offer', extras, true)}
-    ${fold('only', 'ONLY HERE', acts.map(a => a.label).join(' · '), `<div class="svc">${acts.map((a, k) => `<button class="btn" data-act="poi" data-arg="${k}" ${G.visit['p' + k] || (a.ok && !a.ok()) || lock ? 'disabled' : ''}>${a.label}<small>${G.visit['p' + k] ? 'done this visit' : a.note}</small></button>`).join('')}</div>`, true)}
+    <p class="note talk">Talk to ${CHAR[who].name} in the bubble on the map: ${acts.map(a => a.label.toLowerCase()).join(', ')}${acts.length ? ', and more' : ''}.</p>
     ${G.offers.length ? fold('jobs', 'JOB BOARD', `${G.offers.filter(o => !o.taken).length} open`, offerRows(lock), true) : ''}
     ${fold('nav', 'NAVIGATOR', navSummary(), navHtml(), true)}
     ${fold('services', 'SERVICES', [st.fuel ? `fuel ${fuelCost} cr` : '', st.fix ? `hull ${fixCost} cr` : ''].filter(Boolean).join(' · ') || 'kill time', `<div class="svc">${st.fuel ? `<button class="btn" data-act="refuel" ${G.fuel >= tankMax() || G.money < fp || lock ? 'disabled' : ''}>Fill the tank<small>${fuelCost} cr · ${fp} cr/unit</small></button>` : ''}${st.fix ? `<button class="btn" data-act="repair" ${G.hull >= 100 || G.money < st.fix || lock ? 'disabled' : ''}>Patch the hull<small>${fixCost} cr to 100%</small></button>` : ''}<button class="btn" data-act="rest" ${lock}>Kill time<small>wait 3s for the planets</small></button></div>`, false)}
@@ -2211,16 +2216,12 @@ function renderPanel() {
     const services = `<div class="svc">
         <button class="btn" data-act="refuel" ${G.fuel >= tankMax() || G.money < fp || lock ? 'disabled' : ''}>Fill the tank<small>${fuelCost} cr · ${fp} cr/unit</small></button>
         <button class="btn" data-act="repair" ${G.hull >= 100 || G.money < st.fix || lock ? 'disabled' : ''}>Patch the hull<small>${fixCost} cr to 100%</small></button>
-        <button class="btn" data-act="upgrade" ${G.up[u.id] || !u.req() || G.money < u.cost || lock ? 'disabled' : ''}>${u.name}<small>${G.up[u.id] ? 'owned' : !u.req() ? u.why : `${u.cost} cr · unlocks ${LANES[u.lane].name}`}</small></button>
-        <button class="btn" data-act="social" ${G.visit.social || !s.ok() || lock ? 'disabled' : ''}>${s.label}<small>${G.visit.social ? 'done this visit' : s.note}</small></button>
         <button class="btn" data-act="rest" ${lock}>Kill time<small>wait 3s for the planets</small></button></div>`;
     ctxHtml = `<section class="dockp"><div class="dock-card"><div class="por">${portrait(who)}</div><div><div class="kicker">DOCKED AT</div><h2>${st.name}</h2><div class="who">${CHAR[who].name} · ${mood(G.rel[who])} ${meter(G.rel[who])}</div></div></div>
-      ${fold('extras', 'SCHEMES, RACES & FAVOURS', 'something is on offer', extras, true)}
+      <p class="note talk">Talk to ${CHAR[who].name} and the regulars in the bubble on the map: deals, favours, races and schemes live there.</p>
       ${fold('jobs', 'JOB BOARD', G.cargo ? 'hold is full' : `${G.offers.filter(o => !o.taken).length} open`, jobs, true)}
       ${fold('nav', 'NAVIGATOR', navSummary(), navHtml(), true)}
-      ${fold('counter', 'AT THE COUNTER', REGULARS[G.at].map(r => r.name.split(',')[0]).join(' · '), counter, false)}
-      ${G.at === 2 ? fold('garage', "SPROCKET'S GARAGE", 'paint, parts', garageHtml().replace(/<h3>[^<]*<\/h3>/, ''), false) : ''}
-      ${fold('services', 'SERVICES', `fuel ${fuelCost} cr · hull ${fixCost} cr · ${s.label.toLowerCase()}`, services, false)}
+      ${fold('services', 'SERVICES', `fuel ${fuelCost} cr · hull ${fixCost} cr`, services, false)}
       ${fold('almanac', "TRUCKER'S ALMANAC", '', `<div class="almanac">${ALMANAC[G.at]}</div>`, false)}
       </section>`;
   } else if (G.mode === 'wait') {
@@ -2249,6 +2250,7 @@ function renderPanel() {
     <div class="tabs"><button class="tab ${G.tab === 'ctx' ? 'on' : ''}" data-act="tab" data-arg="ctx">${ctxName.toUpperCase()}</button><button class="tab ${G.tab === 'hold' ? 'on' : ''}" data-act="tab" data-arg="hold">HOLD ${G.hold.length}/${holdMax()}${G.newItems && G.tab !== 'hold' ? `<span class="n">${G.newItems}</span>` : ''}</button><button class="tab ${G.tab === 'quests' ? 'on' : ''}" data-act="tab" data-arg="quests">QUESTS${activeMissions().length ? ` <span class="n">${activeMissions().length}</span>` : ''}</button><button class="tab ${G.tab === 'log' ? 'on' : ''}" data-act="tab" data-arg="log">STORIES${G.unread && G.tab !== 'log' ? `<span class="n">${G.unread}</span>` : ''}</button></div>
     ${G.tab === 'log' ? logHtml : G.tab === 'hold' ? holdHtml() : G.tab === 'quests' ? questsHtml() : ctxHtml}
     ${G.tab === 'ctx' && G.at >= 0 && !G.ship && (G.mode === 'docked' || G.mode === 'countdown') ? launchBar() : ''}`;
+  bubbleGen++;
   updateLive();
 }
 document.addEventListener('click', e => {
@@ -2705,23 +2707,44 @@ function peopleHere(i) {
   return list;
 }
 const BUB = { min: (() => { try { return localStorage.getItem('haulstars.bubbleMin') === '1'; } catch (e) { return false; } })(), who: 'owner', seen: '' };
-let bubbleKey = '';
+function actionsFor(x, i) {   // what you can do with this person, right here in the bubble
+  const lock = G.mode !== 'docked' ? 'disabled' : '';
+  let h = '';
+  if (x.key === 'owner') {
+    if (isPoi(i)) {
+      const acts = POI_ACTS[i] || [];
+      if (acts.length) h += `<div class="svc">${acts.map((a, k) => `<button class="btn" data-act="poi" data-arg="${k}" ${G.visit['p' + k] || (a.ok && !a.ok()) || lock ? 'disabled' : ''}>${a.label}<small>${G.visit['p' + k] ? 'done this visit' : a.note}</small></button>`).join('')}</div>`;
+    } else {
+      const u = UPG[i], so = SOCIAL[i];
+      h += `<div class="svc"><button class="btn" data-act="social" ${G.visit.social || !so.ok() || lock ? 'disabled' : ''}>${so.label}<small>${G.visit.social ? 'done this visit' : so.note}</small></button>
+        <button class="btn" data-act="upgrade" ${G.up[u.id] || !u.req() || G.money < u.cost || lock ? 'disabled' : ''}>${u.name}<small>${G.up[u.id] ? 'owned' : !u.req() ? u.why : `${u.cost} cr · unlocks ${LANES[u.lane].name}`}</small></button></div>`;
+      if (G.passenger && i === 1) h += `<div class="row" style="margin-top:6px"><button class="btn" data-act="turnin" ${lock}>Turn in ${G.passenger.name}<small>${G.passenger.known ? '60 cr bounty, if the rumors are true' : 'on a hunch'}</small></button></div>`;
+    }
+    h += heistCard(i) + raceCard(i) + favourCard(i);
+  }
+  if (x.key === 'sprocket') h += garageHtml().replace(/<h3>[^<]*<\/h3>/, '');
+  return h;
+}
+const hasBusiness = (x, i) => x.key === 'owner' ? !!(favourCard(i) || heistCard(i) || raceToday(i)) : x.key === 'sprocket';
+let bubbleKey = '', bubbleGen = 0;
 function updateBubbles() {
   const show = (G.mode === 'docked' || G.mode === 'countdown') && G.at >= 0 && G.greeting && modal.className === 'hidden';
   if (!show) { if (bubbleKey) { bubbleLayer.innerHTML = ''; bubbleKey = ''; } return; }
   const ppl = peopleHere(G.at), fresh = BUB.seen !== G.at + '|' + G.greeting;   // the owner has said something you haven't read
   if (!ppl.find(x => x.key === BUB.who)) BUB.who = 'owner';
-  const key = [G.at, G.greeting, BUB.min, BUB.who, fresh].join('|');
+  const key = [G.at, G.greeting, BUB.min, BUB.who, fresh, bubbleGen].join('|');
   if (key !== bubbleKey) {
-    const first = !bubbleKey.startsWith(G.at + '|'); bubbleKey = key;
+    const first = !bubbleKey.startsWith(G.at + '|'), keepScroll = document.querySelector('#wb.ac') ? document.querySelector('#wb.ac').scrollTop : 0; bubbleKey = key;
     if (BUB.min) {
-      bubbleLayer.innerHTML = `<div class="avs" id="wb">${ppl.map((x, k) => `<button class="av" data-bub="open" data-arg="${x.key}" title="${x.name}" style="--k:${k}">${portrait(x.face)}${x.key === 'owner' && fresh ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>`;
+      bubbleLayer.innerHTML = `<div class="avs" id="wb">${ppl.map((x, k) => `<button class="av" data-bub="open" data-arg="${x.key}" title="${x.name}" style="--k:${k}">${portrait(x.face)}${(x.key === 'owner' && fresh) || hasBusiness(x, G.at) ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>`;
       if (window.gsap) gsap.from('#wb .av', { scale: 0.3, y: 12, opacity: 0, duration: 0.35, stagger: 0.06, ease: 'back.out(2.2)' });
     } else {
       const x = ppl.find(y => y.key === BUB.who);
       if (x.key === 'owner') BUB.seen = G.at + '|' + G.greeting;
-      bubbleLayer.innerHTML = `<div class="wb" id="wb"><div class="who2"><span class="mini">${portrait(x.face)}</span><span class="nm2">${x.name.toUpperCase()}</span>${ppl.length > 1 ? `<span class="swap">${ppl.filter(y => y.key !== x.key).map(y => `<button class="av sm" data-bub="open" data-arg="${y.key}" title="${y.name}">${portrait(y.face)}</button>`).join('')}</span>` : ''}<button class="bmin" data-bub="min" title="Minimize">−</button></div>${x.line}</div>`;
+      const acts = actionsFor(x, G.at), mood2 = x.key === 'owner' && G.rel[x.face] != null ? `<div class="moodl">${mood(G.rel[x.face])} ${meter(G.rel[x.face])}</div>` : '';
+      bubbleLayer.innerHTML = `<div class="wb ac" id="wb"><div class="who2"><span class="mini">${portrait(x.face)}</span><span class="nm2">${x.name.toUpperCase()}${mood2}</span>${ppl.length > 1 ? `<span class="swap">${ppl.filter(y => y.key !== x.key).map(y => `<button class="av sm" data-bub="open" data-arg="${y.key}" title="${y.name}">${portrait(y.face)}${hasBusiness(y, G.at) ? '<i class="dot"></i>' : ''}</button>`).join('')}</span>` : ''}<button class="bmin" data-bub="min" title="Minimize">−</button></div><div class="ln">${x.line}</div>${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
       if (window.gsap && first) gsap.from('#wb', { scale: 0.6, opacity: 0, duration: 0.45, ease: 'back.out(2)', transformOrigin: '20px 100%' });
+      else { const w = document.querySelector('#wb.ac'); if (w) w.scrollTop = keepScroll; }
     }
   }
   const q = stationPos(G.at, G.T), c = proj(q[0], q[1], 22), el = document.getElementById('wb');
