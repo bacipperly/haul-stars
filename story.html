@@ -14,7 +14,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--space);font:13.5
 #seasonBar{display:flex;gap:3px;margin-top:9px}
 #seasonBar i{width:15px;height:7px;background:#f6ecd622}#seasonBar i.on{background:var(--mustard)}#seasonBar i.now{background:var(--tomato)}
 #hint{position:fixed;left:0;right:var(--P);bottom:18px;text-align:center;color:var(--cream);opacity:.85;pointer-events:none;font-size:13px;letter-spacing:.03em}
-#toast{position:fixed;right:calc(var(--P) + 16px);top:96px;z-index:20;width:330px;display:none;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+#toast{position:fixed;right:calc(var(--P) + 16px);bottom:16px;z-index:20;width:330px;display:none;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
 #toast.on{display:flex}
 .tst{pointer-events:auto;display:flex;gap:10px;align-items:flex-start;width:100%;box-sizing:border-box;background:var(--mustard);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:8px 8px 8px 12px;font-weight:bold;font-size:13px;line-height:1.35}
 .tst span{flex:1}.tst button,.tst-all{flex:none;border:2px solid var(--ink);background:var(--cream);cursor:pointer;font:700 14px/1 'IBM Plex Mono',monospace;width:22px;height:22px;padding:0}.tst button:hover,.tst-all:hover{background:var(--paper)}
@@ -227,6 +227,8 @@ footer .sp{flex:1}
 .gsv.none{background:none;border:0;box-shadow:none;color:#6f6b5f;cursor:default;padding:3px 0;font-weight:600}
 .holdcol{cursor:pointer;border-left:2px dashed #1d1b2244;padding-left:10px;margin-left:4px}.holdcol .hicons{display:flex;flex-wrap:wrap;gap:3px;max-width:96px}.holdcol .hicons i{width:20px;height:20px}
 #hudBL .pred{font-size:11.5px}
+.tbcol{display:flex;flex-direction:column;gap:8px}.tbrow{display:flex;gap:8px}.tbrow .tb{flex:1}
+.tb-points{margin-left:auto}
 #hudBot{position:fixed;left:16px;bottom:16px;z-index:5;display:flex;gap:10px;align-items:flex-start;pointer-events:none}
 #hudBot .hud{position:relative;left:auto;bottom:auto;top:auto;pointer-events:auto}
 #hudCam{padding:9px 11px 10px;width:auto}#hudCam .camctl{margin-top:6px;flex-wrap:nowrap}
@@ -252,14 +254,15 @@ footer .sp{flex:1}
 .launchbar .btn.launch{margin:0}
 .sigs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.btn.sig{padding:3px 9px;font-size:12px;border-style:dashed;background:#e9f6f1;box-shadow:2px 2px 0 var(--ink)}.btn.sig.on{background:var(--ink);color:var(--cream)}
 #bubbles .wb,#bubbles .avs{pointer-events:auto}
+#bubbles .wb.ac{transform:none}#bubbles .wb.ac::after{bottom:auto;top:-11px;left:var(--tx,20px);border:9px solid transparent;border-bottom-color:var(--ink);border-top:0}
 .wb .who2{position:relative}.wb .nm2{flex:1}
 .bmin{width:20px;height:20px;flex:none;border:2px solid var(--ink);background:var(--cream);font:700 14px/1 'IBM Plex Mono',monospace;cursor:pointer;padding:0;margin-left:4px}.bmin:hover{background:var(--mustard)}
 .swap{display:flex;gap:3px}
 .av{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);padding:0;overflow:hidden;cursor:pointer;background:var(--paper2);box-shadow:2px 2px 0 var(--ink);position:relative;flex:none}
 .av svg{width:100%;height:100%;display:block}.av:hover{transform:translateY(-3px) scale(1.06)}
 .av.sm{width:24px;height:24px;box-shadow:1px 1px 0 var(--ink);border-width:1.5px}
-.avs{position:absolute;display:flex;gap:6px;align-items:flex-end;transform:translate(-20px,-100%)}
-.avs .av{margin-bottom:calc(var(--k) * 7px)}   /* a little rising fan */
+.avs{position:absolute;display:flex;gap:6px;align-items:flex-start}
+.avs .av{margin-top:calc(var(--k) * 7px)}   /* a little falling fan, under the dock */
 .av .dot{position:absolute;right:1px;top:1px;width:9px;height:9px;border-radius:50%;background:var(--tomato);border:1.5px solid var(--cream)}
 .wb.ac{width:340px;max-width:340px}
 .wb .ln{margin-top:2px}.wb .moodl{font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:0;color:#5b5850;text-transform:none}
@@ -282,6 +285,12 @@ footer .sp{flex:1}
 .dlg-in{position:relative;width:min(440px,92%);max-height:84vh;overflow-y:auto;background:var(--paper);border:3px solid var(--ink);box-shadow:9px 9px 0 var(--tomato);padding:10px 16px 16px}
 .dlg-in .favour,.dlg-in .racecard,.dlg-in .heistcard{margin:8px 0}
 .dlg-x{position:absolute;right:8px;top:6px;width:26px;height:26px;border:2px solid var(--ink);background:var(--cream);font:700 16px/1 'IBM Plex Mono',monospace;cursor:pointer;z-index:2}.dlg-x:hover{background:var(--mustard)}
+/* playtest mode */
+#dev{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:90;width:330px;max-height:86vh;overflow-y:auto;display:none;background:var(--ink);color:var(--cream);border:2px solid var(--mint);box-shadow:5px 5px 0 var(--tomato);padding:10px 12px 12px;font-size:12px}
+#dev.on{display:block}#dev .dh{font:700 12px 'Archivo Narrow',sans-serif;letter-spacing:.2em;color:var(--mint);display:flex;justify-content:space-between}#dev .dh small{color:#a9a49a;letter-spacing:.08em}
+#dev .dg{border-top:1px dashed #f6ecd644;margin-top:8px;padding-top:7px}#dev .dg>b{display:block;font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.18em;color:var(--mustard);margin-bottom:5px}
+#dev button{font:600 11.5px 'Archivo Narrow',sans-serif;letter-spacing:.06em;background:var(--cream);color:var(--ink);border:1.5px solid var(--cream);padding:2px 7px;margin:0 4px 4px 0;cursor:pointer}#dev button:hover{background:var(--mustard)}
+#dev select{font:12px 'IBM Plex Mono',monospace;max-width:200px;margin:0 4px 4px 0}#dev ul{margin:0;padding-left:16px;color:#d9d2c2}#dev li{margin:1px 0}#dev li i{color:#a9a49a}
 /* splash */
 #splash{position:fixed;inset:0;z-index:100;background:#13141d;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #splash.gone{display:none}
@@ -295,7 +304,7 @@ footer .sp{flex:1}
 </style></head><body>
 <canvas id="map"></canvas>
 <div id="bubbles"></div>
-<div id="hudTop"></div><div id="ach"></div><div id="dlg"></div><div id="navsay"></div><div id="hudBot"><div id="hudBL" class="hud"></div><div id="hudCam" class="hud"></div></div>
+<div id="hudTop"></div><div id="ach"></div><div id="dlg"></div><div id="dev"></div><div id="navsay"></div><div id="hudBot"><div id="hudBL" class="hud"></div><div id="hudCam" class="hud"></div></div>
 <div id="splash" class="gone"><div class="burst"></div><div class="splash-in">
   <div class="kick">A TRUCKING SEASON IN THE OUTER ORBITS</div>
   <div class="ttl"></div>
@@ -533,7 +542,7 @@ function newGame() {
     hold: [], newItems: 0, freeTow: false, usedLines: {}, lastEnc: {}, found: {}, parts: {}, heist: null, ach: {}, honks: 0, rests: 0, missions: {}, race: null, raceDone: {}, raceWins: 0,
     tab: 'ctx', unread: 0, countdown: 0, drain: null, passenger: null, lastDusty: -99, pendingArrival: null,
     lastSeen: { mabel: 0, gov: 0, grin: 0, dusty: 0 }, news: rollNews() };
-  lastDay = 1; lastMoney = lastResp = null;
+  lastDay = 1; lastMoney = lastResp = lastLanes = null;
   story(`Season opened. ${RIG.handle} rolled out of Mabel's in the ${RIG.name}, painted ${paintOf(RIG.paint).name}. Dusty Valentine tipped his fishbowl. It felt like a threat.`);
   if (paintIs('mustard')) relAdd('mabel', 1);
   if (paintIs('teal')) { relAdd('dusty', -1); story('Dusty saw your teal paint job and went very quiet.'); }
@@ -2207,21 +2216,21 @@ function hudSvc(kind) {
 function renderHud() {
   const c = G.cargo, p = G.passenger, rk = rankOf(G.respect);
   document.getElementById('hudTop').innerHTML = `
-    <div class="tb tb-status"><span class="hi">${HI.status}</span><div><div class="tl">YOUR SHIP: <b class="shipnm">${RIG.name.toUpperCase()}</b></div><div class="status" id="status">${statusHtml()}</div>
+    <div class="tbcol"><div class="tb tb-status"><span class="hi">${HI.status}</span><div><div class="tl">YOUR SHIP: <b class="shipnm">${RIG.name.toUpperCase()}</b></div><div class="status" id="status">${statusHtml()}</div>
       <div class="gauge"><span>FUEL</span><div class="track"><div class="fill fuel" id="fuelFill"></div></div><span id="fuelTxt"></span>${hudSvc('fuel')}</div>
       <div class="gauge"><span>HULL</span><div class="track"><div class="fill hull" id="hullFill"></div></div><span id="hullTxt"></span>${hudSvc('hull')}</div></div></div>
-    <div class="tb tb-credits"><span class="hi">${HI.credits}</span><div><div class="tl">CREDITS</div><div class="big" id="money"></div></div></div>
+    <div class="tbrow"><div class="tb tb-credits"><span class="hi">${HI.credits}</span><div><div class="tl">CREDITS</div><div class="big" id="money"></div></div></div>
     <div class="tb tb-respect" title="Season points = credits + 15 × respect"><span class="hi">${HI.respect}</span><div><div class="tl">RESPECT</div><div class="big"><span id="resp"></span> <small>${rk.name}</small></div>${rk.next ? `<div class="tv2">${rk.next[1]} at ${rk.next[0]}</div>` : ''}</div></div>
-    <div class="tb tb-cargo"><span class="hi">${HI.cargo}</span><div><div class="tl">CARGO</div>${c ? `<div class="tv1"><b>${c.name}</b>${c.shady ? '<span class="tag shady">SHADY</span>' : ''}</div><div class="tv2">to ${STN[c.to].short} · ${c.pay} cr · <span id="due"></span></div>` : '<div class="tv1">Empty</div><div class="tv2">Take a job at a dock</div>'}${p ? `<div class="tv2">+ ${p.name}${p.known ? ' <span class="neg">WANTED</span>' : ''}</div>` : ''}</div>
+    </div></div><div class="tb tb-cargo"><span class="hi">${HI.cargo}</span><div><div class="tl">CARGO</div>${c ? `<div class="tv1"><b>${c.name}</b>${c.shady ? '<span class="tag shady">SHADY</span>' : ''}</div><div class="tv2">to ${STN[c.to].short} · ${c.pay} cr · <span id="due"></span></div>` : '<div class="tv1">Empty</div><div class="tv2">Take a job at a dock</div>'}${p ? `<div class="tv2">+ ${p.name}${p.known ? ' <span class="neg">WANTED</span>' : ''}</div>` : ''}</div>
       <div class="holdcol" data-act="tab" data-arg="hold"><div class="tl">HOLD ${G.hold.length}/${holdMax()}</div><span class="hicons">${G.hold.map(it => `<i title="${it.name}">${itemIcon(ITEMS[it.id].icon)}</i>`).join('')}${'<i class="empty"></i>'.repeat(Math.max(0, holdMax() - G.hold.length))}</span></div></div>
     <div class="tb tb-points"><span class="hi">${HI.points}</span><div><div class="tl">SEASON POINTS</div>
-      <div class="race"><span class="nm">${HANDLE().slice(0, 10)}</span><span class="tr"><i id="barMe" style="background:var(--tomato)"></i></span><b id="scMe"></b><span class="nm">DUSTY</span><span class="tr"><i id="barDu" style="background:var(--teal)"></i></span><b id="scDu"></b></div><div class="tv2">points = credits + 15 × respect</div></div></div>`;
+      <div class="race"><span class="nm">YOU</span><span class="tr"><i id="barMe" style="background:var(--tomato)"></i></span><b id="scMe"></b><span class="nm">DUSTY</span><span class="tr"><i id="barDu" style="background:var(--teal)"></i></span><b id="scDu"></b></div><div class="tv2">points = credits + 15 × respect</div></div></div>`;
 
   document.getElementById('hudBL').innerHTML = `
     <div class="con-top"><div><div class="lbl">SEASON ONE</div><div class="dayrow"><span class="disp" id="dayTxt"></span><small>OF ${CONFIG.seasonDays}</small><span class="clock" id="clock"></span></div></div></div>
     <div id="seasonBar">${'<i></i>'.repeat(CONFIG.seasonDays)}</div>
     <div class="ctl">${[[0, '❚❚'], [1, '1x'], [2, '2x'], [4, '4x']].map(([s, l]) => `<button class="btn ${s === simSpeed ? 'on' : ''}" data-act="speed" data-arg="${s}" title="${s ? 'Key ' + s : 'Key P'}">${l}</button>`).join('')}<span class="sp"></span><button class="btn" data-act="honk" title="Key H">honk</button><button class="btn ${SND.on ? '' : 'on'}" data-act="mute">${SND.on ? 'sound' : 'muted'}</button></div>
-    <div class="pred">Navigator knows <b>${LANE_ORDER.filter(laneOpen).length} of 4</b> lanes${burnErr() > 0.01 ? ' · <span class="neg">hull wobble</span>' : ''}</div>`;
+    <div class="pred">Navigator knows <b id="lanesTxt">${LANE_ORDER.filter(laneOpen).length} of 4</b> lanes${burnErr() > 0.01 ? ' · <span class="neg">hull wobble</span>' : ''}</div>`;
   document.getElementById('hudCam').innerHTML = `<div class="lbl">CAMERA</div>
     <div class="camctl">${[['ship', 'Ship', 'F'], ['system', 'Sun', 'C']].map(([m, l, k]) => `<button class="btn ${cam.mode === m ? 'on' : ''}" data-cam="${m}" title="Key ${k}">${l}</button>`).join('')}<button class="btn" data-cam="rotL" title="Key Q">⟲</button><button class="btn" data-cam="rotR" title="Key E">⟳</button><button class="btn" data-cam="out" title="Key −">−</button><button class="btn" data-cam="in" title="Key +">+</button></div>
     <div class="camctl">${MAIN.map(i => `<button class="btn ${cam.mode === 'dock' && cam.dock === i ? 'on' : ''}" data-cam="dock" data-arg="${i}">${STN[i].short.replace('the ', '')}</button>`).join('')}</div>`;
@@ -2309,7 +2318,7 @@ document.addEventListener('click', e => {
   if (c) { sfx.click(); camAct(c.dataset.cam, c.dataset.arg); }
 });
 // Money and respect changes announce themselves: a floating number and a sound.
-let lastMoney = null, lastResp = null;
+let lastMoney = null, lastResp = null, lastLanes = null;
 function floater(text, good, anchorId) {
   const a = document.getElementById(anchorId); if (!a) return;
   const r = a.getBoundingClientRect(), el = document.createElement('div');
@@ -2323,7 +2332,9 @@ function updateLive() {
   const m = Math.round(G.money);
   if (lastMoney != null && m !== lastMoney) { const d = m - lastMoney; floater((d > 0 ? '+' : '−') + Math.abs(d) + ' cr', d > 0, 'money'); (d > 0 ? sfx.chaching : sfx.lose)(); }
   if (lastResp != null && G.respect !== lastResp) { const d = G.respect - lastResp; floater((d > 0 ? '+' : '−') + Math.abs(d) + ' respect', d > 0, 'resp'); }
-  lastMoney = m; lastResp = G.respect;
+  const ln = LANE_ORDER.filter(laneOpen).length;
+  if (lastLanes != null && ln > lastLanes) { floater('+' + (ln - lastLanes) + ' lane', true, 'lanesTxt'); sfx.deliver(); }
+  lastMoney = m; lastResp = G.respect; lastLanes = ln;
   $('money').textContent = m; $('money').classList.toggle('neg', G.money < 0);
   $('resp').textContent = G.respect;
   const me = myScore(), du = dustyScore(), mx = Math.max(me, du, 1);
@@ -2357,7 +2368,6 @@ function drawToasts(fresh) {
   const el = document.getElementById('toast'), esc = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   el.className = TOASTS.length ? 'on' : '';
   el.innerHTML = TOASTS.map(x => `<div class="tst"><span>${esc(x.t)}</span><button data-toastx="${x.id}" title="Dismiss">×</button></div>`).join('') + (TOASTS.length > 1 ? '<button class="tst-all" data-toastx="all">DISMISS ALL</button>' : '');
-  try { el.style.top = (document.getElementById('hudTop').getBoundingClientRect().bottom + 12) + 'px'; } catch (e) { }
   if (fresh && window.gsap) gsap.from('#toast .tst:last-of-type', { x: 40, opacity: 0, duration: 0.3, ease: 'back.out(2)' });
 }
 document.addEventListener('click', e => {
@@ -2418,15 +2428,15 @@ function engineUpdate(speed, on) {
 }
 
 // ============================ CAMERA (isometric) ============================
-const cam = { mode: 'system', dock: 0, zoomMul: 1, ang: Math.PI / 4, angT: Math.PI / 4, tilt: 0.56, fx: 0, fy: 0, zoom: 1, zFit: 1, free: [0, 0] };
+const cam = { mode: 'system', dock: 0, zoomMul: 1, off: 0, offT: 0, ang: Math.PI / 4, angT: Math.PI / 4, tilt: 0.56, fx: 0, fy: 0, zoom: 1, zFit: 1, free: [0, 0] };
 const LIFT = Math.sqrt(1 - cam.tilt * cam.tilt);
 let ca = Math.cos(cam.ang), sa = Math.sin(cam.ang);
 const cv = document.getElementById('map'), ctx = cv.getContext('2d'), bubbleLayer = document.getElementById('bubbles');
-let dpr = 1, mapW = 0, mapH = 0, cx = 0, cy = 0, roomy = true;
+let dpr = 1, mapW = 0, mapH = 0, cx = 0, cy = 0, cy0 = 0, roomy = true;
 function resize() {
   dpr = devicePixelRatio || 1; mapW = innerWidth - 390; mapH = innerHeight;
   cv.width = mapW * dpr; cv.height = mapH * dpr; cv.style.width = mapW + 'px'; cv.style.height = mapH + 'px';
-  roomy = mapW - 360 >= 640; cx = roomy ? 180 + mapW / 2 : mapW / 2; cy = mapH / 2 + 24;   // centred right of the console when there is room
+  roomy = mapW - 360 >= 640; cx = roomy ? 180 + mapW / 2 : mapW / 2; cy0 = mapH / 2 + 24; cy = cy0 + cam.off;   // centred right of the console when there is room
 }
 addEventListener('resize', resize); resize();
 function fitZoom(R) { return Math.min((roomy ? mapW - 360 : mapW) * 0.95 / (2 * R), mapH * 0.82 / (2 * R * cam.tilt)); }
@@ -2441,6 +2451,7 @@ function updateCamera(real) {
   const k = 1 - Math.exp(-real * 6);
   if (cam.mode !== 'free') { cam.fx += (f[0] - cam.fx) * k; cam.fy += (f[1] - cam.fy) * k; }
   cam.zoom += (z - cam.zoom) * k; cam.ang += (cam.angT - cam.ang) * k;
+  cam.off += (cam.offT - cam.off) * k; cy = cy0 + cam.off;   // room for the action bubble under the dock
   ca = Math.cos(cam.ang); sa = Math.sin(cam.ang);
 }
 function camAct(m, arg) {
@@ -2796,6 +2807,45 @@ function actionsFor(x, i) {   // what you can do with this person, right here in
   return h;
 }
 const hasBusiness = (x, i) => x.key === 'owner' ? !!(favourCard(i) || heistCard(i) || raceToday(i)) : x.key === 'sprocket';
+// ---- playtest mode: press ` (or open with ?dev) ----
+function toggleDev(on) { const el = document.getElementById('dev'); on = on == null ? el.className !== 'on' : on; el.className = on ? 'on' : ''; if (on) drawDev(); }
+function drawDev() {
+  const el = document.getElementById('dev'); if (el.className !== 'on') return;
+  const B = (k, l, a) => `<button data-dev="${k}"${a != null ? ` data-arg="${a}"` : ''}>${l}</button>`;
+  el.innerHTML = `<div class="dh">PLAYTEST MODE <small>\` to hide</small></div>
+  <div class="dg"><b>RESOURCES</b>${B('money', '+500 cr')}${B('resp', '+5 respect')}${B('fill', 'Fill tank + hull')}${B('friends', 'Everyone likes you')}${B('lanes', 'All lanes')}${B('found', 'All outposts')}</div>
+  <div class="dg"><b>TIME · DAY ${day()} OF ${CONFIG.seasonDays}</b>${B('day', 'Next day')}${B('day10', 'Jump to day 10')}${B('speed', '8x', 8)}${B('speed', '16x', 16)}${B('speed', '1x', 1)}</div>
+  <div class="dg"><b>TELEPORT (DOCK AT)</b>${STN.map((s, i) => B('tp', s.short.replace(/^the /, ''), i)).join('')}</div>
+  <div class="dg"><b>ENCOUNTER</b><select id="devEnc">${Object.keys(ENC).map(k => `<option>${k}</option>`).join('')}</select>${B('enc', 'Play it')}</div>
+  <div class="dg"><b>ITEM</b><select id="devItem">${Object.keys(ITEMS).map(k => `<option value="${k}">${ITEMS[k].name || k}</option>`).join('')}</select>${B('item', 'Add to hold')}</div>
+  <div class="dg"><b>THE BIG SCORE</b>${B('heist', 'Start it')}${B('crew', 'Full crew, cased')}${B('tp', 'Go to casino', CASINO)}</div>
+  <div class="dg"><b>WHERE THINGS ARE</b><ul>
+    ${RACES.map(r => `<li>${r.name}: ${STN[r.host].short}, days ${r.days.join(', ')}</li>`).join('')}
+    ${MISSIONS.map(M => `<li>Favour "${M.title}": ${STN[M.giver].short} <i>${G.missions[M.id] ? G.missions[M.id].status : ''}</i></li>`).join('')}
+    ${UPG.map(u => `<li>${u.name}: ${STN[u.at].short}, ${u.cost} cr <i>${G.up[u.id] ? 'owned' : u.why}</i></li>`).join('')}
+    <li>The Big Score: Grin pitches it at the Junkyard from day 4 <i>${G.heist ? G.heist.stage : ''}</i></li>
+    <li>Outposts found: ${POI_IDS.filter(i => G.found[i]).length} of ${POI_IDS.length}</li></ul></div>`;
+}
+function devAct(k, arg) {
+  const parked = () => { if (G.ship || G.mode !== 'docked') { toast('Dock first. Playtest mode can bend time, not physics mid-burn.'); return false; } return true; };
+  if (k === 'money') G.money += 500;
+  else if (k === 'resp') G.respect += 5;
+  else if (k === 'fill') { G.fuel = tankMax(); G.hull = 100; }
+  else if (k === 'friends') { for (const c in G.rel) G.rel[c] = 3; }
+  else if (k === 'lanes') { G.up.charts = G.up.survey = G.up.pirate = 1; }
+  else if (k === 'found') POI_IDS.forEach(i => { G.found[i] = 1; });
+  else if (k === 'day' || k === 'day10') { if (!parked()) return; G.T = (k === 'day' ? day() : 9) * CONFIG.dayLength + 0.01; }
+  else if (k === 'speed') { setSpeed(+arg); }
+  else if (k === 'tp') { const i = +arg; G.ship = null; G.route = null; G.dest = null; G.routes = null; G.search = null; G.mode = 'docked'; if (isPoi(i)) G.found[i] = 1; arriveAt(i, { quiet: true }); }
+  else if (k === 'enc') { const id = document.getElementById('devEnc').value; if (ENC[id]) openEncounter(id); }
+  else if (k === 'item') addItem(document.getElementById('devItem').value);
+  else if (k === 'heist') { if (!G.heist) heistAct('start'); }
+  else if (k === 'crew') { if (!G.heist) heistAct('start'); Object.assign(G.heist.crew, { brains: 'quill', distraction: 'mabel', inside: 'gizmo' }); G.heist.cased = Math.max(1, G.heist.cased); G.found[CASINO] = 1; }
+  renderPanel(); drawDev();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-dev]'); if (b) { sfx.click(); devAct(b.dataset.dev, b.dataset.arg); } });
+if (typeof location !== 'undefined' && /[?&]dev\b/.test(location.search || '')) setTimeout(() => toggleDev(true), 300);
+
 // ---- detail dialog: favours, races and the heist, in full ----
 function openDlg(kind) {
   const body = kind === 'favour' ? favourCard(G.at) : kind === 'race' ? raceCard(G.at) : heistCard(G.at);
@@ -2814,7 +2864,7 @@ let bubbleKey = '', bubbleGen = 0;
 function hudBottom() { try { const b = document.getElementById('hudTop').getBoundingClientRect().bottom; return b > 0 ? b : 84; } catch (e) { return 84; } }
 function updateBubbles() {
   const show = (G.mode === 'docked' || G.mode === 'countdown') && G.at >= 0 && G.greeting && modal.className === 'hidden';
-  if (!show) { if (bubbleKey) { bubbleLayer.innerHTML = ''; bubbleKey = ''; } return; }
+  if (!show) { cam.offT = 0; if (bubbleKey) { bubbleLayer.innerHTML = ''; bubbleKey = ''; } return; }
   const ppl = peopleHere(G.at), fresh = BUB.seen !== G.at + '|' + G.greeting;   // the owner has said something you haven't read
   if (!ppl.find(x => x.key === BUB.who)) BUB.who = 'owner';
   const key = [G.at, G.greeting, BUB.min, BUB.who, fresh, bubbleGen].join('|');
@@ -2829,12 +2879,17 @@ function updateBubbles() {
       const acts = actionsFor(x, G.at), mood2 = x.key === 'owner' && G.rel[x.face] != null ? `<div class="moodl">${mood(G.rel[x.face])} ${meter(G.rel[x.face])}</div>` : '';
       const tabs = ppl.map(y => `<button class="av ${y.key === x.key ? 'on' : ''}" data-bub="open" data-arg="${y.key}" title="${y.name}">${portrait(y.face)}${y.key !== x.key && hasBusiness(y, G.at) ? '<i class="dot"></i>' : ''}</button>`).join('');
       bubbleLayer.innerHTML = `<div class="wb ac" id="wb"><div class="btabs">${tabs}<span class="sp"></span><button class="bmin" data-bub="min" title="Minimize">−</button></div><div class="who2"><span class="nm2">${x.name.toUpperCase()}${mood2}</span></div><div class="ln">${x.line}</div>${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
-      if (window.gsap && first) gsap.from('#wb', { scale: 0.6, opacity: 0, duration: 0.45, ease: 'back.out(2)', transformOrigin: '20px 100%' });
+      if (window.gsap && first) gsap.from('#wb', { scale: 0.6, opacity: 0, duration: 0.45, ease: 'back.out(2)', transformOrigin: '20px 0' });
       else { const w = document.querySelector('#wb.ac'); if (w) w.scrollTop = keepScroll; }
     }
   }
-  const q = stationPos(G.at, G.T), c = proj(q[0], q[1], 22), el = document.getElementById('wb');
-  el.style.left = clamp(c[0] + 8, 30, mapW - 300) + 'px'; el.style.top = Math.max(c[1] - 26 * BS(), el.offsetHeight + hudBottom() + 14) + 'px';
+  // The bubble hangs below the dock, its tail pointing up at the station and your rig.
+  const q = stationPos(G.at, G.T), c = proj(q[0], q[1], 0), el = document.getElementById('wb'), gap = 30 * BS();
+  const w = el.offsetWidth || 340, h = el.offsetHeight || 200, left = clamp(c[0] - 30, 16, mapW - w - 16);
+  el.style.left = left + 'px'; el.style.top = (c[1] + gap) + 'px';
+  if (el.style.setProperty) el.style.setProperty('--tx', clamp(c[0] - left - 9, 12, w - 30) + 'px');
+  const sy0 = c[1] - cam.off;   // where the dock would sit with no nudge
+  cam.offT = clamp(sy0, hudBottom() + 70, innerHeight - 16 - h - gap) - sy0;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-bub]'); if (!b) return;
@@ -2911,6 +2966,7 @@ addEventListener('mouseup', () => { pan = null; });
 cv.addEventListener('wheel', e => { e.preventDefault(); cam.zoomMul = clamp(cam.zoomMul * Math.exp(-e.deltaY * 0.0015), 0.35, 4); }, { passive: false });
 function setSpeed(s) { if (s > 0) lastSpeed = s; simSpeed = s; renderHud(); updateLive(); }
 addEventListener('keydown', e => {
+  if (e.key === '`' && !/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '')) { e.preventDefault(); toggleDev(); return; }
   if (dlgOpen()) { if (e.key === 'Escape') closeDlg(); if (e.code === 'Space') e.preventDefault(); return; }
   if (G.mode === 'encounter' || G.mode === 'over' || !document.getElementById('splash').className.includes('gone')) return;
   const k = e.key.toLowerCase();
