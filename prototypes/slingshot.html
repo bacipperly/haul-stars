@@ -1,0 +1,237 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Slingshot Toy</title>
+<style>
+html,body{margin:0;background:#000;overflow:hidden;font:12px/1.5 monospace;color:#999}
+canvas{display:block;cursor:crosshair}
+#hud{position:fixed;top:8px;left:10px;white-space:pre;pointer-events:none}
+#msg{position:fixed;top:38%;width:100%;text-align:center;font:bold 30px monospace;pointer-events:none}
+#launch{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#e8552c;color:#000;border:0;padding:8px 18px;font:bold 13px monospace;cursor:pointer}
+#launch:disabled{opacity:.25;cursor:default}
+#dbg{position:fixed;top:8px;right:10px;background:#111d;border:1px solid #333;padding:8px 10px;display:none}
+#dbg label{display:block;margin:2px 0}#dbg input{width:180px;vertical-align:middle}
+</style></head><body>
+<canvas id="c"></canvas><div id="hud"></div><div id="msg"></div>
+<button id="launch">LAUNCH [Space]</button><div id="dbg"></div>
+<script>
+// PHYSICS-BEGIN  (no DOM in this block; tune.js re-uses it headlessly)
+const CONFIG = {
+  G: 1000,               // gravity constant
+  sunMass: 2000,         // G*sunMass sets orbital speeds everywhere
+  planetMass: 250,       // heavy planet: bigger = stronger slingshot
+  eps: 6,                // softening (px) in G*M/(r^2+eps^2)
+  sunRadius: 24, planetRadius: 13,
+  shipOrbitR: 80, shipPhase: -Math.PI / 2,     // ship's inner parking orbit
+  planetOrbitR: 145, planetOmega: 0.8,         // rad/s, on rails
+  dockOrbitR: 400, dockOmega: 0.35,            // rad/s, on rails (faster linear speed: 140 vs 116 px/s)
+  captureRadius: 18,
+  maxBurn: 60,           // px/s delta-v cap
+  burnPerPx: 0.5,        // delta-v per px of drag
+  dt: 1 / 120,           // fixed timestep, shared by preview and flight
+  previewHorizon: 5,     // seconds of predicted path (~40% of a typical 12s flight)
+  maxFlightTime: 20,
+  worldW: 1000, worldH: 900,  // leaving this rect = lost
+  gridSpacing: 40, gridSag: 1.25,
+};
+let puzzle = { planetPhase: 1.83, dockPhase: 4.51 };  // default: direct ~46 dv, slingshot ~10
+
+function orbitPos(R, omega, phase, t) { const a = phase + omega * t; return [R * Math.cos(a), R * Math.sin(a)]; }
+function planetPos(t) { return orbitPos(CONFIG.planetOrbitR, CONFIG.planetOmega, puzzle.planetPhase, t); }
+function dockPos(t) { return orbitPos(CONFIG.dockOrbitR, CONFIG.dockOmega, puzzle.dockPhase, t); }
+function shipOmega() { return Math.sqrt(CONFIG.G * CONFIG.sunMass / CONFIG.shipOrbitR ** 3); }
+
+// Ship state at launch: docked on the inner orbit at t=0, inherits orbital velocity, plus burn.
+function launchState(bx, by) {
+  const R = CONFIG.shipOrbitR, a = CONFIG.shipPhase, v = shipOmega() * R;
+  return { x: R * Math.cos(a), y: R * Math.sin(a), vx: -Math.sin(a) * v + bx, vy: Math.cos(a) * v + by, t: 0 };
+}
+
+function pull(x, y, bx, by, m) {
+  const dx = bx - x, dy = by - y, r2 = dx * dx + dy * dy, r = Math.sqrt(r2) || 1e-9;
+  const a = CONFIG.G * m / (r2 + CONFIG.eps * CONFIG.eps);
+  return [a * dx / r, a * dy / r, r];
+}
+
+// THE step(). Semi-implicit Euler. Used by both preview and real flight. Returns outcome or null.
+function step(s) {
+  const dt = CONFIG.dt, p = planetPos(s.t);
+  const g1 = pull(s.x, s.y, 0, 0, CONFIG.sunMass), g2 = pull(s.x, s.y, p[0], p[1], CONFIG.planetMass);
+  s.vx += (g1[0] + g2[0]) * dt; s.vy += (g1[1] + g2[1]) * dt;
+  s.x += s.vx * dt; s.y += s.vy * dt; s.t += dt;
+  return outcome(s);
+}
+
+function outcome(s) {
+  const d = dockPos(s.t), p = planetPos(s.t);
+  if (Math.hypot(s.x - d[0], s.y - d[1]) < CONFIG.captureRadius) return 'hit';
+  if (Math.hypot(s.x, s.y) < CONFIG.sunRadius) return 'hit the sun';
+  if (Math.hypot(s.x - p[0], s.y - p[1]) < CONFIG.planetRadius) return 'hit the planet';
+  if (Math.abs(s.x) > CONFIG.worldW / 2 || Math.abs(s.y) > CONFIG.worldH / 2) return 'lost in space';
+  if (s.t >= CONFIG.maxFlightTime) return 'out of time';
+  return null;
+}
+
+// Preview = step() on a cloned state. Nothing else.
+function predict(state, seconds) {
+  const s = { ...state }, pts = [[s.x, s.y]], n = Math.round(seconds / CONFIG.dt);
+  let res = null;
+  for (let i = 0; i < n && !res; i++) { res = step(s); pts.push([s.x, s.y]); }
+  return { pts, res };
+}
+// PHYSICS-END
+
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const hud = document.getElementById('hud'), msg = document.getElementById('msg');
+const btn = document.getElementById('launch'), dbg = document.getElementById('dbg');
+let scale = 1, cx = 0, cy = 0, dpr = 1;
+let mode = 'plan', burn = [0, 0], dragging = false, ship = null, trail = [];
+let simSpeed = 1, acc = 0, lastT = performance.now(), attempts = 0, hits = 0;
+
+function resize() {
+  dpr = window.devicePixelRatio || 1;
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+  scale = Math.min(innerWidth / CONFIG.worldW, innerHeight / CONFIG.worldH) * 0.98;
+  cx = innerWidth / 2; cy = innerHeight / 2;
+}
+addEventListener('resize', resize); resize();
+const toWorld = (e) => [(e.clientX - cx) / scale, (e.clientY - cy) / scale];
+
+function setBurnFrom(w) {
+  const s = launchState(0, 0), dx = w[0] - s.x, dy = w[1] - s.y, len = Math.hypot(dx, dy);
+  const mag = Math.min(len * CONFIG.burnPerPx, CONFIG.maxBurn);
+  burn = len < 1e-6 ? [0, 0] : [dx / len * mag, dy / len * mag];
+}
+cv.addEventListener('mousedown', (e) => {
+  if (mode !== 'plan') return;
+  const w = toWorld(e), s = launchState(0, 0);
+  const tip = [s.x + burn[0] / CONFIG.burnPerPx, s.y + burn[1] / CONFIG.burnPerPx];
+  const grab = 40 / scale;
+  if (Math.hypot(w[0] - s.x, w[1] - s.y) < grab || Math.hypot(w[0] - tip[0], w[1] - tip[1]) < grab) {
+    dragging = true; setBurnFrom(w);
+  }
+});
+addEventListener('mousemove', (e) => { if (dragging) setBurnFrom(toWorld(e)); });
+addEventListener('mouseup', () => { dragging = false; });
+
+function launch() {
+  if (mode !== 'plan') return;
+  ship = launchState(burn[0], burn[1]); trail = [[ship.x, ship.y]];
+  mode = 'fly'; attempts++; acc = 0; msg.textContent = '';
+}
+function reset() { mode = 'plan'; ship = null; trail = []; msg.textContent = ''; dragging = false; }
+function newPuzzle() {
+  puzzle = { planetPhase: Math.random() * Math.PI * 2, dockPhase: Math.random() * Math.PI * 2 };
+  burn = [0, 0]; reset();
+}
+function finish(res) {
+  mode = 'done';
+  if (res === 'hit') { hits++; msg.style.color = '#7fdc7f'; msg.textContent = 'Delivered'; }
+  else { msg.style.color = '#e8552c'; msg.textContent = 'MISS: ' + res; }
+  msg.textContent += '\n';
+  msg.innerHTML += '<div style="font-size:13px;color:#888">R retry (burn kept) · N new puzzle</div>';
+}
+btn.onclick = () => { launch(); btn.blur(); };
+addEventListener('keydown', (e) => {
+  if (e.code === 'Space') { e.preventDefault(); launch(); }
+  else if (e.key === '1' || e.key === '2' || e.key === '4') simSpeed = +e.key;
+  else if (e.key === 'r' || e.key === 'R') reset();
+  else if (e.key === 'n' || e.key === 'N') newPuzzle();
+  else if (e.key === 'd' || e.key === 'D') dbg.style.display = dbg.style.display === 'block' ? 'none' : 'block';
+});
+
+// Debug sliders
+[['G', 200, 3000, 10], ['planetMass', 0, 600, 1], ['previewHorizon', 0.5, 20, 0.1], ['captureRadius', 4, 60, 1]]
+  .forEach(([k, min, max, st]) => {
+    const l = document.createElement('label'), i = document.createElement('input'), v = document.createElement('span');
+    Object.assign(i, { type: 'range', min, max, step: st, value: CONFIG[k] });
+    v.textContent = ' ' + CONFIG[k];
+    i.oninput = () => { CONFIG[k] = +i.value; v.textContent = ' ' + i.value; };
+    i.onkeydown = (e) => e.preventDefault();
+    l.append(k.padEnd(15, ' '), i, v); dbg.append(l);
+  });
+
+// ---------- rendering ----------
+const COL = { ship: '#ff5a2a', sun: '#d9a62e', planet: '#8a8680', ring: '#333', dock: '#e0322a' };
+
+function sag(x, y, p) {
+  let ox = 0, oy = 0;
+  for (const [bx, by, m] of [[0, 0, CONFIG.sunMass], [p[0], p[1], CONFIG.planetMass]]) {
+    const dx = bx - x, dy = by - y, d = Math.hypot(dx, dy) || 1e-9;
+    const k = Math.min(CONFIG.gridSag * Math.sqrt(m) * 60 / (d + 60), d * 0.85);
+    ox += dx / d * k; oy += dy / d * k;
+  }
+  return [x + ox, y + oy];
+}
+function drawGrid(t) {
+  const p = planetPos(t), sp = CONFIG.gridSpacing, hw = CONFIG.worldW / 2, hh = CONFIG.worldH / 2;
+  ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = 1 / scale; ctx.beginPath();
+  for (let x = -hw; x <= hw + 0.1; x += sp) for (let y = -hh; y <= hh + 0.1; y += sp / 4) {
+    const q = sag(x, y, p); y === -hh ? ctx.moveTo(q[0], q[1]) : ctx.lineTo(q[0], q[1]);
+  }
+  for (let y = -hh; y <= hh + 0.1; y += sp) for (let x = -hw; x <= hw + 0.1; x += sp / 4) {
+    const q = sag(x, y, p); x === -hw ? ctx.moveTo(q[0], q[1]) : ctx.lineTo(q[0], q[1]);
+  }
+  ctx.stroke();
+}
+function disc(x, y, r, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+function ring(r) { ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke(); }
+
+function draw() {
+  const t = ship ? ship.t : 0;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, innerWidth, innerHeight);
+  ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * cx, dpr * cy);
+  drawGrid(t);
+  ctx.strokeStyle = COL.ring; ctx.lineWidth = 1 / scale;
+  ring(CONFIG.shipOrbitR); ring(CONFIG.planetOrbitR); ring(CONFIG.dockOrbitR);
+  ctx.strokeStyle = '#222'; ctx.strokeRect(-CONFIG.worldW / 2, -CONFIG.worldH / 2, CONFIG.worldW, CONFIG.worldH);
+  disc(0, 0, CONFIG.sunRadius, COL.sun);
+  const p = planetPos(t); disc(p[0], p[1], CONFIG.planetRadius, COL.planet);
+  const d = dockPos(t);
+  ctx.strokeStyle = COL.dock; ctx.lineWidth = 2 / scale;
+  ctx.beginPath(); ctx.arc(d[0], d[1], CONFIG.captureRadius, 0, Math.PI * 2); ctx.stroke();
+  disc(d[0], d[1], 2.5, COL.dock);
+
+  if (mode === 'plan') {
+    const s0 = launchState(burn[0], burn[1]), pr = predict(s0, CONFIG.previewHorizon), n = pr.pts.length;
+    for (let i = 0; i < n; i += 5) {
+      ctx.globalAlpha = Math.max(0, 1 - i / n) * 0.9; disc(pr.pts[i][0], pr.pts[i][1], 1.6, COL.ship);
+    }
+    ctx.globalAlpha = 1;
+    if (pr.res) {
+      const e = pr.pts[n - 1]; ctx.fillStyle = pr.res === 'hit' ? '#7fdc7f' : COL.ship;
+      ctx.font = `${12 / scale}px monospace`; ctx.fillText(pr.res === 'hit' ? ' ✓ dock' : ' ✕ ' + pr.res, e[0] + 4, e[1]);
+    }
+    const sx = s0.x, sy = s0.y, tip = [sx + burn[0] / CONFIG.burnPerPx, sy + burn[1] / CONFIG.burnPerPx];
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5 / scale;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(tip[0], tip[1]); ctx.stroke();
+    disc(sx, sy, 4.5, COL.ship);
+  } else {
+    ctx.strokeStyle = COL.ship; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.2 / scale; ctx.beginPath();
+    trail.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke();
+    ctx.globalAlpha = 1; disc(ship.x, ship.y, 4.5, COL.ship);
+  }
+}
+
+function frame(now) {
+  const real = Math.min((now - lastT) / 1000, 0.1); lastT = now;
+  if (mode === 'fly') {
+    acc += real * simSpeed;
+    while (acc >= CONFIG.dt && mode === 'fly') {
+      acc -= CONFIG.dt;
+      const res = step(ship); trail.push([ship.x, ship.y]);
+      if (res) finish(res);
+    }
+  }
+  btn.disabled = mode !== 'plan';
+  const dv = Math.hypot(burn[0], burn[1]);
+  hud.textContent =
+    `attempts ${attempts}   hits ${hits}\n` +
+    `burn Δv  ${dv.toFixed(1)} / ${CONFIG.maxBurn}\n` +
+    `t ${(ship ? ship.t : 0).toFixed(2)}s   speed ${simSpeed}x\n\n` +
+    `drag from ship: aim burn\nSpace: launch   1/2/4: speed\nR: reset  N: new puzzle  D: debug`;
+  draw();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>

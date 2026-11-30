@@ -1,0 +1,543 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Haul Stars Navigator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#07070a;--panel:#0d0d11;--lime:#d4ff2a;--pink:#ff2d87;--sun:#ff8a1c;--cream:#f1ead6;--dim:#6f6b5f;--line:#24242b;--W:340px}
+html,body{margin:0;height:100%;background:var(--ink);overflow:hidden;color:var(--cream);font:12px/1.45 'Space Mono',monospace}
+#c{display:block}
+.wide{font-family:Michroma,'Space Mono',sans-serif;letter-spacing:.12em}
+/* flyer furniture over the map */
+#deco{position:fixed;inset:0 var(--W) 0 0;pointer-events:none}
+.mast{position:absolute;top:18px;left:22px}
+.mast .big{font:44px/0.92 Michroma,sans-serif;color:transparent;-webkit-text-stroke:1px var(--lime);letter-spacing:.06em}
+.mast .micro{margin-top:8px;font-size:9px;letter-spacing:.3em;color:var(--dim)}
+.mast .chip{display:inline-block;background:var(--pink);color:#000;font:bold 9px 'Space Mono';letter-spacing:.2em;padding:1px 6px;margin-top:6px}
+.reg{position:absolute;width:22px;height:22px;border:1px solid #f1ead655;border-radius:50%}
+.reg::before,.reg::after{content:'';position:absolute;background:#f1ead655}
+.reg::before{left:50%;top:-6px;bottom:-6px;width:1px}.reg::after{top:50%;left:-6px;right:-6px;height:1px}
+.reg.a{right:22px;top:22px}.reg.b{left:22px;bottom:22px}
+.foot{position:absolute;right:24px;bottom:20px;text-align:right;font-size:9px;letter-spacing:.25em;color:var(--dim)}
+.barcode{height:22px;width:150px;margin:0 0 6px auto;background:repeating-linear-gradient(90deg,var(--cream) 0 1px,transparent 1px 3px,var(--cream) 3px 5px,transparent 5px 6px,var(--cream) 6px 7px,transparent 7px 10px);opacity:.55}
+#scan{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+#grain{position:fixed;inset:-50%;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* panel */
+#panel{position:fixed;top:0;right:0;width:var(--W);height:100%;display:flex;flex-direction:column;background:var(--panel);border-left:2px solid var(--lime);box-sizing:border-box}
+.head{background:var(--lime);color:#000;padding:10px 14px 7px}
+.head h1{margin:0;font:21px Michroma,sans-serif;letter-spacing:.2em}
+.head .sub{display:flex;justify-content:space-between;font:bold 9px 'Space Mono';letter-spacing:.2em;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.stat{padding:7px 10px 6px;border-right:1px solid var(--line)}.stat:last-child{border-right:0}
+.stat b{display:block;font:17px Michroma,sans-serif;color:var(--lime);font-weight:400}
+.stat span,.sec{font-size:9px;letter-spacing:.28em;color:var(--dim)}
+.fuel{padding:7px 14px 9px;border-bottom:1px solid var(--line)}
+.fuel .row{display:flex;justify-content:space-between}
+#fuelbar{height:9px;margin-top:4px;background:#1a1a20}
+#fuelFill{height:100%;background:repeating-linear-gradient(90deg,var(--lime) 0 5px,transparent 5px 7px);transition:width .3s}
+.sec{display:flex;justify-content:space-between;padding:9px 14px 3px}
+.sec i{font-style:normal;color:var(--lime)}
+#manifest{padding:0 8px}
+.dock{display:grid;grid-template-columns:1.2fr .7fr 1fr 1fr;gap:4px;padding:3px 6px;cursor:pointer;border:1px solid transparent}
+.dock:hover{border-color:var(--line)}.dock.tgt{border-color:var(--lime);color:var(--lime)}
+.dock.done{color:#4a4840;cursor:default}.dock.locked{color:#4a4840;cursor:default}
+.dock .hot{color:var(--pink)}.dock.hdr{color:var(--dim);font-size:9px;letter-spacing:.2em;cursor:default}
+#msg{margin:8px 14px 4px;min-height:32px;white-space:pre-wrap;color:var(--cream)}
+#msg::before{content:'> ';color:var(--lime)}
+#chart{display:block;margin:2px auto;cursor:crosshair}
+#routes{flex:1;overflow-y:auto;padding:2px 12px}
+.route{border:1px solid var(--line);padding:5px 8px;margin:4px 0;cursor:pointer}
+.route:hover{border-color:var(--lime)}
+.route.sel{background:var(--lime);color:#000;border-color:var(--lime)}
+.route.no{opacity:.3;cursor:default}
+.route .row{display:flex;justify-content:space-between}
+.tag{display:inline-block;font-size:9px;letter-spacing:.15em;padding:0 5px;margin:0 4px 2px 0;border:1px solid currentColor;text-transform:uppercase}
+.tag.sling{color:var(--sun)}.tag.late{color:var(--pink)}.route.sel .tag{color:#000}
+.footer{padding:10px 12px 10px;border-top:1px solid var(--line)}
+button{font:12px Michroma,sans-serif;letter-spacing:.15em;border:0;padding:9px 14px;cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+#go{background:var(--pink);color:#000}#wait{background:#24242b;color:var(--cream)}
+button:disabled{opacity:.25;cursor:default}
+.keys{margin-top:8px;font-size:9px;letter-spacing:.15em;color:var(--dim)}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="deco">
+  <div class="mast"><div class="big">HAUL<br>STARS</div>
+    <div class="micro">ORBITAL COURIER SYSTEM · VOL.02<br>ROUTE-LOCK NAVIGATION</div><div class="chip">GRAVITY ASSIST CERTIFIED</div></div>
+  <div class="reg a"></div><div class="reg b"></div>
+  <div class="foot"><div class="barcode"></div><span id="coords">SECTOR 00 · DT 1/120 · SEED 1</span></div>
+</div>
+<div id="panel">
+  <div class="head"><h1>NAVIGATOR</h1><div class="sub"><span>NV-7 ROUTE LOCK</span><span>◢◤ ALL PATHS KNOWN</span></div></div>
+  <div class="stats">
+    <div class="stat"><span>CLOCK</span><b id="clock">0.0</b></div>
+    <div class="stat"><span>SCORE</span><b id="score">0.0</b></div>
+    <div class="stat"><span>LOAD</span><b id="load">×1.0</b></div>
+  </div>
+  <div class="fuel"><div class="row"><span class="sec" style="padding:0">FUEL</span><span id="fuelTxt"></span></div><div id="fuelbar"><div id="fuelFill"></div></div></div>
+  <div class="sec"><span>MANIFEST</span><i>◆ DELIVER ALL · RETURN HOME</i></div>
+  <div id="manifest"></div>
+  <div id="msg"></div>
+  <canvas id="chart"></canvas>
+  <div id="routes"></div>
+  <div class="footer">
+    <button id="go" disabled>EXECUTE</button><button id="wait">WAIT 5S</button>
+    <div class="keys">SPACE EXECUTE · 1/2/4 SPEED · R RETRY · N NEW LAYOUT</div>
+  </div>
+</div>
+<div id="scan"></div><div id="grain"></div>
+<script>
+// PHYSICS-BEGIN  (no DOM in this block)
+const CONFIG = {
+  G: 1000, sunMass: 2000,          // G*sunMass sets every orbital speed
+  planetMass: 250, eps: 6,         // heavy planet = the slingshot
+  sunRadius: 24, planetRadius: 13,
+  planetOrbitR: 145, planetOmega: 0.8,
+  homeOrbitR: 80,                  // all stations ride circular (Kepler-speed) rails
+  docks: [{ name: 'A', r: 215 }, { name: 'B', r: 285 }, { name: 'C', r: 355 }, { name: 'D', r: 425 }],
+  captureRadius: 18,
+  fuelTank: 150,                   // one tank per run. Measured: always-cheapest 33-57, always-balanced 84-232, always-fastest 600+
+  dryMass: 8,                      // fuel cost = burn × (dryMass + cargo aboard) / dryMass
+  cargoMin: 1, cargoMax: 5,        // tons per package (random per layout)
+  priorityDocks: 2,                // docks with a deadline
+  deadlineMin: 15, deadlineMax: 40, latePenalty: 15,  // seconds
+  maxBurn: 80,                     // biggest single burn the navigator considers
+  dt: 1 / 120, maxFlightTime: 20,
+  worldW: 1000, worldH: 1000,
+  // navigator search: delays x angles x burn sizes, then refine around the closest passes
+  searchDelays: [0, 2, 4, 6, 8, 10, 12, 14], searchAngles: 48, searchMagStep: 4,
+  refineTop: 160, refineSub: 5,
+  slingshotDist: 30,               // passing this close to the planet tags a route "slingshot"
+  gridSpacing: 40, gridSag: 1.25,
+};
+const TAU = Math.PI * 2;
+let world = { planetPhase: 0, stations: [], jobs: [] };
+
+function mulberry(a) { return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function kepler(r) { return Math.sqrt(CONFIG.G * CONFIG.sunMass / r ** 3); }
+function makeWorld(seed) {
+  const C = CONFIG, rnd = mulberry(seed);
+  world.planetPhase = rnd() * TAU;
+  world.stations = [{ name: 'Home', r: C.homeOrbitR }, ...C.docks].map(d => ({ name: d.name, r: d.r, phase: rnd() * TAU, omega: kepler(d.r) }));
+  world.jobs = C.docks.map(() => ({ mass: C.cargoMin + Math.floor(rnd() * (C.cargoMax - C.cargoMin + 1)), deadline: null }));
+  const order = C.docks.map((_, i) => [rnd(), i]).sort((a, b) => a[0] - b[0]);
+  for (let k = 0; k < C.priorityDocks; k++) world.jobs[order[k][1]].deadline = Math.round(C.deadlineMin + rnd() * (C.deadlineMax - C.deadlineMin));
+}
+function planetPos(t) { const a = world.planetPhase + CONFIG.planetOmega * t; return [CONFIG.planetOrbitR * Math.cos(a), CONFIG.planetOrbitR * Math.sin(a)]; }
+function stationPos(i, t) { const s = world.stations[i], a = s.phase + s.omega * t; return [s.r * Math.cos(a), s.r * Math.sin(a)]; }
+function stationVel(i, t) { const s = world.stations[i], a = s.phase + s.omega * t, v = s.omega * s.r; return [-Math.sin(a) * v, Math.cos(a) * v]; }
+function launchState(from, t, bx, by, target) {
+  const p = stationPos(from, t), v = stationVel(from, t);
+  return { x: p[0], y: p[1], vx: v[0] + bx, vy: v[1] + by, t, t0: t, target, dT: 1e9, dP: 1e9 };
+}
+function pull(x, y, bx, by, m) {
+  const dx = bx - x, dy = by - y, r2 = dx * dx + dy * dy, r = Math.sqrt(r2) || 1e-9;
+  const a = CONFIG.G * m / (r2 + CONFIG.eps * CONFIG.eps);
+  return [a * dx / r, a * dy / r];
+}
+// THE step(): semi-implicit Euler, fixed dt. Navigator search, ghost paths and real flight all use it.
+function step(s) {
+  const dt = CONFIG.dt, p = planetPos(s.t);
+  const g1 = pull(s.x, s.y, 0, 0, CONFIG.sunMass), g2 = pull(s.x, s.y, p[0], p[1], CONFIG.planetMass);
+  s.vx += (g1[0] + g2[0]) * dt; s.vy += (g1[1] + g2[1]) * dt;
+  s.x += s.vx * dt; s.y += s.vy * dt; s.t += dt;
+  return outcome(s);
+}
+function outcome(s) {
+  const d = stationPos(s.target, s.t), p = planetPos(s.t);
+  s.dT = Math.hypot(s.x - d[0], s.y - d[1]); s.dP = Math.hypot(s.x - p[0], s.y - p[1]);
+  if (s.dT < CONFIG.captureRadius) return 'hit';
+  if (Math.hypot(s.x, s.y) < CONFIG.sunRadius) return 'hit the sun';
+  if (s.dP < CONFIG.planetRadius) return 'hit the planet';
+  if (Math.abs(s.x) > CONFIG.worldW / 2 || Math.abs(s.y) > CONFIG.worldH / 2) return 'lost in space';
+  if (s.t - s.t0 >= CONFIG.maxFlightTime) return 'out of time';
+  return null;
+}
+function simulate(from, tL, bx, by, target, wantPath) {
+  const s = launchState(from, tL, bx, by, target), path = wantPath ? [[s.x, s.y]] : null;
+  let res = null, minD = 1e9, minP = 1e9, tP = tL;
+  while (!res) {
+    res = step(s);
+    if (s.dT < minD) minD = s.dT;
+    if (s.dP < minP) { minP = s.dP; tP = s.t; }
+    if (path) path.push([s.x, s.y]);
+  }
+  return { res, minD, minP, tP, tEnd: s.t, path };
+}
+// Generator so the browser can spread the search over frames. Yields progress 0..1, returns all hits.
+function* searchRoutes(from, target, t0) {
+  const C = CONFIG, nA = C.searchAngles, dA = TAU / nA, dM = C.searchMagStep, cells = [], hits = [];
+  const total = C.searchDelays.length * nA + C.refineTop;
+  let done = 0;
+  const tryBurn = (d, ang, m) => {
+    const bx = Math.cos(ang) * m, by = Math.sin(ang) * m, r = simulate(from, t0 + d, bx, by, target);
+    if (r.res === 'hit') hits.push({ from, target, t0, delay: d, tL: t0 + d, bx, by, dv: m,
+      arrive: r.tEnd - t0, tP: r.tP, sling: r.minP < C.slingshotDist });
+    return r.minD;
+  };
+  for (const d of C.searchDelays) for (let ai = 0; ai < nA; ai++) {
+    for (let m = dM; m <= C.maxBurn + 1e-9; m += dM) cells.push({ d, ang: ai * dA, m, minD: tryBurn(d, ai * dA, m) });
+    yield ++done / total;
+  }
+  cells.sort((a, b) => a.minD - b.minD);
+  const k = C.refineSub;
+  for (const c of cells.slice(0, C.refineTop)) {
+    for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) {
+      const m = c.m + (j / (k - 1) - 0.5) * dM;
+      if (m > 0 && m <= C.maxBurn) tryBurn(c.d, c.ang + (i / (k - 1) - 0.5) * dA, m);
+    }
+    yield ++done / total;
+  }
+  return hits;
+}
+// Routes nobody would pick (slower AND costlier than another) are dropped.
+function pareto(hits) {
+  const s = [...hits].sort((a, b) => a.arrive - b.arrive || a.dv - b.dv), out = [];
+  let best = 1e9;
+  for (const h of s) if (h.dv < best - 0.5) { out.push(h); best = h.dv; }
+  return out;
+}
+function pickOptions(P) {
+  if (!P.length) return [];
+  const L = P.length - 1, aMin = P[0].arrive, aMax = P[L].arrive, fMax = P[0].dv, fMin = P[L].dv;
+  let bal = 0, bs = 1e9;
+  P.forEach((r, i) => { const sc = (r.arrive - aMin) / (aMax - aMin || 1) + (r.dv - fMin) / (fMax - fMin || 1); if (sc < bs) { bs = sc; bal = i; } });
+  const idx = new Set([0, bal, L]), n = Math.min(5, P.length);
+  for (let i = 1; i < n - 1; i++) {  // spread the rest evenly in arrival time
+    const want = aMin + (aMax - aMin) * i / (n - 1);
+    let bi = 0; P.forEach((r, j) => { if (Math.abs(r.arrive - want) < Math.abs(P[bi].arrive - want)) bi = j; });
+    idx.add(bi);
+  }
+  return [...idx].sort((a, b) => a - b).map(i => Object.assign(P[i], {
+    tags: [i === 0 && 'fastest', i === bal && 'balanced', i === L && 'cheapest'].filter(Boolean) }));
+}
+// PHYSICS-END
+
+function $(id) { return document.getElementById(id); }
+const cv = $('c'), ctx = cv.getContext('2d'), ch = $('chart'), cc = ch.getContext('2d');
+const COL = { ink: '#07070a', lime: '#d4ff2a', pink: '#ff2d87', sun: '#ff8a1c', cream: '#f1ead6', dim: '#6f6b5f' };
+const MONO = "'Space Mono', monospace", WIDE = "Michroma, 'Space Mono', sans-serif";
+let scale = 1, ox = 0, oy = 0, dpr = 1, simSpeed = 2, acc = 0, lastT = performance.now();
+let seed = 1, run, best = {};
+
+function newRun(s) {
+  seed = s; makeWorld(seed);
+  run = { T: 0, at: 0, fuel: CONFIG.fuelTank, delivered: CONFIG.docks.map(() => false), late: CONFIG.docks.map(() => false),
+    penalty: 0, mode: 'idle', target: null, search: null, progress: 0, cache: {}, hits: [], pareto: [], options: [],
+    sel: null, hover: null, route: null, waitUntil: 0, ship: null, trail: [], legs: 0 };
+  $('coords').textContent = `SECTOR 00 · DT 1/120 · SEED ${seed}`;
+  msg('Click a dock. Heavy cargo makes every burn cost more; priority docks pay a penalty if late.');
+  renderManifest(); renderRoutes();
+}
+function msg(t) { $('msg').textContent = t; }
+const allDelivered = () => run.delivered.every(Boolean);
+const cargoAboard = () => world.jobs.reduce((s, j, i) => s + (run.delivered[i] ? 0 : j.mass), 0);
+const load = () => (CONFIG.dryMass + cargoAboard()) / CONFIG.dryMass;
+const cost = (r) => r.dv * load();
+const affordable = (r) => cost(r) <= run.fuel + 1e-9;
+const isLate = (r) => { const j = world.jobs[r.target - 1]; return !!(j && j.deadline != null && r.t0 + r.arrive > j.deadline); };
+const name = (i) => world.stations[i].name;
+function canTarget(i) {
+  if (run.mode !== 'idle' || i === run.at) return false;
+  return i === 0 ? allDelivered() : !run.delivered[i - 1];
+}
+
+function selectTarget(i) {
+  if (!canTarget(i)) return;
+  run.target = i; run.sel = run.hover = null;
+  if (run.cache[i]) applyCache(i);
+  else { run.search = searchRoutes(run.at, i, run.T); run.progress = 0; run.hits = run.pareto = run.options = []; msg(`Plotting every trajectory to ${name(i)}…`); }
+  renderManifest(); renderRoutes();
+}
+function applyCache(i) {
+  const c = run.cache[i];
+  run.hits = c.hits; run.pareto = c.P; run.options = c.opts;
+  const ok = run.options.filter(affordable), P = c.P, L = P.length - 1;
+  run.sel = ok.find(r => r.tags.includes('balanced')) || ok[ok.length - 1] || null;
+  if (!P.length) msg(`No route to ${name(i)} from here right now. Try another dock or wait.`);
+  else if (!ok.length) msg(`Every route to ${name(i)} costs more than your ${run.fuel.toFixed(0)} fuel at load ×${load().toFixed(2)}.`);
+  else msg(`${c.hits.length} trajectories locked. ${P.length} worth flying:\nfastest ${P[0].arrive.toFixed(1)}s / ${cost(P[0]).toFixed(0)} fuel · cheapest ${P[L].arrive.toFixed(1)}s / ${cost(P[L]).toFixed(0)} fuel`);
+  renderRoutes();
+}
+function execute() {
+  if (run.mode !== 'idle' || run.search || !run.sel || !affordable(run.sel)) return;
+  run.route = run.sel; run.mode = 'wait'; run.cache = {};
+  msg(run.route.delay ? `Holding for the launch window: burn in ${run.route.delay}s.` : 'Burn.');
+  renderManifest(); renderRoutes();
+}
+function wait5() {
+  if (run.mode !== 'idle') return;
+  run.search = null; run.route = null; run.waitUntil = run.T + 5; run.mode = 'wait'; run.cache = {};
+  run.target = null; run.hits = run.pareto = run.options = []; run.sel = run.hover = null;
+  msg('Holding position 5s. The board moves; the clock runs.'); renderManifest(); renderRoutes();
+}
+function arrive(res) {
+  run.T = run.ship.t;
+  if (res !== 'hit') { run.mode = 'over'; msg(`Ship lost (${res}). That should never happen: the route was locked.\nR to retry.`); return; }
+  run.at = run.target; run.ship = null; run.route = null; run.legs++;
+  let note = '';
+  if (run.at > 0) {
+    const j = world.jobs[run.at - 1];
+    run.delivered[run.at - 1] = true;
+    if (j.deadline != null && run.T > j.deadline) { run.late[run.at - 1] = true; run.penalty += CONFIG.latePenalty; note = ` LATE: +${CONFIG.latePenalty}s penalty.`; }
+  }
+  run.target = null; run.hits = run.pareto = run.options = []; run.sel = run.hover = null;
+  if (run.at === 0 && allDelivered()) {
+    run.mode = 'over';
+    const score = run.T + run.penalty, prev = best[seed];
+    if (!prev || score < prev) best[seed] = score;
+    msg(`RUN COMPLETE. Score ${score.toFixed(1)} (${run.T.toFixed(1)}s + ${run.penalty}s penalties), ${run.fuel.toFixed(0)} fuel left.\nBest on this layout: ${best[seed].toFixed(1)}. R retry · N new layout.`);
+  } else {
+    run.mode = 'idle';
+    msg(`Delivered at ${name(run.at)}.${note} ${allDelivered() ? 'Manifest clear: plot the route home.' : `Load now ×${load().toFixed(2)}. Pick the next dock.`}`);
+  }
+  renderManifest(); renderRoutes();
+}
+
+function renderManifest() {
+  const m = $('manifest'); m.innerHTML = '<div class="dock hdr"><span>DOCK</span><span>CARGO</span><span>DEADLINE</span><span>STATUS</span></div>';
+  world.stations.forEach((s, i) => {
+    if (i === 0) return;
+    const j = world.jobs[i - 1], done = run.delivered[i - 1];
+    addRow(m, i, done ? 'done' : '', [`${s.name}-0${i}${run.at === i ? ' ◂' : ''}`, `${j.mass}t`,
+      j.deadline == null ? '—' : `<span class="hot dl" data-i="${i}">T${j.deadline}</span>`,
+      done ? (run.late[i - 1] ? '<span class="hot">LATE</span>' : 'DELIVERED') : 'CARGO']);
+  });
+  addRow(m, 0, allDelivered() ? '' : 'locked', [`HOME${run.at === 0 ? ' ◂' : ''}`, '', '', allDelivered() ? 'FINAL LEG' : 'LOCKED']);
+}
+function addRow(m, i, cls, cells) {
+  const d = document.createElement('div');
+  d.className = 'dock ' + cls + (run.target === i ? ' tgt' : '');
+  d.innerHTML = cells.map(c => `<span>${c}</span>`).join('');
+  d.onclick = () => selectTarget(i); m.append(d);
+}
+function renderRoutes() {
+  const box = $('routes'); box.innerHTML = '';
+  run.options.forEach(r => {
+    const d = document.createElement('div');
+    d.className = 'route' + (r === run.sel ? ' sel' : '') + (affordable(r) ? '' : ' no');
+    const tags = r.tags.map(t => `<span class="tag">${t}</span>`).join('') + (r.sling ? '<span class="tag sling">slingshot</span>' : '') + (isLate(r) ? '<span class="tag late">late +' + CONFIG.latePenalty + 's</span>' : '');
+    d.innerHTML = `${tags}<div class="row"><span>ARRIVE ${r.arrive.toFixed(1)}s</span><span>FUEL ${cost(r).toFixed(0)}</span><span>${r.delay ? 'BURN +' + r.delay + 's' : 'BURN NOW'}</span></div>`;
+    d.onmouseenter = () => { run.hover = r; }; d.onmouseleave = () => { run.hover = null; };
+    d.onclick = () => { if (affordable(r) && run.mode === 'idle') { run.sel = r; renderRoutes(); } };
+    box.append(d);
+  });
+}
+
+// ---------- input ----------
+function resize() {
+  dpr = devicePixelRatio || 1;
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+  const pw = 340;
+  scale = Math.min((innerWidth - pw) / CONFIG.worldW, innerHeight / CONFIG.worldH) * 0.96;
+  ox = (innerWidth - pw) / 2; oy = innerHeight / 2;
+  ch.width = 316 * dpr; ch.height = 150 * dpr; ch.style.width = '316px'; ch.style.height = '150px';
+}
+addEventListener('resize', resize); resize();
+function dockUnder(e) {
+  const wx = (e.clientX - ox) / scale, wy = (e.clientY - oy) / scale;
+  for (let i = 0; i < world.stations.length; i++) {
+    const p = stationPos(i, run.T);
+    if (Math.hypot(wx - p[0], wy - p[1]) * scale < 24) return i;
+  }
+  return -1;
+}
+cv.addEventListener('mousedown', e => { const i = dockUnder(e); if (i >= 0) selectTarget(i); });
+cv.addEventListener('mousemove', e => { const i = dockUnder(e); cv.style.cursor = i >= 0 && canTarget(i) ? 'pointer' : 'default'; });
+$('go').onclick = () => { execute(); $('go').blur(); };
+$('wait').onclick = () => { wait5(); $('wait').blur(); };
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); execute(); }
+  else if ('124'.includes(e.key)) simSpeed = +e.key;
+  else if (e.key === 'r' || e.key === 'R') newRun(seed);
+  else if (e.key === 'n' || e.key === 'N') newRun((Math.random() * 1e9) | 0);
+});
+// chart geometry (CSS px) shared by drawing and hover
+const CH = { w: 316, h: 150, pad: 28, aMax: 1, fMax: 1 };
+const chX = a => CH.pad + a / CH.aMax * (CH.w - CH.pad - 10);
+const chY = f => CH.h - CH.pad + 4 - f / CH.fMax * (CH.h - CH.pad - 10);
+function chartPick(e) {
+  const b = ch.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+  let bestR = null, bd = 10;
+  for (const r of run.pareto) { const d = Math.hypot(chX(r.arrive) - x, chY(cost(r)) - y); if (d < bd) { bd = d; bestR = r; } }
+  return bestR;
+}
+ch.addEventListener('mousemove', e => { run.hover = chartPick(e); });
+ch.addEventListener('mouseleave', () => { run.hover = null; });
+ch.addEventListener('click', e => { const r = chartPick(e); if (r && affordable(r) && run.mode === 'idle') { r.tags = r.tags || []; run.sel = r; renderRoutes(); } });
+
+// ---------- rendering ----------
+function sag(x, y, p) {
+  let dx0 = 0, dy0 = 0;
+  for (const [bx, by, m] of [[0, 0, CONFIG.sunMass], [p[0], p[1], CONFIG.planetMass]]) {
+    const dx = bx - x, dy = by - y, d = Math.hypot(dx, dy) || 1e-9;
+    const k = Math.min(CONFIG.gridSag * Math.sqrt(m) * 60 / (d + 60), d * 0.85);
+    dx0 += dx / d * k; dy0 += dy / d * k;
+  }
+  return [x + dx0, y + dy0];
+}
+function drawGrid(t) {
+  const p = planetPos(t), sp = CONFIG.gridSpacing, hw = CONFIG.worldW / 2, hh = CONFIG.worldH / 2;
+  ctx.strokeStyle = 'rgba(212,255,42,0.11)'; ctx.lineWidth = 1 / scale; ctx.beginPath();
+  for (let x = -hw; x <= hw + 0.1; x += sp) for (let y = -hh; y <= hh + 0.1; y += sp / 4) { const q = sag(x, y, p); y === -hh ? ctx.moveTo(q[0], q[1]) : ctx.lineTo(q[0], q[1]); }
+  for (let y = -hh; y <= hh + 0.1; y += sp) for (let x = -hw; x <= hw + 0.1; x += sp / 4) { const q = sag(x, y, p); x === -hw ? ctx.moveTo(q[0], q[1]) : ctx.lineTo(q[0], q[1]); }
+  ctx.stroke();
+}
+function disc(x, y, r, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
+function circle(x, y, r, c, w, dash) { ctx.strokeStyle = c; ctx.lineWidth = w / scale; ctx.setLineDash(dash ? dash.map(v => v / scale) : []); ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); ctx.setLineDash([]); }
+function label(t, x, y, c, font) { ctx.fillStyle = c; ctx.font = `${10 / scale}px ${font || MONO}`; ctx.fillText(t, x, y); }
+function line(x1, y1, x2, y2) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+
+function drawSun() {  // striped retro sun with halo rings
+  const R = CONFIG.sunRadius;
+  for (let i = 1; i <= 4; i++) circle(0, 0, R + i * 7, `rgba(255,138,28,${0.32 / i})`, 1);
+  const g = ctx.createLinearGradient(0, -R, 0, R);
+  g.addColorStop(0, '#ffe94a'); g.addColorStop(0.5, '#ff8a1c'); g.addColorStop(1, '#ff2d87');
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.clip();
+  ctx.fillStyle = g; ctx.fillRect(-R, -R, 2 * R, 2 * R); ctx.fillStyle = COL.ink;
+  for (let i = 0; i < 5; i++) ctx.fillRect(-R, R * 0.12 + i * R * 0.19, 2 * R, 0.8 + i * 0.9);
+  ctx.restore();
+}
+function drawPlanet(p) {  // halftone sphere lit from the sun
+  const R = CONFIG.planetRadius, d = Math.hypot(p[0], p[1]), lx = -p[0] / d, ly = -p[1] / d;
+  disc(p[0], p[1], R, '#16161b'); circle(p[0], p[1], R, '#f1ead655', 1);
+  ctx.fillStyle = COL.cream;
+  for (let y = -R; y <= R; y += 2.6) for (let x = -R; x <= R; x += 2.6) {
+    const nx = x / R, ny = y / R, q = nx * nx + ny * ny; if (q > 0.92) continue;
+    const lit = Math.max(0, nx * lx + ny * ly) * 0.9 + Math.sqrt(1 - q) * 0.15;
+    if (lit > 0.08) { ctx.beginPath(); ctx.arc(p[0] + x, p[1] + y, 1.25 * lit, 0, TAU); ctx.fill(); }
+  }
+}
+function reticle(x, y, r, c, w, dash) {
+  circle(x, y, r, c, w, dash); ctx.strokeStyle = c; ctx.lineWidth = w / scale;
+  for (let k = 0; k < 4; k++) { const a = k * TAU / 4 + Math.PI / 4, cs = Math.cos(a), sn = Math.sin(a); line(x + cs * (r + 3), y + sn * (r + 3), x + cs * (r + 9), y + sn * (r + 9)); }
+}
+function ship(x, y, vx, vy) {
+  const a = Math.atan2(vy, vx);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = COL.cream; ctx.strokeStyle = COL.ink; ctx.lineWidth = 1 / scale;
+  ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(-5, 5); ctx.lineTo(-2, 0); ctx.lineTo(-5, -5); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+}
+function drawGhost(r, alpha) {
+  if (!r.path) r.path = simulate(r.from, r.tL, r.bx, r.by, r.target, true).path;
+  ctx.globalAlpha = alpha;
+  for (let i = 0; i < r.path.length; i += 5) disc(r.path[i][0], r.path[i][1], i % 30 ? 1.3 : 2.4, COL.lime);
+  ctx.globalAlpha = 1;
+  const tA = r.t0 + r.arrive, d = stationPos(r.target, tA), late = isLate(r);
+  reticle(d[0], d[1], CONFIG.captureRadius + 4, late ? COL.pink : COL.lime, 1, [3, 3]);
+  label(`ETA +${r.arrive.toFixed(1)}s${late ? ' · LATE' : ''}`, d[0] + 26, d[1] + 14, late ? COL.pink : COL.lime);
+  if (r.sling) { const p = planetPos(r.tP); circle(p[0], p[1], CONFIG.planetRadius + 3, COL.sun, 1, [2, 2]); label('ASSIST', p[0] + 18, p[1] + 3, COL.sun); }
+  if (r.delay) { const b = stationPos(r.from, r.tL); circle(b[0], b[1], 7, COL.lime, 1.5); label(`BURN +${r.delay}s`, b[0] + 10, b[1] - 9, COL.lime); }
+}
+
+function draw() {
+  const T = run.T, W = innerWidth, H = innerHeight;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const bg = ctx.createRadialGradient(ox, oy, 50, ox, oy, Math.max(W, H) * 0.7);
+  bg.addColorStop(0, '#12100c'); bg.addColorStop(1, COL.ink); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * ox, dpr * oy);
+  drawGrid(T);
+  circle(0, 0, CONFIG.planetOrbitR, 'rgba(255,138,28,0.25)', 1, [2, 6]);
+  world.stations.forEach(s => circle(0, 0, s.r, 'rgba(241,234,214,0.14)', 1, [1, 5]));
+  drawSun(); drawPlanet(planetPos(T));
+  world.stations.forEach((s, i) => {
+    const q = stationPos(i, T);
+    if (i === 0) { circle(q[0], q[1], 9, COL.cream, 1.2); label('HOME', q[0] + 14, q[1] - 10, COL.dim); return; }
+    const j = world.jobs[i - 1], done = run.delivered[i - 1], c = done ? '#4a4840' : COL.pink;
+    reticle(q[0], q[1], CONFIG.captureRadius, c, run.target === i ? 2.6 : 1.5);
+    label(`${s.name}-0${i}`, q[0] + 26, q[1] - 14, done ? '#4a4840' : COL.cream, WIDE);
+    if (!done) label(`${j.mass}T${j.deadline != null ? ' · DL ' + Math.max(0, j.deadline - T).toFixed(0) + 's' : ''}`, q[0] + 26, q[1] - 2, j.deadline != null ? COL.pink : COL.dim);
+  });
+  const g = run.mode === 'idle' ? (run.hover || run.sel) : run.route;
+  if (g) drawGhost(g, run.mode === 'idle' ? 0.95 : 0.35);
+  if (run.ship) {
+    ctx.strokeStyle = COL.cream; ctx.lineWidth = 1.4 / scale; ctx.beginPath();
+    run.trail.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke();
+    ship(run.ship.x, run.ship.y, run.ship.vx, run.ship.vy);
+  } else { const q = stationPos(run.at, T), v = stationVel(run.at, T); ship(q[0], q[1], v[0], v[1]); }
+}
+
+function drawChart() {
+  const w = CH.w, h = CH.h, pad = CH.pad;
+  cc.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cc.fillStyle = '#0a0a0d'; cc.fillRect(0, 0, w, h);
+  cc.font = `9px ${MONO}`; cc.fillStyle = COL.dim;
+  cc.fillText('FUEL', 2, 10); cc.fillText('ARRIVAL · S FROM NOW →', pad, h - 4);
+  cc.strokeStyle = '#2a2a30'; cc.lineWidth = 1; cc.beginPath(); cc.moveTo(pad, 6); cc.lineTo(pad, h - pad + 4); cc.lineTo(w - 6, h - pad + 4); cc.stroke();
+  if (run.search) {
+    const bw = w - pad - 30, n = 24, filled = Math.round(n * run.progress);
+    for (let i = 0; i < n; i++) { cc.fillStyle = i < filled ? COL.lime : '#1d1d22'; cc.fillRect(pad + 10 + i * bw / n, h / 2 - 5, bw / n - 2, 10); }
+    cc.fillStyle = COL.cream; cc.fillText('SWEEPING TRAJECTORY SPACE', pad + 10, h / 2 - 12); return;
+  }
+  if (!run.hits.length) { cc.fillStyle = '#3a3a40'; cc.fillText('NO TARGET LOCKED', pad + 70, h / 2); return; }
+  const L = load();
+  CH.aMax = Math.ceil(Math.max(...run.hits.map(r => r.arrive)) / 5) * 5;
+  CH.fMax = Math.ceil(Math.max(CONFIG.maxBurn * L, run.fuel) / 20) * 20;
+  cc.fillStyle = '#4a4840';
+  for (let a = 5; a <= CH.aMax; a += 5) cc.fillText(a, chX(a) - 4, h - pad + 15);
+  for (let f = 40; f <= CH.fMax; f += 40) cc.fillText(f, 3, chY(f) + 3);
+  cc.fillStyle = 'rgba(212,255,42,0.22)';
+  for (const r of run.hits) cc.fillRect(chX(r.arrive) - 1, chY(r.dv * L) - 1, 2, 2);
+  const j = world.jobs[run.target - 1];
+  if (j && j.deadline != null) {
+    const x = chX(j.deadline - run.T);
+    cc.fillStyle = 'rgba(255,45,135,0.10)'; cc.fillRect(Math.max(pad, x), 6, w - 6 - Math.max(pad, x), h - pad - 2);
+    cc.strokeStyle = COL.pink; cc.beginPath(); cc.moveTo(x, 6); cc.lineTo(x, h - pad + 4); cc.stroke();
+    cc.fillStyle = COL.pink; cc.fillText('DEADLINE', Math.max(pad + 2, x + 3), 15);
+  }
+  const fy = chY(run.fuel);
+  cc.strokeStyle = COL.pink; cc.setLineDash([3, 3]); cc.beginPath(); cc.moveTo(pad, fy); cc.lineTo(w - 6, fy); cc.stroke(); cc.setLineDash([]);
+  cc.fillStyle = COL.pink; cc.fillText('TANK', w - 32, fy - 3);
+  cc.strokeStyle = COL.lime; cc.beginPath();
+  run.pareto.forEach((r, i) => i ? cc.lineTo(chX(r.arrive), chY(cost(r))) : cc.moveTo(chX(r.arrive), chY(cost(r)))); cc.stroke();
+  for (const r of run.pareto) {
+    const big = run.options.includes(r), x = chX(r.arrive), y = chY(cost(r));
+    cc.fillStyle = affordable(r) ? (r.sling ? COL.sun : COL.lime) : '#4a2030';
+    if (big) cc.fillRect(x - 3.5, y - 3.5, 7, 7); else { cc.beginPath(); cc.arc(x, y, 2.2, 0, TAU); cc.fill(); }
+    if (r === run.sel || r === run.hover) { cc.strokeStyle = COL.cream; cc.strokeRect(x - 6.5, y - 6.5, 13, 13); }
+  }
+}
+
+function frame(now) {
+  const real = Math.min((now - lastT) / 1000, 0.1); lastT = now;
+  if (run.search) {
+    const t0 = performance.now();
+    while (performance.now() - t0 < 14) {
+      const r = run.search.next();
+      if (r.done) { const P = pareto(r.value); run.cache[run.target] = { hits: r.value, P, opts: pickOptions(P) }; run.search = null; applyCache(run.target); break; }
+      run.progress = r.value;
+    }
+  }
+  if (run.mode === 'wait') {
+    const until = run.route ? run.route.tL : run.waitUntil;
+    run.T = Math.min(until, run.T + real * simSpeed);
+    if (run.T >= until) {
+      run.T = until;
+      if (run.route) {
+        const r = run.route;
+        run.fuel = Math.max(0, run.fuel - cost(r));
+        run.ship = launchState(r.from, r.tL, r.bx, r.by, r.target); run.trail = [[run.ship.x, run.ship.y]];
+        run.mode = 'fly'; acc = 0; msg(`En route to ${name(r.target)}.`);
+      } else { run.mode = 'idle'; msg('Board has moved. Pick a dock.'); renderRoutes(); }
+    }
+  } else if (run.mode === 'fly') {
+    acc += real * simSpeed;
+    while (acc >= CONFIG.dt && run.ship) {
+      acc -= CONFIG.dt;
+      const res = step(run.ship); run.trail.push([run.ship.x, run.ship.y]);
+      if (res) { arrive(res); break; }
+    }
+    if (run.ship) run.T = run.ship.t;
+  }
+  $('clock').textContent = run.T.toFixed(1);
+  $('score').textContent = (run.T + run.penalty).toFixed(1);
+  $('load').textContent = '×' + load().toFixed(2);
+  $('fuelTxt').textContent = run.fuel.toFixed(0) + ' / ' + CONFIG.fuelTank + '  ·  ' + simSpeed + 'X SIM';
+  $('fuelFill').style.width = (100 * run.fuel / CONFIG.fuelTank) + '%';
+  $('go').disabled = !(run.mode === 'idle' && !run.search && run.sel && affordable(run.sel));
+  $('wait').disabled = run.mode !== 'idle';
+  draw(); drawChart();
+  requestAnimationFrame(frame);
+}
+newRun(1);
+requestAnimationFrame(frame);
+</script>
+</body></html>
