@@ -1887,12 +1887,13 @@ const ACH_TRIGGERS = [
   [/^Boarded the derelict|^Fled a haunted freighter/, 'ghost'],
 ];
 function achieve(id) {
-  if (!G || !G.ach || G.ach[id] || !ACH[id]) return;
-  G.ach[id] = G.T; const [title, line, reward, bonus] = ACH[id];
+  if (!G || !G.ach || G.ach[id] != null || !ACH[id]) return;
+  G.ach[id] = Math.max(G.T, 0.01);   // never 0: 0 reads as 'not yet' elsewhere, and re-fired every frame on day one
+  const [title, line, reward, bonus] = ACH[id];
   if (bonus && bonus.respect) G.respect += bonus.respect;
   story(`ACHIEVEMENT: ${title}. ${line}`);
   TOASTS.push({ id: ++toastN, ach: [title, line, reward], day: day() }); trimToasts();
-  sfx.ach(); drawToasts(true);
+  setTimeout(() => sfx.ach(), 550); drawToasts(true);   // let the coin or thud that caused it finish first
 }
 function watchAchievements() {   // cheap checks, every frame
   if (!G || !G.ach) return;
@@ -2425,14 +2426,14 @@ const SND = { on: true, ctx: null, buf: null };
 function au() { if (!SND.ctx) { try { SND.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { SND.ctx = null; } } return SND.ctx; }
 function noiseBuf(c) { if (!SND.buf) { const b = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; SND.buf = b; } return SND.buf; }
 function tone(f, t0, dur, type, vol, slide) {
-  const c = SND.on && au(); if (!c) return;
+  const c = SND.on && Date.now() >= (SND.hushUntil || 0) && au(); if (!c) return;
   const t = c.currentTime + t0, o = c.createOscillator(), g = c.createGain();
   o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
   g.gain.setValueAtTime(vol || 0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
 }
 function noise(t0, dur, vol, freq) {
-  const c = SND.on && au(); if (!c) return;
+  const c = SND.on && Date.now() >= (SND.hushUntil || 0) && au(); if (!c) return;
   const t = c.currentTime + t0, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
   s.buffer = noiseBuf(c); f.type = 'bandpass'; f.frequency.value = freq || 800;
   g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -2872,6 +2873,7 @@ function drawDev() {
     <li>Outposts found: ${POI_IDS.filter(i => G.found[i]).length} of ${POI_IDS.length}</li></ul></div>`;
 }
 function devAct(k, arg) {
+  SND.hushUntil = Date.now() + 1200;   // cheats don't get a soundtrack
   const parked = () => { if (G.ship || G.mode !== 'docked') { toast('Dock first. Playtest mode can bend time, not physics mid-burn.'); return false; } return true; };
   if (k === 'money') G.money += 500;
   else if (k === 'resp') G.respect += 5;
