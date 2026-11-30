@@ -697,7 +697,10 @@ function makeOffers(i) {
   if (G.rel.dusty <= -2) out[0].taken = true;   // Dusty snipes a job when he's mad at you
   return out;
 }
-function greet(i) {
+// Spoken lines get quote marks. Lines already in quotes are left alone; inner quotes become single quotes.
+function sayQ(t) { t = String(t || '').trim(); if (!t || t[0] === '"' || t[0] === '“') return t; return '"' + t.replace(/"/g, "'") + '"'; }
+function greet(i) { return sayQ(greetRaw(i)); }
+function greetRaw(i) {
   if (isPoi(i)) return poiGreet(i);
   const k = STN[i].who, r = G.rel[k], f = G.flags, d = G.dusty;
   if (!G.seen[i]) { G.seen[i] = 1;
@@ -796,7 +799,8 @@ const REGULARS = [
   [{ id: 'clerk', name: 'Clerk Fennimore', face: 'clerk' }, { id: 'board', name: 'The wanted board', face: 'board' }],
   [{ id: 'sprocket', name: 'Sprocket, scavenger bot', face: 'sprocket' }, { id: 'ida', name: 'One-Eyed Ida, bartender', face: 'ida' }],
 ];
-function regularLine(r) {
+function regularLine(r) { const t = regularLineRaw(r); return r.id === 'board' ? t : sayQ(t); }
+function regularLineRaw(r) {
   const n = G.news, d = G.dusty, px = G.passenger, f = G.flags, F = (k, a) => fresh('reg_' + k, a);
   switch (r.id) {
     case 'lou':
@@ -1894,7 +1898,7 @@ function navSay(key, force) {
   if (!el || !G || !NAV_LINES[key] || (!force && now < navUntil) || (navCool[key] && now - navCool[key] < (key === 'lowfuel' || key === 'lowhull' ? 60000 : 25000) && !force)) return;
   navCool[key] = now; navUntil = now + 4200;
   const pool = typeof NAV_LINES[key] === 'function' ? NAV_LINES[key]() : NAV_LINES[key];
-  el.innerHTML = `<b>NAV</b><span>${fresh('nav_' + key, pool)}</span>`; el.className = 'on';
+  el.innerHTML = `<b>NAV</b><span>${sayQ(fresh('nav_' + key, pool))}</span>`; el.className = 'on';
   clearTimeout(el._t); el._t = setTimeout(() => { el.className = ''; }, 4200);
 }
 function watchNav() {   // things worth a remark, checked every frame
