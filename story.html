@@ -1,7 +1,7 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>Haul Stars: Season One</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Major+Mono+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Major+Mono+Display&family=Michroma&display=swap" rel="stylesheet">
 <style>
 :root{--space:#13141d;--paper:#efe4cc;--paper2:#e4d5b4;--ink:#1d1b22;--tomato:#e4472d;--orange:#ef8a2a;--mustard:#f0b43a;--teal:#2a8c83;--cobalt:#2d4fae;--pink:#e46a9c;--mint:#a5dccb;--cream:#f6ecd6;--P:390px;--dim:#5b5850;--dim2:#6f6b5f;--line:#1d1b2233;--shd:var(--ink)}
 *{box-sizing:border-box}
@@ -316,6 +316,7 @@ footer .sp{flex:1}
 #coach .ch{display:flex;gap:10px;align-items:center;margin-bottom:6px}#coach .ch .mini{width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;overflow:hidden;flex:none}#coach .ch .mini svg{width:100%;height:100%;display:block}
 #coach .ck{font:700 10px 'Archivo Narrow',sans-serif;letter-spacing:.14em;color:var(--tomato)}#coach .cn{font:600 15px 'Archivo Narrow',sans-serif;letter-spacing:.03em}
 #coach p{margin:4px 0}#coach b{color:var(--tomato)}#coach .crow{display:flex;gap:8px;align-items:center;margin-top:10px}#coach .crow .sp{flex:1}
+#coach .cx{position:absolute;top:6px;right:8px;background:none;border:0;font:700 15px 'Archivo Narrow',sans-serif;color:var(--ink);cursor:pointer;padding:2px 4px;line-height:1}#coach .cx:hover{color:var(--tomato)}
 #coach .skip{background:none;border:0;padding:0;font:12px 'IBM Plex Mono',monospace;color:var(--dim);text-decoration:underline;cursor:pointer}
 #coach .wait{font:italic 12px 'IBM Plex Mono',monospace;color:var(--dim)}
 #coach .dots{font:11px 'IBM Plex Mono',monospace;color:var(--dim)}
@@ -327,10 +328,19 @@ footer .sp{flex:1}
 #splash .burst{position:absolute;width:1400px;height:1400px;left:50%;top:50%;margin:-700px 0 0 -700px;background:repeating-conic-gradient(from 0deg,#e4472d22 0 5deg,transparent 5deg 15deg);border-radius:50%}
 .splash-in{position:relative;text-align:center;color:var(--cream);max-width:min(900px,94vw);padding:20px}
 #splash .kick{font:700 13px 'Archivo Narrow',sans-serif;letter-spacing:.3em;color:var(--mustard)}
-#splash .ttl{font:clamp(34px,7vw,84px)/1.1 'Major Mono Display',monospace;text-transform:lowercase;color:var(--cream);margin:14px 0 18px;text-shadow:5px 5px 0 var(--tomato);white-space:nowrap}
+#splash .ttl{font:400 clamp(34px,6.6vw,92px)/1.05 'Michroma',sans-serif;text-transform:uppercase;letter-spacing:.05em;-webkit-text-stroke:4px var(--cream);paint-order:stroke fill;color:var(--cream);margin:14px 0 18px;text-shadow:5px 5px 0 var(--tomato);white-space:nowrap}
 #splash .ttl span{display:inline-block}
+#splash .sset-b{margin-top:16px;background:none;border:0;color:var(--cream);opacity:.75;font:600 13px 'Archivo Narrow',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:4px}#splash .sset-b:hover{opacity:1;color:var(--mustard)}
+#splash .sset{display:none;margin:12px auto 0;width:320px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--tomato);padding:10px 14px;text-align:left}#splash .sset.on{display:block}
+#splash .sset h4{margin:2px 0 6px;font:700 12px 'Archivo Narrow',sans-serif;letter-spacing:.14em;color:var(--tomato)}
+#splash .srow{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}#splash .srow:first-of-type{border-top:0}#splash .srow span{flex:1}#splash .srow small{display:block;font-size:11px;color:var(--dim)}
+#splash .tog{min-width:58px;padding:4px 8px;font:700 12px 'Archivo Narrow',sans-serif;letter-spacing:.08em;border:2px solid var(--ink);background:var(--cream);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--shd)}#splash .tog.on{background:var(--ink);color:var(--cream)}
 #splash .tag2{font-size:15px;line-height:1.6;margin-bottom:24px}#splash .tag2.small{font-size:12px;opacity:.7;margin:18px 0 0}
-#splash .go{font-size:20px;padding:12px 26px}
+#splash .go{font:700 24px/1 'Archivo Narrow',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:16px 30px 14px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--mustard);display:inline-flex;flex-direction:column;align-items:center;gap:6px;transition:transform .12s,box-shadow .12s;animation:goPulse 2.4s ease-in-out 1.6s infinite}
+#splash .go small{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:none;opacity:.85}
+#splash .go:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:9px 9px 0 var(--mustard);animation:none}
+#splash .go:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--mustard)}
+@keyframes goPulse{0%,100%{transform:scale(1)}8%{transform:scale(1.06) rotate(-1.5deg)}16%{transform:scale(1) rotate(1deg)}24%{transform:scale(1)}}
 /* ---- dark mode ---- */
 html.dark{--paper:#24222c;--paper2:#2f2c39;--cream:#1b1a22;--ink:#efe4cc;--dim:#b3ab98;--dim2:#a39b88;--line:#efe4cc33;--shd:#05050a}
 html.dark .lt.ach,html.dark .tach,html.dark #ach,html.dark #navsay,html.dark #dev,html.dark .tst.tach{background:#0d0d13;color:#f6ecd6}
@@ -347,9 +357,11 @@ html.dark .lt.ach .sq,html.dark .lrow.ach .sq{color:var(--mustard)}
 <div id="splash" class="gone"><div class="burst"></div><div class="splash-in">
   <div class="kick">A TRUCKING SEASON IN THE OUTER ORBITS</div>
   <div class="ttl"></div>
-  <div class="tag2">Twelve days. Three docks. One Dusty Valentine, who is insufferable.<br>Haul cargo, make friends, make enemies, and win a trophy that is mostly decorative.</div>
-  <button class="btn hot go" onclick="openRigEditor('start')">Start the season</button>
+  <div class="tag2">Haul cargo, make friends, make enemies, and win a trophy that is mostly decorative.</div>
+  <button class="btn hot go" onclick="openRigEditor('start')">Fire up the rig →</button>
   <div class="tag2 small">Sound on. Space launches. Scroll zooms. Drag pans.</div>
+  <button class="sset-b" data-sset="toggle">⚙ Settings</button>
+  <div class="sset" id="sset"></div>
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <div id="hint"></div><div id="toast"></div>
@@ -1896,8 +1908,18 @@ function rigClick(e) {
       if (changed) story(`Repainted the ${RIG.name} ${paintOf(RIG.paint).name} at Sprocket's Garage. Sprocket beeped approvingly.`);
       hideModal(); G.mode = 'docked'; G.greeting = '"BEEP. IT IS BEAUTIFUL. I AM NOT CRYING. MY EYES ARE LEAKING OIL."'; renderPanel(); hornSound(RIG.horn); return;
     }
-    RIG = RIG_VIEW; RIG_VIEW = null; saveRig(); newGame(); startSeason(); hornSound(RIG.horn);
+    if (RIGGO) return;   // already on its way
+    RIGGO = { t0: nowS(), fired: false };   // the preview plays the take-off, then the season starts
+    document.querySelectorAll('[data-rig]').forEach(b => b.disabled = true);
+    hornSound(RIG_VIEW.horn); noise(0.15, 0.55, 0.06, 160);   // honk, then the engine spools up
+    return;
   }
+}
+// Take-off from the rig editor: wind up, hold, then gone off the right edge. Times are in seconds.
+let RIGGO = null;
+const RG = { back: 0.42, hold: 0.62, out: 1.3, end: 1.65 };
+function rigGoCommit() {
+  RIG = RIG_VIEW; RIG_VIEW = null; RIGGO = null; saveRig(); newGame(); startSeason();
 }
 document.addEventListener('click', rigClick);
 document.addEventListener('input', e => { if (RIG_VIEW && (e.target.id === 'rigName' || e.target.id === 'rigHandle')) { RIG_VIEW[e.target.id === 'rigName' ? 'name' : 'handle'] = e.target.value; } });
@@ -1906,7 +1928,31 @@ function drawRigPreview() {
   const c = cv2.getContext('2d'), W = 440, H = 170, t = nowS();
   c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#101320'; c.fillRect(0, 0, W, H);
   for (const s of TVSTARS) { tvDisc(c, (((s.x - t * 0.03 * s.v) % 1) + 1) % 1 * W, s.y * H, s.s, CREAM); }
-  tvRocket(c, 210, 85 + Math.sin(t * 2) * 4, 9, 'ME', 0, true, Math.sin(t * 0.8) * 0.06);
+  if (!RIGGO) tvRocket(c, 210, 85 + Math.sin(t * 2) * 4, 9, 'ME', 0, true, Math.sin(t * 0.8) * 0.06);
+  else {
+    const g = t - RIGGO.t0, ease = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3), easeIn = x => Math.pow(clamp(x, 0, 1), 3.2);
+    const wind = ease(g / RG.back), go = easeIn((g - RG.hold) / (RG.out - RG.hold));
+    // anticipation: ease back and crouch, shaking harder the longer it holds; release: stretch and shoot right
+    const shake = g < RG.hold ? clamp(g / RG.hold, 0, 1) * 2.4 : Math.max(0, 1 - (g - RG.hold) * 4) * 3;
+    const x = 210 - 28 * wind + 28 * wind * clamp((g - RG.hold) * 8, 0, 1) + go * (W + 160 - 182), y = 85 + (Math.random() - 0.5) * shake;
+    const sx = g < RG.hold ? 1 - 0.12 * wind : 1 + 0.35 * clamp((g - RG.hold) * 5, 0, 1) - 0.15 * go, sy = g < RG.hold ? 1 + 0.1 * wind : 1 - 0.18 * clamp((g - RG.hold) * 5, 0, 1);
+    if (g > RG.hold) {   // a smoke puff left behind at the launch point, and stars smeared into streaks
+      const u = clamp((g - RG.hold) / 0.8, 0, 1), px = 150;
+      for (let k = 0; k < 6; k++) { c.globalAlpha = (1 - u) * 0.55; tvDisc(c, px - u * (20 + k * 9), 85 + Math.sin(k * 2.1) * (6 + u * 18), 8 + u * (10 + k * 3), k % 2 ? '#6f6b5f' : '#9a9a9a'); }
+      c.globalAlpha = 1; c.strokeStyle = 'rgba(246,236,214,0.45)'; c.lineWidth = 1.5;
+      const streak = 30 + 260 * go;
+      for (const st of TVSTARS) { const sxp = (((st.x - t * 0.03 * st.v) % 1) + 1) % 1 * W; c.beginPath(); c.moveTo(sxp, st.y * H); c.lineTo(sxp - streak * st.v, st.y * H); c.stroke(); }
+    }
+    const fl = g < RG.hold ? 8 + 16 * clamp(g / RG.hold, 0, 1) + Math.random() * 6 : 34 + 40 * clamp((g - RG.hold) * 3, 0, 1) + Math.random() * 12;
+    c.save(); c.translate(x, y); c.scale(sx, sy);
+    c.fillStyle = Math.random() < 0.5 ? '#f0b43a' : '#ef8a2a'; c.beginPath(); c.moveTo(-50, -10); c.lineTo(-50 - fl, 0); c.lineTo(-50, 10); c.closePath(); c.fill();
+    c.fillStyle = '#fff4d0'; c.beginPath(); c.moveTo(-50, -5); c.lineTo(-50 - fl * 0.5, 0); c.lineTo(-50, 5); c.closePath(); c.fill();
+    tvRocket(c, 0, 0, 9, 'ME', 0, true, g < RG.hold ? -0.05 * wind : 0);
+    c.restore();
+    if (g > RG.hold && !RIGGO.fired) { RIGGO.fired = true; sfx.launch(); const cd = document.querySelector('.card'); if (cd && window.gsap) gsap.fromTo(cd, { x: -6 }, { x: 0, duration: 0.35, ease: 'elastic.out(1.2, 0.3)' }); }
+    if (g > RG.out) { c.globalAlpha = clamp(1 - (g - RG.out) / 0.3, 0, 1) * 0.6; c.fillStyle = '#fff4d0'; c.fillRect(W - 8, 0, 8, H); c.globalAlpha = 1; }   // a flash where it left
+    if (g > RG.end) { rigGoCommit(); return; }
+  }
   c.fillStyle = CREAM; c.font = "700 15px 'Archivo Narrow', sans-serif"; c.fillText((RIG_VIEW.name || '').toUpperCase(), 16, 26);
   c.fillStyle = '#f0b43a'; c.font = "600 12px 'Archivo Narrow', sans-serif"; c.fillText('DRIVEN BY ' + (RIG_VIEW.handle || '').toUpperCase(), 16, 44);
 }
@@ -3409,9 +3455,24 @@ function startSeason() {
   au(); if (SND.ctx && SND.ctx.state === 'suspended') SND.ctx.resume(); sfx.go();
   const s = document.getElementById('splash');
   if (window.gsap) gsap.to(s, { opacity: 0, duration: 0.6, onComplete: () => s.className = 'gone' }); else s.className = 'gone';
-  let done = false; try { done = localStorage.getItem('haulstars.coach') === 'done'; } catch (e) { }
-  if (!done) setTimeout(() => startCoach(false), 900);
+  if (guideOn()) setTimeout(() => startCoach(false), 900);
 }
+
+// Title-screen settings: the guide, sound, and panel theme.
+function drawSplashSettings() {
+  const el = document.getElementById('sset'); if (!el) return;
+  const row = (k, on, label, sub) => `<div class="srow"><span>${label}<small>${sub}</small></span><button class="tog ${on ? 'on' : ''}" data-sset="${k}">${on ? 'ON' : 'OFF'}</button></div>`;
+  el.innerHTML = `<h4>SETTINGS</h4>${row('guide', guideOn(), "Mabel's guide", 'Walks you through your first delivery when the season starts')}${row('sound', SND.on, 'Sound', 'Engines, horns, and the occasional cow')}${row('dark', isDark(), 'Dark panels', 'Side panel and cards in the dark theme')}`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-sset]'); if (!b) return; const k = b.dataset.sset, el = document.getElementById('sset');
+  if (k === 'toggle') { el.classList.toggle('on'); drawSplashSettings(); }
+  if (k === 'guide') setGuide(!guideOn());
+  if (k === 'sound') { SND.on = !SND.on; try { renderHud(); updateLive(); } catch (err) { } }
+  if (k === 'dark') { setTheme(isDark() ? 'light' : 'dark'); try { renderPanel(); renderHud(); updateLive(); } catch (err) { } }
+  if (k !== 'toggle') drawSplashSettings();
+  if (SND.on) sfx.click();
+});
 
 // ============================ FIRST RUN: MABEL SHOWS YOU THE ROPES ============================
 // A handful of steps, each pointing at the one thing to do next and waiting for you to do it.
@@ -3437,7 +3498,10 @@ function startCoach(replay) {
   if (replay && G.cargo) COACH.i = G.mode === 'docked' ? 2 : 4;   // replaying mid-job: skip ahead to where you are
   drawCoach(true);
 }
-function endCoach() { COACH.on = false; try { localStorage.setItem('haulstars.coach', 'done'); } catch (e) { } drawCoach(); }
+// The guide is a setting: on means Mabel walks you through the next season you start. Finishing or closing it turns it off.
+function guideOn() { try { return localStorage.getItem('haulstars.coach') !== 'done'; } catch (e) { return true; } }
+function setGuide(on) { try { localStorage.setItem('haulstars.coach', on ? 'on' : 'done'); } catch (e) { } }
+function endCoach() { COACH.on = false; setGuide(false); drawCoach(); }
 function coachTick() {   // called every frame: advance when you've done the thing, and keep the spotlight on its target
   if (!COACH.on) return;
   const st = COACH_STEPS[COACH.i];
@@ -3451,7 +3515,7 @@ function drawCoach(fresh) {
   const st = COACH_STEPS[COACH.i], el = st.at && st.at(), ready = !st.done || st.done();
   if (fresh || box.dataset.step !== st.id || box.dataset.ready !== String(ready)) {
     box.dataset.step = st.id; box.dataset.ready = String(ready);
-    box.innerHTML = `<div class="ch"><span class="mini">${portrait('mabel')}</span><div><div class="ck">MABEL SHOWS YOU THE ROPES</div><div class="cn">${['The goal', 'Take a job', 'Pick a lane', 'Launch', 'On the road', 'You made it'][COACH.i]}</div></div></div>
+    box.innerHTML = `<button class="cx" data-coach="skip" title="Close the guide. Turn it back on in Settings on the title screen, or from the menu.">✕</button><div class="ch"><span class="mini">${portrait('mabel')}</span><div><div class="ck">MABEL SHOWS YOU THE ROPES</div><div class="cn">${['The goal', 'Take a job', 'Pick a lane', 'Launch', 'On the road', 'You made it'][COACH.i]}</div></div></div>
       <div>${st.text()}</div>
       <div class="crow">${st.next ? (ready ? `<button class="btn hot" data-coach="next">${st.next}</button>` : `<span class="wait">${st.wait || ''}</span>`) : `<span class="wait">${st.wait || ''}</span>`}<span class="sp"></span><span class="dots">${COACH.i + 1} / ${COACH_STEPS.length}</span>${COACH.i < COACH_STEPS.length - 1 ? '<button class="skip" data-coach="skip">skip</button>' : ''}</div>`;
     if (fresh && window.gsap) gsap.from(box, { y: 10, opacity: 0, duration: 0.3, ease: 'back.out(2)' });
