@@ -172,6 +172,10 @@ footer .sp{flex:1}
 .pc i{font-style:normal;font-size:16px}.pc.red{color:var(--tomato)}
 .hand .tot{margin-left:10px;font:500 20px 'IBM Plex Mono',monospace}
 .verdict{font-style:italic}
+.rlwrap{display:flex;justify-content:center;margin:6px 0 4px}#rlc{width:300px;height:300px;display:block}
+.rlbets{display:flex;gap:8px;flex-wrap:wrap}.rlbets .btn{flex:1;min-width:120px}
+.rlbets .btn.r{background:var(--tomato);color:#f6ecd6}.rlbets .btn.k{background:#1d1b22;color:#f6ecd6}.rlbets .btn.z{background:#2f7d4a;color:#f6ecd6}
+.rlres{display:flex;align-items:center;gap:10px;margin:8px 0}.rlres .pk{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:2px solid var(--ink);border-radius:50%;font:700 22px 'Archivo Narrow',sans-serif;color:#f6ecd6;box-shadow:2px 2px 0 var(--shd)}
 .fortune{font-size:14px;line-height:1.55;background:var(--cream);border:2px dashed var(--ink);padding:10px 12px}
 /* money and respect floaters */
 .floater{position:fixed;z-index:50;pointer-events:none;font:700 15px 'Archivo Narrow',sans-serif;letter-spacing:.04em;padding:1px 7px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--shd)}
@@ -614,7 +618,7 @@ const POIS = {
 };
 // Each place has one or two things to do that you can't do anywhere else.
 const POI_ACTS = {
-  8: [{ id: 'roulette', label: 'Spin the roulette wheel', note: 'bet 20 cr on red', ok: () => G.money >= 20, go: () => { if (Math.random() < 0.45) { G.money += 20; return 'Red! Velvet Vance applauds with exactly two fingers. "Enjoy it. Luck is a loan."'; } G.money -= 20; return '"Black. Unlucky," purrs Vance. "Lucky for me, though. I do love symmetry."'; } },
+  8: [{ id: 'roulette', label: 'Spin the roulette wheel', note: 'bet 20 cr · red, black or the zero', ok: () => G.money >= 20, go: () => { openRoulette(); return null; } },
        { id: 'case', label: 'Case the joint', note: 'for the Big Score · better odds', ok: () => G.heist && G.heist.stage === 'recruit' && G.heist.cased < 2, go: () => { G.heist.cased++; story(`Cased the Lucky Seven (${G.heist.cased} of 2). Counted the guards, the cameras and the exits. Ordered a drink, for cover.`); return G.heist.cased === 1 ? 'You count four guards, nine cameras and one service door with a broken lock. Vance watches you from the stage the whole time. Smiling.' : 'Second visit. You notice the vault has a twin, a decoy. You notice the bin truck leaves at midnight. You notice Vance noticing you. Everyone is noticing.'; } }],
   3: [{ id: 'stars', label: 'Read the stars', note: "8 cr · tomorrow's news, today", ok: () => G.money >= 8, go: () => { G.money -= 8; G.newsNext = rollNews(); const n = G.newsNext, b = []; if (n.inspectors) b.push('inspectors at every dock'); if (n.pirates) b.push('pirates near the sun'); if (n.junk) b.push('a junk storm off Old Heavy'); return `Quill squints into the eyepiece. "Tomorrow: ${b.length ? b.join(', ') : 'a quiet day, for once'}. And Dusty is heading for ${STN[G.dusty.to].short}."`; } },
        { id: 'frag', label: 'Buy a star-map fragment', note: '25 cr', ok: () => G.money >= 25 && G.hold.length < holdMax(), go: () => { G.money -= 25; addItem('mapfrag'); return '"I have dozens. I keep finding them in my socks."'; } }],
@@ -932,7 +936,7 @@ function act(a, arg) {
     else { const t = useItem(it); if (t) { toast(t); } }
     renderPanel(); return;
   }
-  if (G.mode !== 'docked' && !['tow', 'newgame', 'ask', 'fix', 'ignore'].includes(a)) return;
+  if (!docked() && !['tow', 'newgame', 'ask', 'fix', 'ignore'].includes(a)) return;
   if (a === 'sell') { const it = G.hold[+arg], pr = it && priceAt(it, G.at); if (pr) { G.hold.splice(+arg, 1); G.money += pr; G.greeting = pick(SELL_LINES); if (['tiara', 'hat', 'recipe', 'chick'].includes(it.id)) story(`Sold ${it.name} at ${STN[G.at].short} for ${pr} credits.`); } renderPanel(); return; }
   if (a === 'gift') { const it = G.hold[+arg], who = STN[G.at].who, lk = it && likesAt(it, G.at); if (lk) { G.hold.splice(+arg, 1); relAdd(who, lk); G.lastSeen[who] = G.T; G.greeting = GIFT_LINES[it.id + '|' + who] || `${CHAR[who].name} accepts the ${it.name} with visible delight.`; story(`Gave ${CHAR[who].name} the ${it.name}. ${CHAR[who].name} will remember that.`); } renderPanel(); return; }
   if (a === 'accept' && G.race) { toast('No jobs while racing. You are a racer now. Act like it.'); return; }
@@ -953,7 +957,7 @@ function act(a, arg) {
     if (px.wanted) { G.money += 60; relAdd('gov', 1); story(`Turned ${px.name} in at the Port for a 60 credit bounty. They cursed you in three languages.`); G.greeting = 'Excellent work, citizen. Your bounty has been processed. Eventually. Now, actually.'; }
     else { relAdd('gov', -1); story(`Accused ${px.name} of being a fugitive. They were not. The Governor was not amused.`); G.greeting = 'This person is a registered dentist. You have wasted forty minutes of my time.'; }
   }
-  else if (a === 'poi') { const A = (POI_ACTS[G.at] || [])[+arg]; if (A && !G.visit['p' + arg] && (!A.ok || A.ok())) { G.visit['p' + arg] = 1; G.greeting = A.go(); } }
+  else if (a === 'poi') { const A = (POI_ACTS[G.at] || [])[+arg]; if (A && !G.visit['p' + arg] && (!A.ok || A.ok())) { G.visit['p' + arg] = 1; const r = A.go(); if (r == null) return; G.greeting = r; } }
   else if (a === 'rest') { G.rests = (G.rests || 0) + 1; if (G.rests === 5) achieve('rest5'); advanceDocked(3); }
   else if (a === 'launch') { launch(); return; }
   else if (a === 'ask') { if (G.mode === 'fly' && navTarget() != null) offerFix('ask'); return; }
@@ -963,12 +967,27 @@ function act(a, arg) {
   else if (a === 'newgame') { if (confirm('Abandon this season and start a new one?')) newGame(); return; }
   renderPanel();
 }
-function advanceDocked(s) { G.T += s; dustyTick(); const d = G.dest; clearRoutes(); if (G.T >= seasonEnd()) endSeason(); else if (d != null) setDest(d); }
+// Waiting at a dock plays out: the clock runs fast for a moment so you watch the planets slide round, then the
+// navigator re-plots whatever you'd picked. The dock's buttons are locked until it settles.
+let DW = null;
+function advanceDocked(s) {
+  if (DW) return;
+  DW = { from: G.T, to: G.T + s, t0: nowS(), dur: clamp(s * 0.45, 1.2, 2.6), dest: G.dest };
+  clearRoutes(); sfx.click();
+}
+function tickDockWait() {
+  if (!DW) return;
+  const u = clamp((nowS() - DW.t0) / DW.dur, 0, 1), e = u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
+  G.T = DW.from + (DW.to - DW.from) * e; dustyTick();
+  if (G.T >= seasonEnd()) { DW = null; endSeason(); return; }
+  if (u >= 1) { const d = DW.dest; DW = null; renderPanel(); if (d != null) setDest(d); }
+}
+const docked = () => G.mode === 'docked' && !DW;
 
 // ============================ NAVIGATOR ============================
 function clearRoutes() { G.search = null; G.routes = null; G.sel = null; G.dest = null; G.progress = 0; }
 function setDest(i) {
-  if (G.mode !== 'docked' || i === G.at) return;
+  if (!docked() || i === G.at) return;
   G.dest = i; G.routes = null; G.sel = null; G.burn = [0, 0]; G.progress = 0;
   G.search = searchRoutes(G.at, i, G.T); renderPanel();
 }
@@ -1041,7 +1060,7 @@ function commitBurn() {
   G.burn = [0, 0]; G.mode = 'fly'; G.lastBurnT = G.T; renderPanel();
 }
 function flyTick() {
-  step(G.ship); G.T = G.ship.t; dustyTick(); spinWatch();
+  step(G.ship); G.T = G.ship.t; dustyTick(); spinWatch(); sunWatch();
   if (G.trail.length < 6000 && Math.round(G.T / CONFIG.dt) % 2 === 0) G.trail.push([G.ship.x, G.ship.y]);
   const r = check(G.ship);
   if (r && r.dock != null) { arriveAt(r.dock); return true; }
@@ -1055,6 +1074,15 @@ function flyTick() {
   return false;
 }
 // Spin Move: the rig's heading turns a full 360° within six seconds of flight.
+let sunW = null;
+function sunWatch() {   // laps around the sun in one flight: add up how far your bearing from the sun turns
+  const s = G.ship; if (!s || !G.ach || G.ach.sunlap != null) return;
+  const a = Math.atan2(s.y, s.x);
+  if (!sunW || sunW.ship !== s) sunW = { ship: s, a, S: 0 };
+  let d = a - sunW.a; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU;
+  sunW.a = a; sunW.S += d;
+  if (Math.abs(sunW.S) >= 2 * TAU) achieve('sunlap');
+}
 let spinW = null;
 function spinWatch() {
   const s = G.ship; if (!s || !G.ach || G.ach.spin != null) return;
@@ -1716,6 +1744,8 @@ card.addEventListener('click', ev => {
   const v = b.dataset.choice;
   if (v === 'done') { hideModal(); afterEncounter(); return; }
   if (v === 'again') { newGame(); return; }
+  if (v.startsWith('rl:')) { spinRoulette(v.slice(3)); return; }
+  if (v === 'rlDone') { const R = RL; hideModal(); RL = null; if (R) { G.money += R.delta; if (R.delta > 0) achieve('rl_win'); if (R.hit === 0) achieve('rl_zero'); G.greeting = R.say; } G.mode = 'docked'; renderPanel(); return; }
   if (v === 'cards') { hideModal(); if (G.cardsDelta > 0) achieve('cards_win'); if (G.cardsDelta < 0) achieve('cards_lose'); G.money += G.cardsDelta; G.cardsDelta = 0; G.mode = 'docked'; renderPanel(); return; }
   const res = G.choices[+v].go();
   card.querySelector('.in').innerHTML = `<div class="enc-head"><div class="por">${card.querySelector('.por').innerHTML}</div><div><div class="kicker">WHAT HAPPENED</div></div></div><p>${res.text}</p>${res.chips.length ? `<div class="chips">${res.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>` : ''}<button class="btn hot" data-choice="done">Carry on</button>`;
@@ -1869,7 +1899,7 @@ const tankMax = () => CONFIG.tank + (G && G.parts && G.parts.tank ? 30 : 0);
 const holdMax = () => HOLD_MAX + (G && G.parts && G.parts.rack ? 2 : 0);
 const hurt = n => G.parts && G.parts.bumper ? Math.round(n * 0.7) : n;   // bumper armor soaks some damage
 function garageHtml() {
-  const lock = G.mode !== 'docked' ? 'disabled' : '';
+  const lock = !docked() ? 'disabled' : '';
   return `<h3>SPROCKET'S GARAGE</h3><div class="svc">
     <button class="btn" data-act="garage" ${lock}>Paint and style<small>repaint ${GARAGE_COST.paint} · decal ${GARAGE_COST.decal} · horn ${GARAGE_COST.horn} cr</small></button>
     ${PARTS.map(p => `<button class="btn" data-act="part" data-arg="${p.id}" ${G.parts[p.id] || G.money < p.cost || lock ? 'disabled' : ''}>${p.name}<small>${G.parts[p.id] ? 'installed' : `${p.cost} cr · ${p.note}`}</small></button>`).join('')}</div>`;
@@ -1889,6 +1919,8 @@ const ACH = {
   broke: ['Negative Equity', 'You now have less than no money. Mathematicians are impressed. Bankers are not.', 'Reward: an overdraft and a lecture.'],
   rich: ['Disgustingly Solvent', 'Five hundred credits. Try not to spend it all on pie. You will spend it all on pie.', 'Reward: nothing. You have money now. Buy your own reward.'],
   cards_lose: ['The House Always Wins', 'You played cards with a pirate. What, precisely, did you think would happen?', 'Reward: humility. Sold separately.'],
+  rl_win: ['Beginner\'s Luck', 'You beat the wheel at the Lucky Seven. Velvet Vance has made a note of your face. He has a whole drawer of notes.', 'Reward: twenty credits and a feeling that will cost you more later.'],
+  rl_zero: ['Zero Hero', 'The ball landed on the green zero. Statistically this is a one in thirty-seven event. Spiritually, it is a sign.', 'Reward: the house briefly loses, and Vance briefly stops smiling.'],
   cards_win: ['Card Shark', 'You beat Captain Grin at cards. He let you. Probably. The navigator is running the numbers.', "Reward: a pirate's grudging respect, which is a kind of rash."],
   race_win: ['Podium Material', "You won a race. Dusty is pretending he wasn't trying. He was trying.", 'Reward: a trophy, which is a cup you are not allowed to drink from.'],
   race_last: ['Participation Ribbon', 'You came last. Slow Pete beat you. Slow Pete.', "Reward: Slow Pete's pity, which is considerable."],
@@ -1905,6 +1937,7 @@ const ACH = {
   wobble: ['Dented and Proud', 'Your hull is so worn your burns wobble. The navigator would like it on record that it warned you. It did not, but it would like that on record.', 'Reward: a strong suggestion to visit a mechanic.'],
   quest3: ['Errand Runner', 'Three favours done. People have started calling you when they need things moved. Mostly sofas.', 'Reward: more errands.'],
   royalty: ['Your Grace', 'Mistaken for royalty, and you did not correct anyone. The navigator respects the hustle.', 'Reward: a bow, received.'],
+  sunlap: ['Scenic Route', 'You went all the way around the sun. Twice. In one trip. The cargo has asked if you are lost. You have told the cargo to mind its own business.', 'Reward: a tan on both sides, and a navigator who has stopped making eye contact.'],
   spin: ['Spin Move', 'A full loop-de-loop in under six seconds. You shouted the name of the move out loud, didn\'t you. The cabin mic heard you.', 'Reward: mild nausea, and the respect of anyone who names their own moves.'],
   ghost: ['Ghost Hunter', 'You boarded a haunted freighter on purpose. The navigator is reconsidering who it works for.', 'Reward: a deep, quiet unease.'],
 };
@@ -2001,7 +2034,7 @@ const CREW = [
 const crewOf = role => CREW.find(c => c.id === (G.heist && G.heist.crew[role]));
 const heistReady = () => G.heist && ['brains', 'distraction', 'inside'].every(r => G.heist.crew[r]) && G.heist.cased >= 1;
 function heistCard(i) {
-  const H = G.heist, lock = G.mode !== 'docked' ? 'disabled' : '';
+  const H = G.heist, lock = !docked() ? 'disabled' : '';
   if (!H && i === 2 && day() >= 4 && G.mode !== 'over') {
     const ida = G.flags.grinBetrayed;
     return `<div class="heistcard"><div class="kicker">A PROPOSITION · ${ida ? 'ONE-EYED IDA' : 'CAPTAIN GRIN'}</div><h2>the big score</h2>
@@ -2238,7 +2271,7 @@ const HI = (() => {
 // Refuel and repair right from the ship slot while docked.
 function hudSvc(kind) {
   if (!(G.mode === 'docked' || G.mode === 'countdown') || G.at < 0 || G.ship) return '';
-  const st = STN[G.at], lock = G.mode !== 'docked';
+  const st = STN[G.at], lock = !docked();
   if (kind === 'fuel') {
     if (!st.fuel) return '<span class="gsv none">no pump</span>';
     if (G.fuel >= tankMax()) return '<span class="gsv none">full</span>';
@@ -2284,7 +2317,7 @@ function offerRows(lock) {
   return G.offers.map((o, i) => `<div class="offer ${o.taken ? 'taken' : ''}"><div><b class="nm">${o.name}</b>${o.shady ? '<span class="tag shady">SHADY</span>' : ''}${o.far ? '<span class="tag far">OUTER RUN</span>' : ''}<div class="meta">to ${STN[o.to].short} · <b>${o.pay} cr</b> · due in ${Math.max(0, Math.round(o.due - G.T))}s</div></div><button class="btn" data-act="accept" data-arg="${i}" ${G.cargo || o.taken || lock ? 'disabled' : ''}>Take it</button></div>`).join('');
 }
 function poiPanel() {
-  const i = G.at, st = STN[i], who = st.who, lock = G.mode !== 'docked' ? 'disabled' : '', fp = fuelPrice(), acts = POI_ACTS[i] || [];
+  const i = G.at, st = STN[i], who = st.who, lock = !docked() ? 'disabled' : '', fp = fuelPrice(), acts = POI_ACTS[i] || [];
   const fuelCost = Math.ceil((tankMax() - G.fuel) * fp), fixCost = Math.ceil((100 - G.hull) * st.fix), extras = (typeof heistCard === 'function' ? heistCard(i) : '') + raceCard(i) + favourCard(i);
   return `<section class="dockp"><div class="dock-card"><div class="por">${portrait(who)}</div><div><div class="kicker">OUTPOST · ON YOUR MAP</div><h2>${st.name}</h2><div class="who">${CHAR[who].name} · ${CHAR[who].role}</div></div></div>
     ${fold('almanac', "TRUCKER'S ALMANAC", '', `<div class="almanac">${ALMANAC[i]}</div>`, false)}
@@ -2300,7 +2333,7 @@ function renderPanel() {
   if ((G.mode === 'docked' || G.mode === 'countdown' || (G.mode === 'encounter' && !G.ship)) && isPoi(G.at)) {
     ctxName = 'outpost'; ctxHtml = poiPanel();
   } else if ((G.mode === 'docked' || G.mode === 'countdown' || (G.mode === 'encounter' && !G.ship)) && G.at >= 0) {
-    const st = STN[G.at], who = st.who, u = UPG[G.at], s = SOCIAL[G.at], fp = fuelPrice(), lock = G.mode !== 'docked' ? 'disabled' : '';
+    const st = STN[G.at], who = st.who, u = UPG[G.at], s = SOCIAL[G.at], fp = fuelPrice(), lock = !docked() ? 'disabled' : '';
     const fuelCost = Math.ceil((tankMax() - G.fuel) * fp), fixCost = Math.ceil((100 - G.hull) * st.fix), p = G.passenger;
     const extras = (typeof heistCard === 'function' ? heistCard(G.at) : '') + raceCard(G.at) + favourCard(G.at);
     const counter = REGULARS[G.at].map(r => `<div class="reg"><span class="mini">${portrait(r.face)}</span><div><b>${r.name}</b><br>${(G.visit.lines = G.visit.lines || {})[r.id] || (G.visit.lines[r.id] = regularLine(r))}</div></div>`).join('')
@@ -2597,19 +2630,62 @@ function drawBackground() {
   }
   ctx.globalAlpha = 1;
 }
-function wellDepth(x, y, p, k) { let d = 0; for (const [bx, by, m] of [[0, 0, CONFIG.sunMass], [p[0], p[1], CONFIG.planetMass], [k[0], k[1], CONFIG.pickleMass]]) d += 2 * Math.sqrt(m) * 70 / (Math.hypot(x - bx, y - by) + 70); return d; }
-function drawWells(t) {
-  const p = planetPos(t), k = picklePos(t), ship = shipPos(), ext0 = Math.max(780, Math.hypot(ship[0], ship[1]) + 240), sp = ext0 > 1000 ? 80 : 40, ext = Math.ceil(ext0 / sp) * sp;
-  screenT(); ctx.strokeStyle = 'rgba(42,140,131,0.3)'; ctx.lineWidth = 1; ctx.beginPath();
-  for (let x = -ext; x <= ext; x += sp) for (let y = -ext; y <= ext; y += sp / 4) { const q = proj(x, y, -wellDepth(x, y, p, k)); y === -ext ? ctx.moveTo(q[0], q[1]) : ctx.lineTo(q[0], q[1]); }
-  for (let y = -ext; y <= ext; y += sp) for (let x = -ext; x <= ext; x += sp / 4) { const q = proj(x, y, -wellDepth(x, y, p, k)); x === -ext ? ctx.moveTo(q[0], q[1]) : ctx.lineTo(q[0], q[1]); }
-  ctx.stroke();
+function wellDepth(x, y, p, k) { let d = 0; for (const [bx, by, m] of [[0, 0, CONFIG.sunMass], [p[0], p[1], CONFIG.planetMass], [k[0], k[1], CONFIG.pickleMass]]) d += WELL.pull * Math.sqrt(m) * WELL.w / (Math.hypot(x - bx, y - by) + WELL.w); return d; }   // exaggerated on purpose: deep, steep funnels read as weight
+// The gravity grid: full strength around the inner system, thinning out into the dark the farther it gets from the sun.
+const WELL = { R0: 420, R1: 1750, sp: 40, bands: 9, pull: 4.4, w: 48 };
+function drawWells(t, style, lw) {
+  const p = planetPos(t), k = picklePos(t), tw = nowS(), { R0, R1, sp, bands } = WELL, ext = Math.ceil(R1 / sp) * sp;
+  const paths = Array.from({ length: bands + 1 }, () => new Path2D()), one = style ? paths[0] : null;
+  const run = (fx) => {   // one grid line, cut into pieces that each land in the band their distance puts them in
+    let prev = null, pb = -1;
+    for (let u = -ext; u <= ext;) {
+      const [x, y] = fx(u), d = Math.hypot(x, y), q = d < R1 + sp ? proj(x, y, -wellDepth(x, y, p, k) - (d < 170 ? 3.2 * (1 - d / 170) ** 2 * Math.sin(d * 0.09 - tw * 2.6) : 0)) : null;   // heat shimmer close to the sun
+      if (q && prev) { const b = one ? 0 : d < 230 ? bands : Math.min(bands - 1, Math.floor(clamp((d - R0) / (R1 - R0), 0, 0.999) * bands)), P = paths[b];
+        if (b !== pb) P.moveTo(prev[0], prev[1]); P.lineTo(q[0], q[1]); pb = b; } else pb = -1;
+      prev = q; u += Math.hypot(x, y) < 760 ? sp / 4 : sp / 2;
+    }
+  };
+  for (let a = -ext; a <= ext; a += sp) { run(u => [a, u]); run(u => [u, a]); }
+  screenT(); ctx.lineWidth = lw || 1;
+  if (one) { ctx.strokeStyle = style; ctx.stroke(one); return; }
+  WELL.paths = paths;   // the cursor spotlight re-strokes these instead of rebuilding the grid
+  for (let b = 0; b < bands; b++) { const f = 1 - b / bands; ctx.strokeStyle = `rgba(42,140,131,${(0.3 * f * f).toFixed(3)})`; ctx.stroke(paths[b]); }
+  ctx.strokeStyle = 'rgba(60,175,162,0.5)'; ctx.stroke(paths[bands]);   // the throat of the sun's well, picked out so the weight reads
+}
+// A soft torch under the cursor: the grid and orbit lines near it glow brighter. Only the lines; the dark stays dark.
+const SPOT = { x: 0, y: 0, on: false, a: 0 };
+function drawSpot(T) {
+  SPOT.a += ((SPOT.on ? 1 : 0) - SPOT.a) * 0.12; if (SPOT.a < 0.02) return;
+  const Rs = 190, a = SPOT.a;
+  screenT();
+  const g = ctx.createRadialGradient(SPOT.x, SPOT.y, 0, SPOT.x, SPOT.y, Rs);
+  g.addColorStop(0, `rgba(150,240,225,${0.22 * a})`); g.addColorStop(0.45, `rgba(110,215,200,${0.07 * a})`); g.addColorStop(1, 'rgba(110,215,200,0)');
+  ctx.save(); ctx.beginPath(); ctx.arc(SPOT.x, SPOT.y, Rs, 0, TAU); ctx.clip(); ctx.strokeStyle = g; ctx.lineWidth = 1; (WELL.paths || []).forEach(P => ctx.stroke(P)); ctx.restore();
+  const h = ctx.createRadialGradient(SPOT.x, SPOT.y, 0, SPOT.x, SPOT.y, Rs);
+  h.addColorStop(0, `rgba(255,244,215,${0.25 * a})`); h.addColorStop(0.5, `rgba(255,236,190,${0.08 * a})`); h.addColorStop(1, 'rgba(255,236,190,0)');
+  orbitRings(T, () => h, 0.4);
+}
+// Orbit lines tip gently up and down out of the plane. Each one is hinged through the body riding it, so
+// planets, docks and your ship always sit exactly on their line while the rest of the ring rocks around them.
+function zRing(cx, cy, r, hinge, amp, color, w, dash) {
+  ctx.strokeStyle = color; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath();
+  const n = Math.max(48, Math.min(160, Math.round(r * cam.zoom / 6)));
+  for (let k = 0; k <= n; k++) { const th = k / n * TAU, q = proj(cx + r * Math.cos(th), cy + r * Math.sin(th), amp * Math.sin(th - hinge)); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
+  ctx.stroke(); ctx.setLineDash([]);
+}
+function orbitRings(T, col, wAdd) {
+  const t = nowS(), rock = (r, k, i) => r * k * (0.55 + 0.45 * Math.sin(t * 0.25 + i * 1.7));   // the tilt breathes, slowly
+  const pp = planetPos(T), kp = picklePos(T);
+  // each ring fades up and down on its own slow, eased cycle (a sine is ease-in-out by nature), staggered so they never pulse together
+  const fade = i => { if (wAdd) return 1; const u = 0.5 - 0.5 * Math.cos(t * TAU / (7 + (i % 4) * 1.3) + i * 2.4); return 0.45 + 0.55 * u; };
+  ctx.globalAlpha = fade(0); zRing(0, 0, CONFIG.planetOrbitR, Math.atan2(pp[1], pp[0]), rock(CONFIG.planetOrbitR, 0.07, 0), col('planet'), 1.6 + wAdd, [2, 6]);
+  STN.forEach((st, i) => { const h = hostOf(st, T), q = stationPos(i, T); ctx.globalAlpha = fade(i + 2); zRing(h[0], h[1], st.r, Math.atan2(q[1] - h[1], q[0] - h[0]), rock(st.r, 0.09, i + 2), col(st.poi ? 'poi' : 'dock'), 1.5 + wAdd, [3, 7]); });
+  ctx.globalAlpha = fade(1); zRing(0, 0, CONFIG.pickleOrbitR, Math.atan2(kp[1], kp[0]), rock(CONFIG.pickleOrbitR, 0.045, 1), col('pickle'), 1.6 + wAdd, [2, 6]);
+  ctx.globalAlpha = 1;
 }
 function drawPlane(T) {
+  screenT(); orbitRings(T, k => ({ planet: 'rgba(240,180,58,0.38)', poi: 'rgba(165,220,203,0.22)', dock: 'rgba(246,236,214,0.26)', pickle: 'rgba(140,198,63,0.35)' })[k], 0);
   planeT();
-  pRing(0, 0, CONFIG.planetOrbitR, 'rgba(240,180,58,0.6)', 1.6, [2, 6]);
-  STN.forEach(s => { const h = hostOf(s, T); pRing(h[0], h[1], s.r, s.poi ? 'rgba(165,220,203,0.34)' : 'rgba(246,236,214,0.4)', 1.5, [3, 7]); });
-  pRing(0, 0, CONFIG.pickleOrbitR, 'rgba(140,198,63,0.55)', 1.6, [2, 6]);
   const t = nowS();
   STN.forEach((_, i) => {
     const q = stationPos(i, T), drop = G.cargo && G.cargo.to === i, here = !G.ship && G.at === i;
@@ -2632,16 +2708,59 @@ function drawJunk() {   // drifting satellites, rocks and the odd washing machin
   }
   ctx.globalAlpha = 1;
 }
+// Print texture: halftone dots shade the side facing away from the sun, like cheap two-colour printing.
+function halftone(cx, cy, R, toSun, ink, soft) {
+  const st = Math.max(2.4, R / 8), ux = Math.cos(toSun), uy = Math.sin(toSun);
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.clip(); ctx.fillStyle = ink;
+  for (let y = -R; y <= R; y += st) for (let x = -R + ((Math.round(y / st) & 1) ? st / 2 : 0); x <= R; x += st) {
+    const q = (x * x + y * y) / (R * R); if (q > 1.05) continue;
+    const lit = (x * ux + y * uy) / R, dark = clamp((soft || 0.25) - lit * 0.9 + q * 0.35, 0, 1);
+    if (dark > 0.08) { ctx.beginPath(); ctx.arc(cx + x, cy + y, st * 0.55 * dark, 0, TAU); ctx.fill(); }
+  }
+  ctx.restore();
+}
+// How close trouble is to the sun: your ship in flight, or the lane you've picked. 0 = nowhere near, 1 = singeing.
+const SUN = { dg: 0, dir: 0 };
+function sunThreat() {
+  let best = Infinity, at = null;
+  if (G.ship) { const d = Math.hypot(G.ship.x, G.ship.y); if (d < best) { best = d; at = [G.ship.x, G.ship.y]; } }
+  else if (G.routes && G.sel != null && G.routes[G.sel]) for (const q of routePath(G.routes[G.sel])) { const d = Math.hypot(q[0], q[1]); if (d < best) { best = d; at = q; } }
+  return at ? [clamp((190 - best) / 130, 0, 1), at] : [0, null];
+}
 function drawSun() {
-  const R = CONFIG.sunRadius * cam.zoom, c = proj(0, 0, CONFIG.sunRadius), t = worldT();
+  const R = CONFIG.sunRadius * cam.zoom, c = proj(0, 0, CONFIG.sunRadius), t = worldT(), now = nowS();
+  const [goal, at] = sunThreat(); SUN.dg += (goal - SUN.dg) * 0.08;
+  if (at) { const a = proj(at[0], at[1]); SUN.dir = Math.atan2(a[1] - c[1], a[0] - c[0]); }
+  const dg = SUN.dg, near = a => dg * Math.max(0, Math.cos(a - SUN.dir)) ** 3;   // how much a ray at angle a faces the trouble
   pShadow(0, 0, CONFIG.sunRadius * 1.1);
-  ctx.fillStyle = '#e4472d';
-  for (let i = 0; i < 18; i++) { const a = i * TAU / 18 + 0.1 + t * 0.03, L = R * (i % 2 ? 2.1 : 3.5) * (1 + 0.06 * Math.sin(t * 2 + i)), w = 0.07; poly([[c[0] + Math.cos(a - w) * R * 0.9, c[1] + Math.sin(a - w) * R * 0.9], [c[0] + Math.cos(a) * L, c[1] + Math.sin(a) * L], [c[0] + Math.cos(a + w) * R * 0.9, c[1] + Math.sin(a + w) * R * 0.9]]); ctx.fill(); }
+  // halftone corona: big dots at the rim shrinking to nothing, a slow ripple running outward
+  ctx.fillStyle = 'rgba(240,180,58,0.4)';
+  const st = Math.max(3.2, R / 5), out = R * 3.3;
+  for (let y = -out; y <= out; y += st) for (let x = -out + ((Math.round(y / st) & 1) ? st / 2 : 0); x <= out; x += st) {
+    const d = Math.hypot(x, y); if (d < R * 1.02 || d > out) continue;
+    const f = 1 - (d - R) / (out - R), hot = near(Math.atan2(y, x));
+    const sz = st * 0.48 * f * f * (0.82 + 0.18 * Math.sin(d / R * 4 - now * 1.6)) * (1 + 0.6 * hot);
+    if (sz > 0.35) { if (hot > 0.25) ctx.fillStyle = 'rgba(228,71,45,0.7)'; ctx.beginPath(); ctx.arc(c[0] + x, c[1] + y, sz, 0, TAU); ctx.fill(); if (hot > 0.25) ctx.fillStyle = 'rgba(240,180,58,0.4)'; }
+  }
+  for (let i = 0; i < 18; i++) {   // rays; the ones facing trouble stretch toward it and get an ink outline
+    const a = i * TAU / 18 + 0.1 + t * 0.03, h = near(a), L = R * (i % 2 ? 2.1 : 3.5) * (1 + 0.06 * Math.sin(t * 2 + i)) * (1 + 0.9 * h), w = 0.07 * (1 + 0.4 * h);
+    poly([[c[0] + Math.cos(a - w) * R * 0.9, c[1] + Math.sin(a - w) * R * 0.9], [c[0] + Math.cos(a) * L, c[1] + Math.sin(a) * L], [c[0] + Math.cos(a + w) * R * 0.9, c[1] + Math.sin(a + w) * R * 0.9]]);
+    ctx.fillStyle = h > 0.3 && Math.sin(now * 10) > -0.2 ? '#ff5a3c' : '#e4472d'; ctx.fill();
+    if (h > 0.3) { ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.stroke(); }
+  }
   for (const p of SUNP) { ctx.globalAlpha = Math.max(0, p.life) * 0.9; const d = R * (1.2 + p.d * 2.2); ctx.fillStyle = p.c; ctx.fillRect(c[0] + Math.cos(p.a) * d, c[1] + Math.sin(p.a) * d, p.s, p.s); }
   ctx.globalAlpha = 1;
-  disc(c[0], c[1], R * 1.08, '#ef8a2a'); disc(c[0] - R * 0.2, c[1] - R * 0.2, R * 0.6, '#e46a9c');
-  ctx.strokeStyle = '#f0b43a'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(c[0] - R * 0.2, c[1] - R * 0.2, R * 0.6, 0, TAU); ctx.stroke();
+  // two inks, slightly out of register: the red plate peeks out down and right, the outline drifts up and left
+  const o = Math.max(1.5, R * 0.07);
+  disc(c[0] + o, c[1] + o * 0.8, R * 1.08, '#e4472d');
+  disc(c[0], c[1], R * 1.08, '#ef8a2a');
+  // a soft glare, up and to the left: light, not a thing
+  const gx = c[0] - R * 0.3, gy = c[1] - R * 0.32, gl = ctx.createRadialGradient(gx, gy, 0, gx, gy, R * 0.85);
+  gl.addColorStop(0, 'rgba(255,240,200,0.75)'); gl.addColorStop(0.45, 'rgba(250,205,110,0.35)'); gl.addColorStop(1, 'rgba(240,180,58,0)');
+  ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(c[0], c[1], R * 1.08, 0, TAU); ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(c[0] - o * 0.6, c[1] - o * 0.5, R * 1.08, 0, TAU); ctx.stroke();
   for (let i = 0; i < 10; i++) { const a = i * TAU / 10 - t * 0.15; disc(c[0] + Math.cos(a) * R * 1.4, c[1] + Math.sin(a) * R * 1.4, 1.8, '#f0b43a'); }
+  if (dg > 0.45) { ctx.globalAlpha = clamp((dg - 0.45) * 3, 0, 1) * (0.7 + 0.3 * Math.sin(now * 8)); label(G.ship ? 'TOO HOT' : 'CUTS IT CLOSE', c[0] + Math.cos(SUN.dir) * R * 4.4 - 24, c[1] + Math.sin(SUN.dir) * R * 4.4, '#e4472d', 12, true); ctx.globalAlpha = 1; }
 }
 function drawPlanet(p) {
   const R = CONFIG.planetRadius * cam.zoom, base = proj(p[0], p[1]), c = proj(p[0], p[1], CONFIG.planetRadius + 8), sun = proj(0, 0, CONFIG.sunRadius);
@@ -2650,28 +2769,74 @@ function drawPlanet(p) {
   ctx.fillStyle = '#b8935a'; ctx.fillRect(-R, -R, 2 * R, 2 * R);
   ctx.rotate(Math.atan2(sun[1] - c[1], sun[0] - c[0])); ctx.fillStyle = '#2d4fae'; ctx.fillRect(-R, -R, R * 0.9, 2 * R);
   ctx.restore();
+  halftone(c[0], c[1], R, Math.atan2(sun[1] - c[1], sun[0] - c[0]), 'rgba(19,20,29,0.8)');
+  ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(c[0], c[1], R, 0, TAU); ctx.stroke();
   label('OLD HEAVY', c[0] + R + 8, c[1] + 4, 'rgba(246,236,214,0.6)', 11, true);
 }
 // While the navigator works on a destination, say so right under that place's name.
 function calcLabel(i, x, y) {
+  if (DW && i === G.at) {   // killing time: a little mustard progress bar under the dock you're sat at
+    const u = clamp((nowS() - DW.t0) / DW.dur, 0, 1); label(`KILLING TIME  +${(G.T - DW.from).toFixed(1)}s`, x, y, '#f0b43a', 11.5, true);
+    ctx.fillStyle = 'rgba(240,180,58,0.25)'; ctx.fillRect(x, y + 4, 90, 3); ctx.fillStyle = '#f0b43a'; ctx.fillRect(x, y + 4, 90 * u, 3); return;
+  }
   if (!G.search || G.dest !== i) return;
   const p = G.progress || 0, lit = clamp(Math.ceil(p * 3), 1, 3), a = 0.75 + 0.25 * Math.sin(nowS() * 8);
   label('CALCULATING ROUTE', x, y, `rgba(228,71,45,${a.toFixed(2)})`, 11.5, true);
   ctx.font = "600 11.5px 'Archivo Narrow', sans-serif"; const bx = x + ctx.measureText('CALCULATING ROUTE').width + 7;
   for (let k = 0; k < 3; k++) { ctx.fillStyle = k < lit ? '#e4472d' : 'rgba(228,71,45,0.22)'; ctx.fillRect(bx + k * 7, y - 9, 5, 10); }
 }
+// Targeting: hover a dock and it swells a touch; pick it and it stays a bit bigger, its name in gold.
+const TGT = { hov: -1, k: [], sel: [] };
+function dockSelected(i) { return (G.mode === 'docked' && G.dest === i) || (!!G.ship && G.ship.target === i); }
+function dockHover(i) { return TGT.hov === i; }
+function dockScale(i) {   // eased per dock; called once a frame from its draw
+  const sel = dockSelected(i), goal = sel ? 1.22 : dockHover(i) ? 1.1 : 1;
+  TGT.sel[i] = sel;
+  const k = TGT.k[i] == null ? 1 : TGT.k[i]; TGT.k[i] = k + (goal - k) * 0.2; return TGT.k[i];
+}
+function drawSignal(i, c, bs, k) {   // an unknown signal: a halftone smudge you can't quite make out, and a quiet ?
+  const t = nowS(), r = 10 * bs * k, pl = 0.5 + 0.5 * Math.sin(t * 2 + i);
+  ctx.strokeStyle = `rgba(165,220,203,${0.25 + 0.3 * pl})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(c[0], c[1], r + 4 + 3 * pl, 0, TAU); ctx.stroke();
+  disc(c[0], c[1], r, '#13141d');
+  ctx.save(); ctx.beginPath(); ctx.arc(c[0], c[1], r, 0, TAU); ctx.clip(); ctx.fillStyle = 'rgba(165,220,203,0.55)';
+  const st = Math.max(2.4, r / 5);
+  for (let y = -r; y <= r; y += st) for (let x = -r + ((Math.round(y / st) & 1) ? st / 2 : 0); x <= r; x += st) {
+    const v = 0.5 + 0.25 * Math.sin(x * 0.21 + t * 0.7 + i) + 0.25 * Math.sin(y * 0.17 - t * 0.5 + i * 2);   // a slow drifting blur of a shape
+    const e = 1 - Math.hypot(x, y) / r; if (e <= 0) continue;
+    const d = st * 0.5 * v * Math.min(1, e * 2.2); if (d > 0.3) { ctx.beginPath(); ctx.arc(c[0] + x, c[1] + y, d, 0, TAU); ctx.fill(); }
+  }
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(165,220,203,0.75)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(c[0], c[1], r, 0, TAU); ctx.stroke();
+  ctx.font = `600 ${15 * bs * k}px 'Archivo Narrow', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineWidth = 3; ctx.strokeStyle = '#13141d'; ctx.strokeText('?', c[0], c[1] + bs); ctx.fillStyle = '#e8fff8'; ctx.fillText('?', c[0], c[1] + bs);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  label('UNKNOWN SIGNAL', c[0] + 18 * bs * k, c[1] - 4, 'rgba(165,220,203,0.85)', 11.5, true);
+}
+function dockHatch(shape, rot, away) {   // engraved ink hatching on the side of a dock facing away from the sun
+  const ux = Math.cos(away - rot), uy = Math.sin(away - rot);
+  ctx.save(); shape(); ctx.clip(); ctx.lineWidth = Math.max(0.35, 0.9 / BS()); ctx.strokeStyle = 'rgba(29,27,34,0.7)'; ctx.beginPath();
+  for (let k = -24; k <= 24; k += 2.2) {   // lines run across the light, and only on the dark half
+    const px = -uy, py = ux;
+    for (let m = -20; m < 20; m += 2) { const x = ux * k + px * m, y = uy * k + py * m; if (x * ux + y * uy > -1 + Math.sin(m * 0.7) * 0.6) { ctx.moveTo(x, y); ctx.lineTo(x + px * 2, y + py * 2); } }
+  }
+  ctx.stroke(); ctx.restore();
+}
 function drawDock(i, q, T) {
   const bs = BS(), base = proj(q[0], q[1]), c = proj(q[0], q[1], 22), drop = G.cargo && G.cargo.to === i, t = nowS();
+  const sc = proj(0, 0, CONFIG.sunRadius), away = Math.atan2(c[1] - sc[1], c[0] - sc[0]);
   pShadow(q[0], q[1], 8); stem(base, c);
-  ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(bs, bs); ctx.lineWidth = 2 / bs; ctx.strokeStyle = INK;
-  if (i === 0) { ctx.rotate(t * 0.3); ctx.beginPath(); ctx.moveTo(-14, 7); ctx.quadraticCurveTo(-4, -15, 15, -8); ctx.quadraticCurveTo(2, -3, -1, 11); ctx.quadraticCurveTo(-8, 13, -14, 7); ctx.closePath(); ctx.fillStyle = '#f0b43a'; ctx.fill(); ctx.stroke(); starPath(6, -4, 6, 2, 4); ctx.fillStyle = '#e4472d'; ctx.fill(); }
-  if (i === 1) { ctx.rotate(Math.sin(t * 0.5) * 0.15); starPath(0, 0, 12, 12, 3, Math.PI / 6); ctx.fillStyle = '#2d4fae'; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, 5, 0, TAU); ctx.fillStyle = CREAM; ctx.fill(); }
-  if (i === 2) { ctx.rotate(-t * 0.4); starPath(0, 0, 13, 7, 9); ctx.fillStyle = '#e4472d'; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, 17, 0, TAU); ctx.strokeStyle = '#a5dccb'; ctx.stroke(); }
+  const k = dockScale(i);
+  ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(bs * k, bs * k); ctx.lineWidth = 2 / bs; ctx.strokeStyle = INK;
+  const ink = (shape, fill, rot) => { shape(); ctx.fillStyle = fill; ctx.fill(); dockHatch(shape, rot, away); ctx.lineWidth = 2 / bs; ctx.strokeStyle = INK; shape(); ctx.stroke(); };
+  if (i === 0) { const r = t * 0.3; ctx.rotate(r); ink(() => { ctx.beginPath(); ctx.moveTo(-14, 7); ctx.quadraticCurveTo(-4, -15, 15, -8); ctx.quadraticCurveTo(2, -3, -1, 11); ctx.quadraticCurveTo(-8, 13, -14, 7); ctx.closePath(); }, '#f0b43a', r); starPath(6, -4, 6, 2, 4); ctx.fillStyle = '#e4472d'; ctx.fill(); }
+  if (i === 1) { const r = Math.sin(t * 0.5) * 0.15; ctx.rotate(r); ink(() => starPath(0, 0, 12, 12, 3, Math.PI / 6), '#2d4fae', r); ctx.beginPath(); ctx.arc(0, 0, 5, 0, TAU); ctx.fillStyle = CREAM; ctx.fill(); }
+  if (i === 2) { const r = -t * 0.4; ctx.rotate(r); ink(() => starPath(0, 0, 13, 7, 9), '#e4472d', r); ctx.beginPath(); ctx.arc(0, 0, 17, 0, TAU); ctx.strokeStyle = '#a5dccb'; ctx.stroke(); }
   ctx.restore();
-  if (Math.sin(t * 4 + i * 2) > 0.2) disc(c[0], c[1] - 18 * bs, 2.2, i === 0 ? '#e4472d' : i === 1 ? '#f0b43a' : '#a5dccb');   // blinking beacon
-  label(STN[i].name.toUpperCase(), c[0] + 22 * bs, c[1] - 6, CREAM, 12.5, true);
-  if (drop) label('DROP-OFF', c[0] + 22 * bs, c[1] + 9, '#e4472d', 11.5, true);
-  calcLabel(i, c[0] + 22 * bs, c[1] + (drop ? 24 : 9));
+  if (Math.sin(t * 4 + i * 2) > 0.2) disc(c[0], c[1] - 18 * bs * k, 2.2, i === 0 ? '#e4472d' : i === 1 ? '#f0b43a' : '#a5dccb');   // blinking beacon
+  const lx = c[0] + 22 * bs * k + (k - 1) * 14;
+  label(STN[i].name.toUpperCase(), lx, c[1] - 6, TGT.sel[i] ? '#f0b43a' : dockHover(i) ? '#fffaf0' : CREAM, 12.5, true);
+  if (drop) label('DROP-OFF', lx, c[1] + 9, '#e4472d', 11.5, true);
+  calcLabel(i, lx, c[1] + (drop ? 24 : 9));
 }
 function rocket(x, y, vx, vy, body, fin, flame) {
   const me = body === 'ME'; if (me) { body = PAINT(); fin = TRIM(); }
@@ -2733,7 +2898,7 @@ function drawCountdown() {
 }
 function draw() {
   const T = G.T, t = nowS();
-  drawBackground(); drawWells(T); drawPlane(T);
+  drawBackground(); drawWells(T); drawSpot(T); drawPlane(T);
   if (G.trail.length > 1) { ctx.strokeStyle = 'rgba(246,236,214,0.6)'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]); ctx.beginPath(); G.trail.forEach(([x, y], i) => { const q = proj(x, y); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.stroke(); ctx.setLineDash([]); }
   drawRoutes(); drawJunk(); drawRaceAndQuests(T);
   const items = [{ y: proj(0, 0)[1], draw: drawSun }], pp = planetPos(T);
@@ -2780,21 +2945,16 @@ function drawPickle(T) {   // Little Pickle: small, green, striped, smells of vi
   ctx.save(); ctx.translate(c[0], c[1]); ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.clip();
   ctx.fillStyle = '#8cc63f'; ctx.fillRect(-R, -R, 2 * R, 2 * R); ctx.fillStyle = '#5f8f2a';
   for (let j = -2; j <= 2; j++) ctx.fillRect(-R, j * R * 0.38 - R * 0.06, 2 * R, R * 0.12);
-  ctx.restore(); ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(c[0], c[1], R, 0, TAU); ctx.stroke();
+  ctx.restore(); { const sn = proj(0, 0, CONFIG.sunRadius); halftone(c[0], c[1], R, Math.atan2(sn[1] - c[1], sn[0] - c[0]), 'rgba(19,20,29,0.75)'); }
+  ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(c[0], c[1], R, 0, TAU); ctx.stroke();
   label('LITTLE PICKLE', c[0] + R + 8, c[1] + 4, 'rgba(246,236,214,0.6)', 11, true);
 }
 function drawPOI(i, q, T) {
   const bs = BS(), base = proj(q[0], q[1]), c = proj(q[0], q[1], 20), t = nowS(), known = found(i), drop = G.cargo && G.cargo.to === i;
   pShadow(q[0], q[1], 6); stem(base, c);
-  if (!known) {   // an unknown signal: a pulsing question mark
-    const k = 0.5 + 0.5 * Math.sin(t * 3 + i);
-    ctx.strokeStyle = `rgba(165,220,203,${0.4 + 0.5 * k})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(c[0], c[1], 10 * bs + 6 * k, 0, TAU); ctx.stroke();
-    disc(c[0], c[1], 8 * bs, '#13141d'); ctx.fillStyle = '#a5dccb'; ctx.font = `600 ${15 * bs}px 'Archivo Narrow', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', c[0], c[1] + 1 * bs); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    label('UNKNOWN SIGNAL', c[0] + 18 * bs, c[1] - 4, 'rgba(165,220,203,0.85)', 11.5, true);
-    calcLabel(i, c[0] + 18 * bs, c[1] + 11);
-    return;
-  }
-  ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(bs, bs); ctx.lineWidth = 2 / bs; ctx.strokeStyle = INK;
+  const k = dockScale(i);
+  if (!known) { drawSignal(i, c, bs, k); calcLabel(i, c[0] + 18 * bs * k, c[1] + 11); return; }
+  ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(bs * k, bs * k); ctx.lineWidth = 2 / bs; ctx.strokeStyle = INK;
   if (i === 3) { disc(0, 0, 9, '#a5dccb'); ctx.stroke(); disc(-3, -2, 2, '#6f9f90'); disc(3, 3, 1.5, '#6f9f90'); ctx.fillStyle = CREAM; ctx.beginPath(); ctx.arc(0, -8, 5, Math.PI, 0); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, -12); ctx.lineTo(7 + Math.sin(t) * 2, -18); ctx.stroke(); }
   if (i === 4) { ctx.fillStyle = '#4a4840'; poly([[-11, 6], [-7, -5], [4, -8], [11, 2], [6, 8]]); ctx.fill(); ctx.stroke(); for (let k = 0; k < 3; k++) { ctx.fillStyle = k % 2 ? '#f0b43a' : '#ef8a2a'; const h = 6 + Math.random() * 6; poly([[-6 + k * 5, -6], [-4 + k * 5, -6 - h], [-2 + k * 5, -6]]); ctx.fill(); } }
   if (i === 5) { ctx.rotate(G.T * 0.15); ctx.fillStyle = '#9a9a9a'; ctx.fillRect(-14, -4, 12, 8); ctx.strokeRect(-14, -4, 12, 8); ctx.rotate(0.6); ctx.fillRect(2, -5, 13, 9); ctx.strokeRect(2, -5, 13, 9); disc(10, 0, 2, Math.sin(t * 2) > 0 ? '#f0b43a' : '#4a4840'); }
@@ -2802,10 +2962,11 @@ function drawPOI(i, q, T) {
   if (i === 7) { const sun = proj(0, 0), a = Math.atan2(c[1] - sun[1], c[0] - sun[0]); ctx.rotate(a); const g = ctx.createLinearGradient(0, 0, 40, 0); g.addColorStop(0, 'rgba(246,236,214,0.8)'); g.addColorStop(1, 'rgba(246,236,214,0)'); ctx.fillStyle = g; poly([[0, -6], [44, -14], [44, 14], [0, 6]]); ctx.fill(); disc(0, 0, 7, CREAM); ctx.stroke(); }
   if (i === 8) { ctx.fillStyle = '#e46a9c'; ctx.fillRect(-10, -12, 20, 22); ctx.strokeRect(-10, -12, 20, 22); for (let k = 0; k < 3; k++) { ctx.fillStyle = Math.sin(t * 6 + k) > 0 ? '#f0b43a' : CREAM; ctx.fillRect(-8 + k * 6, -6, 4, 7); } ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(10, -6); ctx.lineTo(15, -12); ctx.stroke(); disc(15, -13, 2, '#e4472d'); ctx.fillStyle = '#f0b43a'; ctx.font = '700 7px sans-serif'; ctx.fillText('777', -7, 7); }
   ctx.restore();
-  if (Math.sin(t * 3 + i) > 0.3) disc(c[0], c[1] - 16 * bs, 2, STN[i].color);
-  label(STN[i].name.toUpperCase(), c[0] + 18 * bs, c[1] - 6, CREAM, 12, true);
-  if (drop) label('DROP-OFF', c[0] + 18 * bs, c[1] + 8, '#e4472d', 11.5, true);
-  calcLabel(i, c[0] + 18 * bs, c[1] + (drop ? 23 : 8));
+  if (Math.sin(t * 3 + i) > 0.3) disc(c[0], c[1] - 16 * bs * k, 2, STN[i].color);
+  const lx = c[0] + 18 * bs * k + (k - 1) * 12;
+  label(STN[i].name.toUpperCase(), lx, c[1] - 6, TGT.sel[i] ? '#f0b43a' : dockHover(i) ? '#fffaf0' : CREAM, 12, true);
+  if (drop) label('DROP-OFF', lx, c[1] + 8, '#e4472d', 11.5, true);
+  calcLabel(i, lx, c[1] + (drop ? 23 : 8));
 }
 
 // ---- race and favour cards in the drawer ----
@@ -2884,7 +3045,7 @@ function peopleHere(i) {
 }
 const BUB = { min: (() => { try { return localStorage.getItem('haulstars.bubbleMin') === '1'; } catch (e) { return false; } })(), who: 'owner', seen: '' };
 function actionsFor(x, i) {   // what you can do with this person, right here in the bubble
-  const lock = G.mode !== 'docked' ? 'disabled' : '';
+  const lock = !docked() ? 'disabled' : '';
   let h = '';
   if (x.key === 'owner') {
     if (isPoi(i)) {
@@ -3023,6 +3184,134 @@ function openCards() {
   for (let i = 0; i < 6; i++) setTimeout(sfx.card, i * 180);
 }
 
+// ============================ VANCE'S ROULETTE ============================
+// A single-zero wheel, drawn top-down like a pulp flyer: wood bowl, brass diamonds, ink outlines.
+// The ball runs the other way round the track, slows, rattles over the diamonds and drops into the pocket.
+const RL_ORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
+const RL_RED = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
+const rlColor = n => n === 0 ? 'z' : RL_RED.has(n) ? 'r' : 'k', RL_FILL = { r: '#e4472d', k: '#1d1b22', z: '#2f7d4a' };
+let RL = null;
+function openRoulette() {
+  RL = { phase: 'bet', w0: Math.random() * TAU, t0: 0, last: -1 };
+  G.mode = 'encounter'; card.className = 'card'; modal.className = '';
+  card.innerHTML = `<div class="band" style="--c:#7a2b5a"></div><div class="in"><div class="enc-head"><div class="por big">${portrait('vance')}</div><div><div class="kicker">THE LUCKY SEVEN · TABLE 7</div><h2>velvet vance's roulette</h2></div></div>
+    <div class="rlwrap"><canvas id="rlc" width="600" height="600"></canvas></div>
+    <div id="rlfoot"><p class="verdict">"Place your bet, friend. Twenty credits. The wheel is honest. I am the other thing."</p>
+    <div class="rlbets"><button class="btn r" data-choice="rl:r">Red · pays 20</button><button class="btn k" data-choice="rl:k">Black · pays 20</button><button class="btn z" data-choice="rl:z">Zero · pays 200</button></div></div></div>`;
+  RL.ctx = document.getElementById('rlc').getContext('2d'); RL.t0 = nowS();
+  requestAnimationFrame(rlFrame);
+}
+function spinRoulette(bet) {
+  if (!RL || RL.phase !== 'bet') return;
+  const hit = RL_ORDER[rnd(37)], col = rlColor(hit), won = col === bet;
+  Object.assign(RL, { phase: 'spin', bet, hit, won, ts: nowS(), wFrom: rlWheelAngle(nowS()), delta: won ? (bet === 'z' ? 200 : 20) : -20 });
+  RL.say = won ? (bet === 'z' ? '"Zero." Vance\'s smile stays exactly where it is, but nothing behind it moves. "Well. Somebody fetch this person two hundred credits and a security escort."' : pick(['"' + hit + ' ' + (col === 'r' ? 'red' : 'black') + '." Velvet Vance applauds with exactly two fingers. "Enjoy it. Luck is a loan."', '"A winner!" croons Vance into a microphone nobody saw him pick up. "Let\'s all remember this face. I certainly will."']))
+    : hit === 0 ? '"Zero. The house\'s little green friend," purrs Vance. "He never forgets to visit."' : pick(['"' + hit + ' ' + (col === 'r' ? 'red' : 'black') + '. Unlucky," purrs Vance. "Lucky for me, though. I do love symmetry."', '"Ooh, so close. Not really. But it\'s polite to say."']);
+  document.getElementById('rlfoot').innerHTML = `<p class="verdict">"No more bets." Vance flicks the ball with one gloved finger.</p>`;
+  sfx.click(); noise(0, 0.6, 0.05, 1800);
+}
+const RL_SPIN = 5.2, RL_DROP = 3.9;   // seconds the wheel turns; when the ball finds its pocket
+const rlEase = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+function rlWheelAngle(now) {   // idle: a slow lazy turn. spinning: a hard push that bleeds off
+  if (!RL) return 0;
+  if (RL.phase === 'bet') return RL.w0 + (now - RL.t0) * 0.35;
+  const t = now - RL.ts; return RL.wFrom + 0.35 * t + 7.5 * rlEase(t / RL_SPIN);
+}
+function rlBall(now) {   // [angle, radius as a share of the wheel]; null while waiting for a bet
+  if (!RL || RL.phase === 'bet') return null;
+  const t = now - RL.ts, k = RL_ORDER.indexOf(RL.hit), pocket = (k + 0.5) / 37 * TAU - TAU / 4;
+  const rel = pocket - 34 * Math.pow(1 - rlEase(t / RL_DROP), 1.6);   // the ball runs backwards round the wheel, then settles
+  const fall = clamp((t - RL_DROP + 1.4) / 1.4, 0, 1);   // spirals in over the last stretch
+  let r = 0.86 - 0.22 * fall * fall;
+  if (fall > 0 && fall < 1) r += 0.03 * Math.abs(Math.sin(fall * 14)) * (1 - fall);   // rattle over the diamonds
+  return [rlWheelAngle(now) + rel, r, rel];
+}
+function rlFrame() {
+  if (!RL || !RL.ctx || !document.getElementById('rlc')) return;
+  const now = nowS(); rlDraw(RL.ctx, now);
+  if (RL.phase === 'spin') {
+    const b = rlBall(now), t = now - RL.ts, seg = b ? Math.floor((b[2] + 100 * TAU) / (TAU / 37)) : 0;
+    if (t > 1.2 && t < RL_DROP && seg !== RL.last) { RL.last = seg; noise(0, 0.03, 0.03 + 0.05 * clamp((t - 2.5) / 1.4, 0, 1), 3800); }
+    if (t >= RL_DROP + 0.25) rlSettle();
+  }
+  requestAnimationFrame(rlFrame);
+}
+function rlSettle() {
+  RL.phase = 'done'; const c = rlColor(RL.hit);
+  (RL.won ? sfx.deliver : () => tone(220, 0, 0.35, 'triangle', 0.05, 140))();
+  document.getElementById('rlfoot').innerHTML = `<div class="rlres"><span class="pk" style="background:${RL_FILL[c]}">${RL.hit}</span><b>${RL.won ? 'YOU WIN ' + RL.delta + ' CR' : 'THE HOUSE TAKES 20 CR'}</b></div>
+    <p class="verdict">${RL.say}</p><button class="btn hot" data-choice="rlDone">${RL.won ? 'Cash out' : 'Pay the house'}</button>`;
+  if (window.gsap) gsap.from('.rlres .pk', { scale: 0.3, rotation: -90, duration: 0.45, ease: 'back.out(2)' });
+}
+function rlDraw(c, now) {
+  const S = 600, cx = S / 2, cy = S / 2, R = 272, w = rlWheelAngle(now), n = 37, a = TAU / n;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, S, S);
+  const ring = (r, fill, lw) => { c.beginPath(); c.arc(cx, cy, r, 0, TAU); if (fill) { c.fillStyle = fill; c.fill(); } if (lw) { c.lineWidth = lw; c.strokeStyle = INK; c.stroke(); } };
+  // hard pulp drop shadow, then the wooden bowl with a little grain
+  c.fillStyle = 'rgba(29,27,34,0.9)'; c.beginPath(); c.arc(cx + 10, cy + 10, R + 14, 0, TAU); c.fill();
+  ring(R + 14, '#7a4a26', 5);
+  c.save(); c.beginPath(); c.arc(cx, cy, R + 12, 0, TAU); c.arc(cx, cy, R * 0.9, 0, TAU, true); c.clip();
+  c.strokeStyle = 'rgba(29,27,34,0.28)'; c.lineWidth = 1.5;
+  for (let i = 0; i < 40; i++) { const rr = R * 0.9 + (i * 7.3) % (R * 0.1 + 14); c.beginPath(); c.arc(cx, cy, rr, i * 0.7, i * 0.7 + 1.2 + (i % 3)); c.stroke(); }
+  c.restore();
+  ring(R * 0.985, '#b8935a', 3);   // the ball track, polished
+  ring(R * 0.9, null, 3);
+  for (let i = 0; i < 8; i++) {   // brass diamonds on the track, fixed to the bowl
+    const t = i / 8 * TAU + TAU / 16, x = cx + Math.cos(t) * R * 0.94, y = cy + Math.sin(t) * R * 0.94, d = 9;
+    c.save(); c.translate(x, y); c.rotate(t); c.beginPath(); c.moveTo(-d * 1.6, 0); c.lineTo(0, -d * 0.7); c.lineTo(d * 1.6, 0); c.lineTo(0, d * 0.7); c.closePath();
+    c.fillStyle = '#f0b43a'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = INK; c.stroke(); c.restore();
+  }
+  // the spinning part
+  c.save(); c.translate(cx, cy); c.rotate(w);
+  const ro = R * 0.88, rn = R * 0.7, rp = R * 0.56;
+  for (let i = 0; i < n; i++) {
+    const num = RL_ORDER[i], a0 = i * a - TAU / 4, a1 = a0 + a;
+    c.beginPath(); c.arc(0, 0, ro, a0, a1); c.arc(0, 0, rp, a1, a0, true); c.closePath();
+    c.fillStyle = RL_FILL[rlColor(num)]; c.fill();
+    c.save(); c.rotate(a0 + a / 2 + TAU / 4); c.fillStyle = '#f6ecd6'; c.font = `600 ${num > 9 ? 22 : 24}px 'Archivo Narrow', sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(String(num), 0, -(ro + rn) / 2 - 4); c.restore();
+  }
+  c.strokeStyle = INK; c.lineWidth = 2;
+  for (let i = 0; i < n; i++) { const t = i * a - TAU / 4; c.beginPath(); c.moveTo(Math.cos(t) * rp, Math.sin(t) * rp); c.lineTo(Math.cos(t) * ro, Math.sin(t) * ro); c.stroke(); }
+  c.beginPath(); c.arc(0, 0, ro, 0, TAU); c.lineWidth = 4; c.stroke();
+  c.beginPath(); c.arc(0, 0, rn - 8, 0, TAU); c.arc(0, 0, rp, 0, TAU, true); c.fillStyle = 'rgba(29,27,34,0.32)'; c.fill();   // pockets sit lower than the numbers
+  c.beginPath(); c.arc(0, 0, rn - 8, 0, TAU); c.strokeStyle = '#f6ecd6'; c.lineWidth = 1.5; c.stroke();   // the fret between numbers and pockets
+  // the cone: wood, then a brass turret with four arms
+  c.beginPath(); c.arc(0, 0, rp, 0, TAU); c.fillStyle = '#8a5a30'; c.fill(); c.strokeStyle = INK; c.lineWidth = 4; c.stroke();
+  for (let i = 0; i < 4; i++) {   // wedges of lighter veneer
+    const t = i * TAU / 4 + TAU / 8; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, rp - 3, t - 0.32, t + 0.32); c.closePath(); c.fillStyle = '#a8743f'; c.fill();
+  }
+  const g = c.createRadialGradient(-rp * 0.3, -rp * 0.35, 0, 0, 0, rp); g.addColorStop(0, 'rgba(255,240,200,0.35)'); g.addColorStop(1, 'rgba(255,240,200,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(0, 0, rp, 0, TAU); c.fill();
+  c.lineCap = 'round';
+  for (let i = 0; i < 4; i++) {
+    const t = i * TAU / 4; c.save(); c.rotate(t);
+    c.strokeStyle = INK; c.lineWidth = 15; c.beginPath(); c.moveTo(0, 0); c.lineTo(rp * 0.62, 0); c.stroke();
+    c.strokeStyle = '#f0b43a'; c.lineWidth = 9; c.beginPath(); c.moveTo(0, 0); c.lineTo(rp * 0.62, 0); c.stroke();
+    c.beginPath(); c.arc(rp * 0.62, 0, 9, 0, TAU); c.fillStyle = '#f0b43a'; c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
+    c.restore();
+  }
+  c.lineCap = 'butt';
+  c.beginPath(); c.arc(0, 0, 26, 0, TAU); c.fillStyle = '#f0b43a'; c.fill(); c.lineWidth = 4; c.strokeStyle = INK; c.stroke();
+  c.beginPath(); c.arc(-6, -7, 8, 0, TAU); c.fillStyle = 'rgba(255,248,225,0.8)'; c.fill();
+  c.restore();
+  // halftone shade on the far side of the bowl, so it reads as a dish under a lamp
+  c.save(); c.beginPath(); c.arc(cx, cy, R + 12, 0, TAU); c.clip(); c.fillStyle = 'rgba(29,27,34,0.35)';
+  for (let y = cy - R - 12; y < cy + R + 12; y += 9) for (let x = cx - R - 12; x < cx + R + 12; x += 9) {
+    const d = ((x - cx) + (y - cy)) / (R * 1.4); if (d < 0.15) continue;
+    c.beginPath(); c.arc(x, y, Math.min(3.2, d * 3.6), 0, TAU); c.fill();
+  }
+  c.restore();
+  // the ball
+  const b = rlBall(now);
+  if (b) {
+    const bx = cx + Math.cos(b[0]) * R * b[1], by = cy + Math.sin(b[0]) * R * b[1];
+    c.fillStyle = 'rgba(29,27,34,0.5)'; c.beginPath(); c.arc(bx + 4, by + 5, 11, 0, TAU); c.fill();
+    c.beginPath(); c.arc(bx, by, 11, 0, TAU); c.fillStyle = '#f6ecd6'; c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
+    c.beginPath(); c.arc(bx - 3.5, by - 3.5, 3.5, 0, TAU); c.fillStyle = '#fff'; c.fill();
+  }
+}
+
 // ============================ SPLASH ============================
 function showSplash() {
   const s = document.getElementById('splash'); s.className = '';
@@ -3077,7 +3366,8 @@ function mapTip(e) {   // hover a place on the map: what it is, and what clickin
   el.innerHTML = `<b>${head}</b><span>${body}</span>`; el.className = 'on' + (unknown ? ' sig' : '');
   el.style.left = Math.min(e.clientX + 16, mapW - 250) + 'px'; el.style.top = (e.clientY + 18) + 'px';
 }
-cv.addEventListener('mouseleave', () => { const el = document.getElementById('maptip'); if (el) el.className = ''; });
+cv.addEventListener('mousemove', e => { SPOT.x = e.clientX; SPOT.y = e.clientY; SPOT.on = true; TGT.hov = pan && pan.moved ? -1 : dockAt(e); });
+cv.addEventListener('mouseleave', () => { SPOT.on = false; TGT.hov = -1;  const el = document.getElementById('maptip'); if (el) el.className = ''; });
 cv.addEventListener('wheel', e => { e.preventDefault(); cam.zoomMul = clamp(cam.zoomMul * Math.exp(-e.deltaY * 0.0015), 0.35, 4); }, { passive: false });
 function setSpeed(s) { if (s > 0) lastSpeed = s; simSpeed = s; renderHud(); updateLive(); }
 addEventListener('keydown', e => {
@@ -3098,6 +3388,7 @@ addEventListener('keydown', e => {
 let lastDay = 1;
 function frame(now) {
   const real = Math.min((now - lastT) / 1000, 0.1); lastT = now;
+  tickDockWait();
   if (G.search) {
     const t0 = performance.now();
     while (performance.now() - t0 < 40) { const r = G.search.next(); if (r.done) { finishSearch(r.value); break; } G.progress = r.value; }
