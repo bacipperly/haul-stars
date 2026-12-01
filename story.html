@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Major+Mono+Display&display=swap" rel="stylesheet">
 <style>
-:root{--space:#13141d;--paper:#efe4cc;--paper2:#e4d5b4;--ink:#1d1b22;--tomato:#e4472d;--orange:#ef8a2a;--mustard:#f0b43a;--teal:#2a8c83;--cobalt:#2d4fae;--pink:#e46a9c;--mint:#a5dccb;--cream:#f6ecd6;--P:390px}
+:root{--space:#13141d;--paper:#efe4cc;--paper2:#e4d5b4;--ink:#1d1b22;--tomato:#e4472d;--orange:#ef8a2a;--mustard:#f0b43a;--teal:#2a8c83;--cobalt:#2d4fae;--pink:#e46a9c;--mint:#a5dccb;--cream:#f6ecd6;--P:390px;--dim:#5b5850;--dim2:#6f6b5f;--line:#1d1b2233;--shd:var(--ink)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--space);font:13.5px/1.45 'IBM Plex Mono',monospace;color:var(--ink)}
 .disp{font-family:'Major Mono Display',monospace;text-transform:lowercase}
@@ -17,13 +17,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--space);font:13.5
 /* letters: small chips bottom-right. Hover to peek, click to read, right-click to dismiss */
 #toast{position:fixed;right:calc(var(--P) + 16px);bottom:16px;z-index:20;display:none;flex-direction:column;align-items:flex-end;gap:5px;pointer-events:none}
 #toast.on{display:flex}
-.lt{all:unset;box-sizing:border-box;pointer-events:auto;position:relative;display:flex;align-items:center;gap:8px;cursor:pointer;max-width:250px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);padding:3px 4px 3px 9px;font:500 12px 'IBM Plex Mono',monospace}
+.lt{all:unset;box-sizing:border-box;pointer-events:auto;position:relative;display:flex;align-items:center;gap:8px;cursor:pointer;max-width:250px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--shd);padding:3px 4px 3px 9px;font:500 12px 'IBM Plex Mono',monospace}
 .lt:hover{background:var(--cream);transform:translateX(-3px)}
 .lt .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lt .sq{width:26px;height:18px;flex:none;border:2px solid var(--ink);background:var(--mustard);display:flex;align-items:center;justify-content:center;font:700 11px/1 'IBM Plex Mono',monospace;color:var(--ink)}
 .lt.bad .sq,.lrow.bad .sq{background:var(--tomato)}.lt.ach{background:var(--ink);color:var(--cream);border-color:var(--mustard)}.lt.ach .sq,.lrow.ach .sq{background:var(--ink);border-color:var(--mustard);color:var(--mustard)}
-.lt .tip{display:none;position:absolute;right:calc(100% + 12px);bottom:-2px;width:290px;white-space:normal;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:8px 11px;font:500 12.5px/1.4 'IBM Plex Mono',monospace;cursor:default}
-.lt:hover .tip{display:block}.lt .tip small{display:block;margin-top:6px;font:600 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.12em;color:#6f6b5f}
+.lt .tip{display:none;position:absolute;right:calc(100% + 12px);bottom:-2px;width:290px;white-space:normal;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--shd);padding:8px 11px;font:500 12.5px/1.4 'IBM Plex Mono',monospace;cursor:default}
+.lt:hover .tip{display:block}.lt .tip small{display:block;margin-top:6px;font:600 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.12em;color:var(--dim2)}
 .lt.more{background:transparent;border:2px dashed var(--mustard);box-shadow:none;color:var(--mustard);font:700 11px 'Archivo Narrow',sans-serif;letter-spacing:.14em;padding:4px 10px}.lt.more:hover{background:#f0b43a22}
 .lmsg .kicker{margin-bottom:6px}.lmsg p{font-size:14px;line-height:1.45;margin:4px 0 12px}
 .llist{display:grid;gap:5px;margin:8px 0 12px;max-height:56vh;overflow-y:auto}
@@ -68,9 +68,9 @@ h3{font:700 12.5px 'Archivo Narrow',sans-serif;letter-spacing:.16em;margin:14px 
 .offer .meta{font-size:12px}.offer.taken{opacity:.55}.offer.taken .nm{text-decoration:line-through}
 .tag{display:inline-block;font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.1em;padding:0 5px;border:1.5px solid currentColor;margin-left:4px}
 .tag.shady{color:var(--pink)}.tag.off{color:var(--cobalt)}.tag.dusty{color:var(--teal)}
-.btn{font:600 14px 'Archivo Narrow',sans-serif;letter-spacing:.03em;background:var(--cream);color:var(--ink);border:2px solid var(--ink);padding:6px 10px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;text-align:left}
-.btn:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
-.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn{font:600 14px 'Archivo Narrow',sans-serif;letter-spacing:.03em;background:var(--cream);color:var(--ink);border:2px solid var(--ink);padding:6px 10px;box-shadow:3px 3px 0 var(--shd);cursor:pointer;text-align:left}
+.btn:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shd)}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shd)}
 .btn:disabled{opacity:.4;cursor:default}
 .btn.hot{background:var(--tomato);color:var(--cream)}
 .btn small{display:block;font:400 11px 'IBM Plex Mono',monospace;letter-spacing:0;margin-top:1px}
@@ -79,7 +79,7 @@ h3{font:700 12.5px 'Archivo Narrow',sans-serif;letter-spacing:.16em;margin:14px 
 .dests{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btn.on{background:var(--ink);color:var(--cream)}
 .lane{border:2px solid var(--ink);background:var(--cream);padding:7px 9px;margin:8px 0;cursor:pointer}
-.lane:hover{box-shadow:3px 3px 0 var(--ink)}.lane.sel{background:var(--mustard);box-shadow:3px 3px 0 var(--ink)}
+.lane:hover{box-shadow:3px 3px 0 var(--shd)}.lane.sel{background:var(--mustard);box-shadow:3px 3px 0 var(--shd)}
 .lane.no{opacity:.45;cursor:default}.lane.locked{opacity:.6;border-style:dashed;cursor:default;background:transparent}
 .lane .row2{display:flex;justify-content:space-between;align-items:baseline;font:700 15px 'Archivo Narrow',sans-serif}.lane .row2 span{font:500 12.5px 'IBM Plex Mono',monospace}
 .lane .meta{font-size:12px}.lane small{display:block;font-size:11.5px;margin-top:2px}
@@ -87,7 +87,7 @@ h3{font:700 12.5px 'Archivo Narrow',sans-serif;letter-spacing:.16em;margin:14px 
 .prog{height:10px;border:2px solid var(--ink);background:var(--cream);margin-top:10px}.prog i{display:block;height:100%;width:0;background:var(--tomato)}
 .row{display:flex;gap:9px;flex-wrap:wrap}
 .story ol{list-style:none;margin:0;padding:0}
-.story li{padding:5px 0;border-bottom:1px dashed #1d1b2244;font-size:12.5px}
+.story li{padding:5px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
 .story li b{font:700 11.5px 'Archivo Narrow',sans-serif;letter-spacing:.08em;color:var(--tomato);margin-right:6px}
 footer{padding:12px 18px;display:flex;gap:6px;align-items:center;font:600 12px 'Archivo Narrow',sans-serif;letter-spacing:.1em}
 footer .btn{padding:3px 8px;font-size:12.5px}footer .btn.on{background:var(--ink);color:var(--cream)}
@@ -116,7 +116,7 @@ footer .sp{flex:1}
 .winner{font:26px/1.2 'Major Mono Display',monospace;text-transform:lowercase;margin:6px 0 10px;color:var(--tomato)}
 #grain{position:fixed;inset:0;pointer-events:none;opacity:.09;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* ---- HUD: matchbox-label cards pinned to the map's corners ---- */
-.hud{position:fixed;z-index:5;background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:9px 12px}
+.hud{position:fixed;z-index:5;background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--shd);padding:9px 12px}
 #hudTL{left:16px;top:16px;width:250px}
 #hudTR{right:calc(var(--P) + 16px);top:16px;width:230px}
 #hudBL{left:16px;bottom:16px;width:290px}
@@ -126,10 +126,10 @@ footer .sp{flex:1}
 .dayrow .disp{font:26px/1 'Major Mono Display',monospace;text-transform:lowercase}
 .dayrow small{font:600 13px 'Archivo Narrow',sans-serif;letter-spacing:.12em}
 .clock{font:500 11.5px 'IBM Plex Mono',monospace;margin-left:auto}
-#seasonBar{display:flex;gap:3px;margin:8px 0 9px}#seasonBar i{flex:1;width:auto;height:6px;background:#1d1b2220}
+#seasonBar{display:flex;gap:3px;margin:8px 0 9px}#seasonBar i{flex:1;width:auto;height:6px;background:var(--line)}
 #seasonBar i.on{background:var(--mustard)}#seasonBar i.now{background:var(--tomato)}
 .ctl{display:flex;gap:5px;align-items:center}.ctl .sp{flex:1}
-.ctl .btn,.camctl .btn{padding:2px 8px;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
+.ctl .btn,.camctl .btn{padding:2px 8px;font-size:13px;box-shadow:2px 2px 0 var(--shd)}
 .ctl .btn.on,.camctl .btn.on{background:var(--ink);color:var(--cream)}
 .race{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center}
 .race b{font:500 17px 'IBM Plex Mono',monospace}.race .nm{font:700 12px 'Archivo Narrow',sans-serif;letter-spacing:.1em}
@@ -143,7 +143,7 @@ footer .sp{flex:1}
 .tab .n{background:var(--tomato);color:var(--cream);border-radius:9px;padding:0 6px;margin-left:6px;font-size:11px}
 /* characters speaking on the map */
 #bubbles{position:fixed;left:0;top:0;pointer-events:none;z-index:4}
-.wb{position:absolute;width:max-content;max-width:280px;background:var(--cream);border:2px solid var(--ink);border-radius:14px;padding:7px 11px 9px;box-shadow:3px 3px 0 var(--ink);font-size:12.5px;line-height:1.4;transform:translate(-26px,-100%)}
+.wb{position:absolute;width:max-content;max-width:280px;background:var(--cream);border:2px solid var(--ink);border-radius:14px;padding:7px 11px 9px;box-shadow:3px 3px 0 var(--shd);font-size:12.5px;line-height:1.4;transform:translate(-26px,-100%)}
 .wb::after{content:'';position:absolute;left:20px;bottom:-11px;border:9px solid transparent;border-top-color:var(--ink);border-bottom:0}
 .wb .who2{font:700 11.5px 'Archivo Narrow',sans-serif;letter-spacing:.12em;color:var(--tomato);display:flex;align-items:center;gap:7px;margin-bottom:4px}
 .wb .mini{width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;overflow:hidden;display:inline-block;flex:none}.wb .mini svg{width:100%;height:100%;display:block}
@@ -152,7 +152,7 @@ footer .sp{flex:1}
 #hudBL{left:16px;bottom:16px;width:340px;padding:10px 13px 11px}
 #hudBL .sec{border-top:2px solid var(--ink);margin-top:9px;padding-top:8px}
 #hudBL .cargo{margin-top:7px;font-size:12px;align-items:flex-start}
-.pax{font-size:12px;margin-top:5px}.dim{font-size:11px;color:#6f6b5f;margin-top:2px}
+.pax{font-size:12px;margin-top:5px}.dim{font-size:11px;color:var(--dim2);margin-top:2px}
 .camctl{display:flex;gap:5px;flex-wrap:wrap;align-items:center;max-width:none}
 .status{margin-top:8px;font-size:12px}
 .st{font:700 11.5px 'Archivo Narrow',sans-serif;letter-spacing:.14em;padding:2px 7px;border:2px solid var(--ink);margin-right:4px;background:var(--paper2)}
@@ -168,13 +168,13 @@ footer .sp{flex:1}
 /* cards with Grin */
 .hand{display:flex;align-items:center;gap:6px;margin:10px 0;perspective:400px}
 .hand .hl{width:52px;font:700 12px 'Archivo Narrow',sans-serif;letter-spacing:.14em}
-.pc{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:44px;height:62px;border:2px solid var(--ink);border-radius:6px;background:var(--cream);box-shadow:2px 2px 0 var(--ink);font:700 20px 'Archivo Narrow',sans-serif;line-height:1}
+.pc{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:44px;height:62px;border:2px solid var(--ink);border-radius:6px;background:var(--cream);box-shadow:2px 2px 0 var(--shd);font:700 20px 'Archivo Narrow',sans-serif;line-height:1}
 .pc i{font-style:normal;font-size:16px}.pc.red{color:var(--tomato)}
 .hand .tot{margin-left:10px;font:500 20px 'IBM Plex Mono',monospace}
 .verdict{font-style:italic}
 .fortune{font-size:14px;line-height:1.55;background:var(--cream);border:2px dashed var(--ink);padding:10px 12px}
 /* money and respect floaters */
-.floater{position:fixed;z-index:50;pointer-events:none;font:700 15px 'Archivo Narrow',sans-serif;letter-spacing:.04em;padding:1px 7px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.floater{position:fixed;z-index:50;pointer-events:none;font:700 15px 'Archivo Narrow',sans-serif;letter-spacing:.04em;padding:1px 7px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--shd)}
 .floater.good{background:var(--mustard)}.floater.bad{background:var(--tomato);color:var(--cream)}
 /* encounter broadcast: a card set beside your ship, with a little news TV on top */
 #modal.anch{background:transparent;display:block;pointer-events:none}
@@ -195,7 +195,7 @@ footer .sp{flex:1}
 .hold .ico svg{width:100%;height:100%}
 .it-body{flex:1}.it-body b{font:700 14px 'Archivo Narrow',sans-serif;letter-spacing:.03em}
 .it-desc{font-size:12px;margin:2px 0 6px}
-.it-act{display:flex;flex-wrap:wrap;gap:6px}.it-act .btn{padding:3px 8px;font-size:12.5px;box-shadow:2px 2px 0 var(--ink)}
+.it-act{display:flex;flex-wrap:wrap;gap:6px}.it-act .btn{padding:3px 8px;font-size:12.5px;box-shadow:2px 2px 0 var(--shd)}
 .btn.ghost{background:transparent;box-shadow:none;border-style:dashed}
 .holdrow{display:flex;align-items:center;gap:7px;margin-top:6px;font:600 12px 'Archivo Narrow',sans-serif;letter-spacing:.12em;cursor:pointer}
 .hicons{display:flex;gap:3px}.hicons i{width:24px;height:24px;border:1.5px solid var(--ink);border-radius:5px;background:var(--cream);display:flex}
@@ -207,26 +207,26 @@ footer .sp{flex:1}
 .racecard h2{margin:2px 0 4px}.racecard .route{font:700 13px 'Archivo Narrow',sans-serif;margin:4px 0}.racecard .btn,.favour .btn{margin-top:8px}
 .favour{box-shadow:3px 3px 0 var(--teal)}.favour p{font-size:12.5px;margin:4px 0}
 .quest{border:2px solid var(--ink);background:var(--cream);padding:7px 10px;margin:8px 0}.quest p{font-size:12.5px;margin:4px 0}.quest.done{opacity:.6}.quest.failed{opacity:.5;text-decoration:line-through}
-.st-race{background:var(--mustard);background-image:repeating-linear-gradient(45deg,transparent 0 6px,#1d1b2222 6px 12px)}
-.podium{display:grid;gap:4px;font-size:14px}.podium span{display:flex;gap:8px;border-bottom:1px dashed #1d1b2244;padding:2px 0}.podium span.me{font-weight:700;color:var(--tomato)}.podium i{margin-left:auto;font-style:normal;font-family:'IBM Plex Mono',monospace}
-.lbl .honk{float:right;padding:0 6px;font-size:10.5px;box-shadow:2px 2px 0 var(--ink);margin-top:-3px}
+.st-race{background:var(--mustard);background-image:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 12px)}
+.podium{display:grid;gap:4px;font-size:14px}.podium span{display:flex;gap:8px;border-bottom:1px dashed var(--line);padding:2px 0}.podium span.me{font-weight:700;color:var(--tomato)}.podium i{margin-left:auto;font-style:normal;font-family:'IBM Plex Mono',monospace}
+.lbl .honk{float:right;padding:0 6px;font-size:10.5px;box-shadow:2px 2px 0 var(--shd);margin-top:-3px}
 .rigged{text-align:left;color:var(--ink);background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--tomato);padding:16px 18px;max-width:520px;margin:0 auto}
 #splash .rigged{max-height:92vh;overflow-y:auto}.card .rigged{border:0;box-shadow:none;max-width:none}
 .rigged canvas{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:10px;margin:8px 0 10px}
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rgrid label{font:700 11px 'Archivo Narrow',sans-serif;letter-spacing:.14em;display:grid;gap:3px}
 .rgrid input{font:500 14px 'IBM Plex Mono',monospace;border:2px solid var(--ink);background:var(--cream);padding:5px 7px;color:var(--ink)}
 .rrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.rl{width:52px;font:700 11px 'Archivo Narrow',sans-serif;letter-spacing:.14em}
-.sw{width:28px;height:28px;border:2px solid var(--ink);background:var(--c);cursor:pointer;box-shadow:2px 2px 0 var(--ink);padding:0}.sw.sm{width:22px;height:22px}.sw.on{outline:3px solid var(--tomato);outline-offset:2px}
+.sw{width:28px;height:28px;border:2px solid var(--ink);background:var(--c);cursor:pointer;box-shadow:2px 2px 0 var(--shd);padding:0}.sw.sm{width:22px;height:22px}.sw.on{outline:3px solid var(--tomato);outline-offset:2px}
 .pn{font:700 13px 'Archivo Narrow',sans-serif;margin-left:4px}
-.chipbtn{padding:3px 9px;font-size:12.5px;box-shadow:2px 2px 0 var(--ink)}.chipbtn.on{background:var(--ink);color:var(--cream)}
-.bias{font-size:12px;margin:5px 0 0 58px;color:#5b5850;font-style:italic}
+.chipbtn{padding:3px 9px;font-size:12.5px;box-shadow:2px 2px 0 var(--shd)}.chipbtn.on{background:var(--ink);color:var(--cream)}
+.bias{font-size:12px;margin:5px 0 0 58px;color:var(--dim);font-style:italic}
 /* top bar: each piece of status in its own slot */
 #hudTop{position:fixed;left:16px;right:calc(var(--P) + 16px);top:12px;z-index:6;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;pointer-events:none}
-.tb{pointer-events:auto;display:flex;gap:8px;align-items:flex-start;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:6px 10px 6px 7px;min-height:44px}
+.tb{pointer-events:auto;display:flex;gap:8px;align-items:flex-start;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--shd);padding:6px 10px 6px 7px;min-height:44px}
 .tb .hi{width:30px;height:30px;flex:none;border:2px solid var(--ink);border-radius:50%;background:var(--paper2);display:flex;align-items:center;justify-content:center}
 .tb .hi svg{width:20px;height:20px}
 .tl{font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.14em;color:var(--tomato);white-space:nowrap}
-.tv1{font-size:12.5px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tv2{font-size:11px;color:#5b5850;white-space:nowrap}
+.tv1{font-size:12.5px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tv2{font-size:11px;color:var(--dim);white-space:nowrap}
 .tb .big{font:500 19px/1.1 'IBM Plex Mono',monospace}.tb .big small{font:700 11px 'Archivo Narrow',sans-serif;letter-spacing:.06em;color:var(--teal)}
 .tb .status{margin-top:2px;font-size:12px;white-space:nowrap}
 .tb-ship .bar{grid-template-columns:34px 92px 34px;margin:1px 0;font-size:10.5px}.tb-ship .track{height:9px}
@@ -234,10 +234,10 @@ footer .sp{flex:1}
 .tb-status .status{margin:3px 0 5px}.tl .shipnm{color:var(--ink);letter-spacing:.1em}
 .gauge{display:grid;grid-template-columns:36px 150px 38px auto;gap:8px;align-items:center;margin:4px 0;font:700 11px 'Archivo Narrow',sans-serif;letter-spacing:.12em}
 .gauge .track{height:16px;border-width:2px}.gauge #fuelTxt,.gauge #hullTxt{font:500 13px 'IBM Plex Mono',monospace;letter-spacing:0}
-.gsv{font:700 11px 'Archivo Narrow',sans-serif;letter-spacing:.1em;padding:3px 8px;border:2px solid var(--ink);background:var(--mint);box-shadow:2px 2px 0 var(--ink);cursor:pointer;white-space:nowrap}
+.gsv{font:700 11px 'Archivo Narrow',sans-serif;letter-spacing:.1em;padding:3px 8px;border:2px solid var(--ink);background:var(--mint);box-shadow:2px 2px 0 var(--shd);cursor:pointer;white-space:nowrap}
 .gsv:hover{background:var(--mustard)}.gsv:disabled{opacity:.45;cursor:default;background:var(--paper2)}
-.gsv.none{background:none;border:0;box-shadow:none;color:#6f6b5f;cursor:default;padding:3px 0;font-weight:600}
-.holdcol{cursor:pointer;border-left:2px dashed #1d1b2244;padding-left:10px;margin-left:4px}.holdcol .hicons{display:flex;flex-wrap:wrap;gap:3px;max-width:96px}.holdcol .hicons i{width:20px;height:20px}
+.gsv.none{background:none;border:0;box-shadow:none;color:var(--dim2);cursor:default;padding:3px 0;font-weight:600}
+.holdcol{cursor:pointer;border-left:2px dashed var(--line);padding-left:10px;margin-left:4px}.holdcol .hicons{display:flex;flex-wrap:wrap;gap:3px;max-width:96px}.holdcol .hicons i{width:20px;height:20px}
 #hudBL .pred{font-size:11.5px}
 .tbcol{display:flex;flex-direction:column;gap:8px}.tbrow{display:flex;gap:8px}.tbrow .tb{flex:1}
 .tb-points{margin-left:auto}
@@ -249,7 +249,7 @@ footer .sp{flex:1}
 .tach p{margin:2px 0 4px;font-size:13px}.tach i{font-size:12px;color:var(--mint);font-style:normal}
 #ach.on{opacity:1}#ach .ak{font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.2em;color:var(--mustard)}#ach b{font:18px/1.2 'Major Mono Display',monospace;text-transform:lowercase;display:block;margin:3px 0}
 #ach p{margin:2px 0 4px;font-size:13px}#ach i{font-size:12px;color:var(--mint);font-style:normal}
-.almanac{font-size:12px;font-style:italic;color:#5b5850;border-left:3px solid var(--mustard);padding:2px 0 2px 8px;margin:10px 0 2px}.almanac b{font:700 10px 'Archivo Narrow',sans-serif;letter-spacing:.16em;font-style:normal;color:var(--ink)}
+.almanac{font-size:12px;font-style:italic;color:var(--dim);border-left:3px solid var(--mustard);padding:2px 0 2px 8px;margin:10px 0 2px}.almanac b{font:700 10px 'Archivo Narrow',sans-serif;letter-spacing:.16em;font-style:normal;color:var(--ink)}
 .achlist{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}.achlist span{font:600 11.5px 'Archivo Narrow',sans-serif;border:1.5px solid var(--ink);padding:0 6px;background:var(--mustard)}.achlist span.no{background:transparent;opacity:.35}
 #navsay{position:fixed;left:50%;bottom:92px;transform:translateX(calc(-50% - var(--P)/2));z-index:30;max-width:min(560px,60vw);display:flex;gap:9px;align-items:flex-start;background:var(--ink);color:var(--cream);border:2px solid var(--mint);padding:7px 12px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
 #navsay.on{opacity:1}#navsay b{font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.18em;background:var(--mint);color:var(--ink);padding:1px 6px;margin-top:1px}
@@ -260,39 +260,39 @@ footer .sp{flex:1}
 .cs{border-top:2px solid var(--ink);margin-top:12px}
 .cs-h{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:center;gap:8px;cursor:pointer;padding:9px 0 7px}
 .cs-h span{font:700 12.5px 'Archivo Narrow',sans-serif;letter-spacing:.16em;color:var(--tomato);white-space:nowrap}
-.cs-h i{flex:1;min-width:0;text-align:right;font:400 11.5px 'IBM Plex Mono',monospace;color:#5b5850;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-h i{flex:1;min-width:0;text-align:right;font:400 11.5px 'IBM Plex Mono',monospace;color:var(--dim);font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cs-h b{width:20px;height:20px;flex:none;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:700 14px/1 'IBM Plex Mono',monospace;background:var(--cream)}
 .cs-h:hover b{background:var(--mustard)}.cs:not(.open) .cs-b{display:none}.cs-b{padding-bottom:4px}
 .cs .almanac{margin-top:0}
 .launchbar{position:sticky;bottom:0;z-index:3;background:var(--paper);border-top:3px solid var(--ink);padding:10px 18px 12px;box-shadow:0 -8px 14px rgba(29,27,34,.10)}
 .launchbar .btn.launch{margin:0}
-.sigs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.btn.sig{padding:3px 9px;font-size:12px;border-style:dashed;background:#e9f6f1;box-shadow:2px 2px 0 var(--ink)}.btn.sig.on{background:var(--ink);color:var(--cream)}
+.sigs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.btn.sig{padding:3px 9px;font-size:12px;border-style:dashed;background:#e9f6f1;box-shadow:2px 2px 0 var(--shd)}.btn.sig.on{background:var(--ink);color:var(--cream)}
 #bubbles .wb,#bubbles .avs{pointer-events:auto}
-#bubbles .wb.ac{transform:none}#bubbles .wb.ac::after{bottom:auto;top:-11px;left:var(--tx,20px);border:9px solid transparent;border-bottom-color:var(--ink);border-top:0}
+#bubbles .wb.ac{transform:none}#bubbles .wb.ac::after{display:none}
 .wb .who2{position:relative}.wb .nm2{flex:1}
 .bmin{width:20px;height:20px;flex:none;border:2px solid var(--ink);background:var(--cream);font:700 14px/1 'IBM Plex Mono',monospace;cursor:pointer;padding:0;margin-left:4px}.bmin:hover{background:var(--mustard)}
 .swap{display:flex;gap:3px}
-.av{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);padding:0;overflow:hidden;cursor:pointer;background:var(--paper2);box-shadow:2px 2px 0 var(--ink);position:relative;flex:none}
+.av{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);padding:0;overflow:hidden;cursor:pointer;background:var(--paper2);box-shadow:2px 2px 0 var(--shd);position:relative;flex:none}
 .av svg{width:100%;height:100%;display:block}.av:hover{transform:translateY(-3px) scale(1.06)}
-.av.sm{width:24px;height:24px;box-shadow:1px 1px 0 var(--ink);border-width:1.5px}
-.avs{position:absolute;display:flex;gap:6px;align-items:flex-start}
-.avs .av{margin-top:calc(var(--k) * 7px)}   /* a little falling fan, under the dock */
+.av.sm{width:24px;height:24px;box-shadow:1px 1px 0 var(--shd);border-width:1.5px}
+.avs{position:absolute;display:flex;gap:7px;align-items:flex-start}
+.avs .av{margin-top:0}   /* a tidy row under the dock's name */
 .av .dot{position:absolute;right:1px;top:1px;width:9px;height:9px;border-radius:50%;background:var(--tomato);border:1.5px solid var(--cream)}
 .wb.ac{width:340px;max-width:340px}
-.wb .ln{margin-top:2px}.wb .moodl{font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:0;color:#5b5850;text-transform:none}
-.wb .acts{border-top:2px dashed #1d1b2244;margin-top:9px;padding-top:4px}.wb .acts .svc{gap:7px;margin-top:6px}.wb .acts .btn{font-size:13px}
+.wb .nm2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.wb .ln{margin-top:2px}.wb .moodl{font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:0;color:var(--dim);text-transform:none}
+.wb .acts{border-top:2px dashed var(--line);margin-top:9px;padding-top:4px}.wb .acts .svc{gap:7px;margin-top:6px}.wb .acts .btn{font-size:13px}
 .wb .acts .heistcard,.wb .acts .racecard,.wb .acts .favour{margin:9px 0 3px}.wb .acts h2{font-size:15px}
 .av.sm{position:relative}.av.sm .dot{width:7px;height:7px;right:-1px;top:-1px}
 .note.talk{background:var(--cream);border:2px dashed var(--ink);padding:6px 9px;margin:12px 0 0}
 /* bubble: a row of portrait tabs, always in the same order */
-.btabs{display:flex;gap:7px;align-items:center;margin:2px 0 7px;padding-bottom:8px;border-bottom:2px dashed #1d1b2233}.btabs .sp{flex:1}
-.btabs .av{width:34px;height:34px;box-shadow:1px 1px 0 var(--ink);opacity:.6;filter:saturate(.6)}
+.btabs{display:flex;gap:7px;align-items:center;margin:2px 0 7px;padding-bottom:8px;border-bottom:2px dashed var(--line)}.btabs .sp{flex:1}
+.btabs .av{width:38px;height:38px;box-shadow:1px 1px 0 var(--shd);opacity:.6;filter:saturate(.6)}
 .btabs .av:hover{opacity:1;filter:none}.btabs .av.on{opacity:1;filter:none;box-shadow:0 0 0 2px var(--cream),0 0 0 4px var(--tomato);transform:none}
 .btabs .av .dot{width:9px;height:9px}
 .arows{display:grid;gap:6px;margin-top:8px}
-.arow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:baseline;cursor:pointer;border:2px solid var(--ink);background:var(--paper);padding:6px 9px;box-shadow:2px 2px 0 var(--ink)}
+.arow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:baseline;cursor:pointer;border:2px solid var(--ink);background:var(--paper);padding:6px 9px;box-shadow:2px 2px 0 var(--shd)}
 .arow:hover{background:var(--mustard)}.arow span{font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.14em;color:var(--tomato)}
-.arow b{font:700 13px 'Archivo Narrow',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.arow i{font:400 11px 'IBM Plex Mono',monospace;font-style:normal;color:#5b5850}
+.arow b{font:700 13px 'Archivo Narrow',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.arow i{font:400 11px 'IBM Plex Mono',monospace;font-style:normal;color:var(--dim)}
 /* detail dialog */
 #dlg{position:fixed;left:0;top:0;bottom:0;right:var(--P);z-index:60;display:none;align-items:center;justify-content:center;background:#13141daa}
 #dlg.on{display:flex}
@@ -305,6 +305,8 @@ footer .sp{flex:1}
 #dev .dg{border-top:1px dashed #f6ecd644;margin-top:8px;padding-top:7px}#dev .dg>b{display:block;font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.18em;color:var(--mustard);margin-bottom:5px}
 #dev button{font:600 11.5px 'Archivo Narrow',sans-serif;letter-spacing:.06em;background:var(--cream);color:var(--ink);border:1.5px solid var(--cream);padding:2px 7px;margin:0 4px 4px 0;cursor:pointer}#dev button:hover{background:var(--mustard)}
 #dev select{font:12px 'IBM Plex Mono',monospace;max-width:200px;margin:0 4px 4px 0}#dev ul{margin:0;padding-left:16px;color:#d9d2c2}#dev li{margin:1px 0}#dev li i{color:#a9a49a}
+#maptip{position:fixed;z-index:30;display:none;max-width:240px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--shd);padding:6px 10px 7px;pointer-events:none;font-size:12px;line-height:1.35}
+#maptip.on{display:block}#maptip b{display:block;font:700 11px 'Archivo Narrow',sans-serif;letter-spacing:.16em;color:var(--tomato);margin-bottom:2px}#maptip.sig b{color:var(--teal)}
 /* splash */
 #splash{position:fixed;inset:0;z-index:100;background:#13141d;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #splash.gone{display:none}
@@ -315,10 +317,19 @@ footer .sp{flex:1}
 #splash .ttl span{display:inline-block}
 #splash .tag2{font-size:15px;line-height:1.6;margin-bottom:24px}#splash .tag2.small{font-size:12px;opacity:.7;margin:18px 0 0}
 #splash .go{font-size:20px;padding:12px 26px}
+/* ---- dark mode ---- */
+html.dark{--paper:#24222c;--paper2:#2f2c39;--cream:#1b1a22;--ink:#efe4cc;--dim:#b3ab98;--dim2:#a39b88;--line:#efe4cc33;--shd:#05050a}
+html.dark .lt.ach,html.dark .tach,html.dark #ach,html.dark #navsay,html.dark #dev,html.dark .tst.tach{background:#0d0d13;color:#f6ecd6}
+html.dark .lt .sq,html.dark .lrow .sq,html.dark .lane.sel,html.dark .chip,html.dark .st-dock,html.dark .st-count,html.dark .st-race,html.dark .floater.good,html.dark .ticker,html.dark .gsv,html.dark .achlist span,html.dark #navsay b,html.dark .cs-h:hover b,html.dark .arow:hover,html.dark .arow:hover b,html.dark .arow:hover i,html.dark .btn:not(.on):not(.hot):hover:not(:disabled),html.dark .bmin:hover,html.dark .dlg-x:hover,html.dark .tst button:hover{color:#1d1b22}
+html.dark .btn:not(.on):not(.hot):hover:not(:disabled){background:var(--mustard)}
+html.dark .btn.hot,html.dark .st-fly,html.dark #panel header,html.dark .tab .n,html.dark .floater.bad,html.dark .tvbug{color:#f6ecd6}
+html.dark .btn.on,html.dark .chipbtn.on,html.dark footer .btn.on{background:var(--mustard);color:#1d1b22}
+html.dark .btn.unknown,html.dark .btn.sig{background:#1f3a35}
+html.dark .lt.ach .sq,html.dark .lrow.ach .sq{color:var(--mustard)}
 </style></head><body>
 <canvas id="map"></canvas>
 <div id="bubbles"></div>
-<div id="hudTop"></div><div id="ach"></div><div id="dlg"></div><div id="dev"></div><div id="navsay"></div><div id="hudBot"><div id="hudBL" class="hud"></div><div id="hudCam" class="hud"></div></div>
+<div id="hudTop"></div><div id="ach"></div><div id="dlg"></div><div id="maptip"></div><div id="dev"></div><div id="navsay"></div><div id="hudBot"><div id="hudBL" class="hud"></div><div id="hudCam" class="hud"></div></div>
 <div id="splash" class="gone"><div class="burst"></div><div class="splash-in">
   <div class="kick">A TRUCKING SEASON IN THE OUTER ORBITS</div>
   <div class="ttl"></div>
@@ -532,6 +543,10 @@ const LANE_ORDER = ['plain', 'express', 'sling', 'sunward'];
 const LANE_MUL = {   // encounter weights by lane
   plain: { pirates: 0.5 }, express: { customs: 3, pirates: 0 }, sling: { debris: 2.5 }, sunward: { pirates: 4, customs: 0, grin_rescue: 2 } };
 const laneOpen = k => !LANES[k].need || G.up[LANES[k].need];
+// Dark mode: panels go dark; the map was always night. Remembered per browser.
+const isDark = () => !!document.documentElement && !!document.documentElement.classList && document.documentElement.classList.contains('dark');
+function setTheme(t) { try { document.documentElement.classList.toggle('dark', t === 'dark'); localStorage.setItem('haulstars.theme', t); } catch (e) { } }
+try { if (localStorage.getItem('haulstars.theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) { }
 let G, simSpeed = 1, acc = 0, lastT = performance.now(), camR = 470, toastTimer = 0;
 const rnd = n => Math.floor(Math.random() * n), pick = a => a[rnd(a.length)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -909,6 +924,7 @@ function act(a, arg) {
   if (a === 'fold') { const el = document.querySelector(`[data-act="fold"][data-arg="${arg}"]`); FOLD[arg] = !(el && el.dataset.open === '1'); try { localStorage.setItem('haulstars.fold', JSON.stringify(FOLD)); } catch (e) { } renderPanel(); return; }
   if (a === 'honk') { honk(); return; }
   if (a === 'mute') { SND.on = !SND.on; renderHud(); updateLive(); return; }
+  if (a === 'theme') { setTheme(isDark() ? 'light' : 'dark'); renderPanel(); return; }
   if (a === 'speed') { setSpeed(+arg); return; }
   if (a === 'use' || a === 'toss') {
     const it = G.hold[+arg]; if (!it || G.mode === 'encounter') return;
@@ -1025,7 +1041,7 @@ function commitBurn() {
   G.burn = [0, 0]; G.mode = 'fly'; G.lastBurnT = G.T; renderPanel();
 }
 function flyTick() {
-  step(G.ship); G.T = G.ship.t; dustyTick();
+  step(G.ship); G.T = G.ship.t; dustyTick(); spinWatch();
   if (G.trail.length < 6000 && Math.round(G.T / CONFIG.dt) % 2 === 0) G.trail.push([G.ship.x, G.ship.y]);
   const r = check(G.ship);
   if (r && r.dock != null) { arriveAt(r.dock); return true; }
@@ -1037,6 +1053,18 @@ function flyTick() {
   if ((far || long) && G.T - G.adriftAt > 20) { G.adriftAt = G.T; openEncounter('adrift'); return true; }
   if (G.T >= seasonEnd()) { endSeason(); return true; }
   return false;
+}
+// Spin Move: the rig's heading turns a full 360° within six seconds of flight.
+let spinW = null;
+function spinWatch() {
+  const s = G.ship; if (!s || !G.ach || G.ach.spin != null) return;
+  const h = Math.atan2(s.vy, s.vx);
+  if (!spinW || spinW.ship !== s) spinW = { ship: s, h, S: 0, hist: [[s.t, 0]] };
+  let d = h - spinW.h; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU;
+  spinW.h = h; spinW.S += d;
+  if (s.t - spinW.hist[spinW.hist.length - 1][0] >= 0.1) spinW.hist.push([s.t, spinW.S]);
+  while (spinW.hist.length > 1 && s.t - spinW.hist[0][0] > 6) spinW.hist.shift();
+  if (spinW.hist.some(([, v]) => Math.abs(spinW.S - v) >= TAU)) achieve('spin');
 }
 function towFee() { return G.flags.towClub ? 10 : G.rel.terry >= 2 ? 25 : CONFIG.towFee; }
 function doTow() {
@@ -1877,6 +1905,7 @@ const ACH = {
   wobble: ['Dented and Proud', 'Your hull is so worn your burns wobble. The navigator would like it on record that it warned you. It did not, but it would like that on record.', 'Reward: a strong suggestion to visit a mechanic.'],
   quest3: ['Errand Runner', 'Three favours done. People have started calling you when they need things moved. Mostly sofas.', 'Reward: more errands.'],
   royalty: ['Your Grace', 'Mistaken for royalty, and you did not correct anyone. The navigator respects the hustle.', 'Reward: a bow, received.'],
+  spin: ['Spin Move', 'A full loop-de-loop in under six seconds. You shouted the name of the move out loud, didn\'t you. The cabin mic heard you.', 'Reward: mild nausea, and the respect of anyone who names their own moves.'],
   ghost: ['Ghost Hunter', 'You boarded a haunted freighter on purpose. The navigator is reconsidering who it works for.', 'Reward: a deep, quiet unease.'],
 };
 // Many achievements fire straight from what goes into the road stories.
@@ -2237,7 +2266,7 @@ function renderHud() {
   document.getElementById('hudBL').innerHTML = `
     <div class="con-top"><div><div class="lbl">SEASON ONE</div><div class="dayrow"><span class="disp" id="dayTxt"></span><small>OF ${CONFIG.seasonDays}</small><span class="clock" id="clock"></span></div></div></div>
     <div id="seasonBar">${'<i></i>'.repeat(CONFIG.seasonDays)}</div>
-    <div class="ctl">${[[0, '❚❚'], [1, '1x'], [2, '2x'], [4, '4x']].map(([s, l]) => `<button class="btn ${s === simSpeed ? 'on' : ''}" data-act="speed" data-arg="${s}" title="${s ? 'Key ' + s : 'Key P'}">${l}</button>`).join('')}<span class="sp"></span><button class="btn" data-act="honk" title="Key H">honk</button><button class="btn ${SND.on ? '' : 'on'}" data-act="mute">${SND.on ? 'sound' : 'muted'}</button></div>
+    <div class="ctl">${[[0, '❚❚'], [1, '1x'], [2, '2x'], [4, '4x']].map(([s, l]) => `<button class="btn ${s === simSpeed ? 'on' : ''}" data-act="speed" data-arg="${s}" title="${s ? 'Key ' + s : 'Key P'}">${l}</button>`).join('')}<span class="sp"></span><button class="btn" data-act="honk" title="Key H">honk</button><button class="btn ${SND.on ? '' : 'on'}" data-act="mute">${SND.on ? 'sound' : 'muted'}</button><button class="btn" data-act="theme" title="Light or dark panels">${isDark() ? 'light' : 'dark'}</button></div>
     <div class="pred">Navigator knows <b id="lanesTxt">${LANE_ORDER.filter(laneOpen).length} of 4</b> lanes${burnErr() > 0.01 ? ' · <span class="neg">hull wobble</span>' : ''}</div>`;
   document.getElementById('hudCam').innerHTML = `<div class="lbl">CAMERA</div>
     <div class="camctl">${[['ship', 'Ship', 'F'], ['system', 'Sun', 'C']].map(([m, l, k]) => `<button class="btn ${cam.mode === m ? 'on' : ''}" data-cam="${m}" title="Key ${k}">${l}</button>`).join('')}<button class="btn" data-cam="rotL" title="Key Q">⟲</button><button class="btn" data-cam="rotR" title="Key E">⟳</button><button class="btn" data-cam="out" title="Key −">−</button><button class="btn" data-cam="in" title="Key +">+</button></div>
@@ -2258,11 +2287,10 @@ function poiPanel() {
   const i = G.at, st = STN[i], who = st.who, lock = G.mode !== 'docked' ? 'disabled' : '', fp = fuelPrice(), acts = POI_ACTS[i] || [];
   const fuelCost = Math.ceil((tankMax() - G.fuel) * fp), fixCost = Math.ceil((100 - G.hull) * st.fix), extras = (typeof heistCard === 'function' ? heistCard(i) : '') + raceCard(i) + favourCard(i);
   return `<section class="dockp"><div class="dock-card"><div class="por">${portrait(who)}</div><div><div class="kicker">OUTPOST · ON YOUR MAP</div><h2>${st.name}</h2><div class="who">${CHAR[who].name} · ${CHAR[who].role}</div></div></div>
-    <p class="note talk">Talk to ${CHAR[who].name} in the bubble on the map: ${acts.map(a => a.label.toLowerCase()).join(', ')}${acts.length ? ', and more' : ''}.</p>
+    ${fold('almanac', "TRUCKER'S ALMANAC", '', `<div class="almanac">${ALMANAC[i]}</div>`, false)}
     ${G.offers.length ? fold('jobs', 'JOB BOARD', `${G.offers.filter(o => !o.taken).length} open`, offerRows(lock), true) : ''}
     ${fold('nav', 'NAVIGATOR', navSummary(), navHtml(), true)}
     ${fold('services', 'SERVICES', [st.fuel ? `fuel ${fuelCost} cr` : '', st.fix ? `hull ${fixCost} cr` : ''].filter(Boolean).join(' · ') || 'kill time', `<div class="svc">${st.fuel ? `<button class="btn" data-act="refuel" ${G.fuel >= tankMax() || G.money < fp || lock ? 'disabled' : ''}>Fill the tank<small>${fuelCost} cr · ${fp} cr/unit</small></button>` : ''}${st.fix ? `<button class="btn" data-act="repair" ${G.hull >= 100 || G.money < st.fix || lock ? 'disabled' : ''}>Patch the hull<small>${fixCost} cr to 100%</small></button>` : ''}<button class="btn" data-act="rest" ${lock}>Kill time<small>wait 3s for the planets</small></button></div>`, false)}
-    ${fold('almanac', "TRUCKER'S ALMANAC", '', `<div class="almanac">${ALMANAC[i]}</div>`, false)}
     </section>`;
 }
 function renderPanel() {
@@ -2283,11 +2311,10 @@ function renderPanel() {
         <button class="btn" data-act="repair" ${G.hull >= 100 || G.money < st.fix || lock ? 'disabled' : ''}>Patch the hull<small>${fixCost} cr to 100%</small></button>
         <button class="btn" data-act="rest" ${lock}>Kill time<small>wait 3s for the planets</small></button></div>`;
     ctxHtml = `<section class="dockp"><div class="dock-card"><div class="por">${portrait(who)}</div><div><div class="kicker">DOCKED AT</div><h2>${st.name}</h2><div class="who">${CHAR[who].name} · ${mood(G.rel[who])} ${meter(G.rel[who])}</div></div></div>
-      <p class="note talk">Talk to ${CHAR[who].name} and the regulars in the bubble on the map: deals, favours, races and schemes live there.</p>
+      ${fold('almanac', "TRUCKER'S ALMANAC", '', `<div class="almanac">${ALMANAC[G.at]}</div>`, false)}
       ${fold('jobs', 'JOB BOARD', G.cargo ? 'hold is full' : `${G.offers.filter(o => !o.taken).length} open`, jobs, true)}
       ${fold('nav', 'NAVIGATOR', navSummary(), navHtml(), true)}
       ${fold('services', 'SERVICES', `fuel ${fuelCost} cr · hull ${fixCost} cr`, services, false)}
-      ${fold('almanac', "TRUCKER'S ALMANAC", '', `<div class="almanac">${ALMANAC[G.at]}</div>`, false)}
       </section>`;
   } else if (G.mode === 'wait') {
     ctxName = 'flight';
@@ -2528,6 +2555,13 @@ const SPARK = Array.from({ length: 18 }, () => ({ x: Math.random(), y: Math.rand
 const JUNK = Array.from({ length: 16 }, (_, i) => ({ r: 170 + Math.random() * 380, ph: Math.random() * TAU, w: (0.04 + Math.random() * 0.06) * (Math.random() < 0.8 ? 1 : -1), kind: i % 4, spin: (Math.random() - 0.5) * 2, h: Math.random() * 16 }));
 const TRAFFIC = Array.from({ length: 3 }, (_, i) => ({ from: i % 3, to: (i + 1) % 3, t0: Math.random() * -20, dur: 14 + Math.random() * 10, col: ['#e46a9c', '#a5dccb', '#f0b43a'][i] }));
 const SUNP = [], COMETS = [], FX = [];
+const COMET_ORBITS = [{ a: 520, e: 0.78, w: 0.6, ph: 0.1 }, { a: 690, e: 0.83, w: 2.7, ph: 0.55 }, { a: 430, e: 0.7, w: 4.4, ph: 0.8 }];
+function cometPos(o, t) {   // Kepler: mean anomaly → eccentric anomaly → position, around the sun's real gravity
+  const n = Math.sqrt(CONFIG.G * CONFIG.sunMass / (o.a * o.a * o.a)), M = n * t + o.ph * TAU; let E = M;
+  for (let k = 0; k < 8; k++) E -= (E - o.e * Math.sin(E) - M) / (1 - o.e * Math.cos(E));
+  const x = o.a * (Math.cos(E) - o.e), y = o.a * Math.sqrt(1 - o.e * o.e) * Math.sin(E), c = Math.cos(o.w), sn = Math.sin(o.w);
+  return [x * c - y * sn, x * sn + y * c];
+}
 function nowS() { return performance.now() / 1000; }
 // Scenery in orbit runs on the game clock: when you're docked and time stops, so does everything out there.
 let lastWorldT = 0;
@@ -2537,9 +2571,6 @@ function stepAtmosphere(real) {
   for (let i = 0; i < 2; i++) if (dw > 0 && Math.random() < 0.6 * Math.min(1, dw * 60)) SUNP.push({ a: Math.random() * TAU, d: 0.9 + Math.random() * 0.6, v: 0.35 + Math.random() * 0.5, life: 1, c: Math.random() < 0.6 ? '#f0b43a' : '#e4472d', s: 1 + Math.random() * 1.6 });
   for (const p of SUNP) { p.d += p.v * dw; p.life -= dw * 0.55; }
   while (SUNP.length && SUNP[0].life <= 0) SUNP.shift();
-  if (Math.random() < dw * 0.18) { const y = Math.random() * mapH * 0.7; COMETS.push({ x: -40, y, vx: 260 + Math.random() * 200, vy: 40 + Math.random() * 80, life: 4 }); }
-  for (const c of COMETS) { c.x += c.vx * dw; c.y += c.vy * dw; c.life -= dw; }
-  while (COMETS.length && COMETS[0].life <= 0) COMETS.shift();
   for (const tr of TRAFFIC) { if (wt < tr.t0) tr.t0 = wt - Math.random() * tr.dur; } for (const tr of TRAFFIC) if (wt - tr.t0 > tr.dur) { tr.t0 = wt; tr.from = tr.to; tr.to = pick([0, 1, 2].filter(j => j !== tr.from)); tr.dur = 14 + Math.random() * 10; }
   for (let i = FX.length - 1; i >= 0; i--) if (t - FX[i].t0 > FX[i].dur) FX.splice(i, 1);
 }
@@ -2557,7 +2588,13 @@ function drawBackground() {
   const t = nowS(); screenT(); ctx.fillStyle = '#13141d'; ctx.fillRect(0, 0, mapW, mapH);
   for (const s of STARS) { ctx.globalAlpha = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph)); disc(s.x * mapW, s.y * mapH, s.r, s.c); }
   for (const s of SPARK) { const k = 0.6 + 0.4 * Math.sin(t * s.sp + s.ph); ctx.globalAlpha = 0.5 + 0.45 * k; ctx.fillStyle = s.c; starPath(s.x * mapW, s.y * mapH, s.r * k, s.r * 0.2, 4, t * 0.2 * s.sp); ctx.fill(); }
-  for (const c of COMETS) { const g = ctx.createLinearGradient(c.x, c.y, c.x - c.vx * 0.35, c.y - c.vy * 0.35); g.addColorStop(0, 'rgba(246,236,214,0.9)'); g.addColorStop(1, 'rgba(246,236,214,0)'); ctx.globalAlpha = Math.min(1, c.life); ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(c.x - c.vx * 0.35, c.y - c.vy * 0.35); ctx.stroke(); disc(c.x, c.y, 2, CREAM); }
+  for (const o of COMET_ORBITS) {   // real orbits: they crawl far out and whip round the sun, tail always pointing away from it
+    const [x, y] = cometPos(o, worldT()), r = Math.hypot(x, y), tail = clamp(26000 / r, 18, 150), ux = x / r, uy = y / r;
+    const h = proj(x, y), e = proj(x + ux * tail, y + uy * tail), a = clamp(1.35 - r / 950, 0.3, 1);
+    const g = ctx.createLinearGradient(h[0], h[1], e[0], e[1]); g.addColorStop(0, 'rgba(246,236,214,0.85)'); g.addColorStop(1, 'rgba(165,220,203,0)');
+    ctx.globalAlpha = a; ctx.strokeStyle = g; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(h[0], h[1]); ctx.lineTo(e[0], e[1]); ctx.stroke();
+    disc(h[0], h[1], 4, 'rgba(246,236,214,0.25)'); disc(h[0], h[1], 2, CREAM);
+  }
   ctx.globalAlpha = 1;
 }
 function wellDepth(x, y, p, k) { let d = 0; for (const [bx, by, m] of [[0, 0, CONFIG.sunMass], [p[0], p[1], CONFIG.planetMass], [k[0], k[1], CONFIG.pickleMass]]) d += 2 * Math.sqrt(m) * 70 / (Math.hypot(x - bx, y - by) + 70); return d; }
@@ -2570,9 +2607,9 @@ function drawWells(t) {
 }
 function drawPlane(T) {
   planeT();
-  pRing(0, 0, CONFIG.planetOrbitR, 'rgba(240,180,58,0.35)', 1, [1, 6]);
-  STN.forEach(s => { const h = hostOf(s, T); pRing(h[0], h[1], s.r, s.poi ? 'rgba(165,220,203,0.16)' : 'rgba(246,236,214,0.18)', 1, [2, 7]); });
-  pRing(0, 0, CONFIG.pickleOrbitR, 'rgba(140,198,63,0.3)', 1, [1, 6]);
+  pRing(0, 0, CONFIG.planetOrbitR, 'rgba(240,180,58,0.6)', 1.6, [2, 6]);
+  STN.forEach(s => { const h = hostOf(s, T); pRing(h[0], h[1], s.r, s.poi ? 'rgba(165,220,203,0.34)' : 'rgba(246,236,214,0.4)', 1.5, [3, 7]); });
+  pRing(0, 0, CONFIG.pickleOrbitR, 'rgba(140,198,63,0.55)', 1.6, [2, 6]);
   const t = nowS();
   STN.forEach((_, i) => {
     const q = stationPos(i, T), drop = G.cargo && G.cargo.to === i, here = !G.ship && G.at === i;
@@ -2615,6 +2652,14 @@ function drawPlanet(p) {
   ctx.restore();
   label('OLD HEAVY', c[0] + R + 8, c[1] + 4, 'rgba(246,236,214,0.6)', 11, true);
 }
+// While the navigator works on a destination, say so right under that place's name.
+function calcLabel(i, x, y) {
+  if (!G.search || G.dest !== i) return;
+  const p = G.progress || 0, lit = clamp(Math.ceil(p * 3), 1, 3), a = 0.75 + 0.25 * Math.sin(nowS() * 8);
+  label('CALCULATING ROUTE', x, y, `rgba(228,71,45,${a.toFixed(2)})`, 11.5, true);
+  ctx.font = "600 11.5px 'Archivo Narrow', sans-serif"; const bx = x + ctx.measureText('CALCULATING ROUTE').width + 7;
+  for (let k = 0; k < 3; k++) { ctx.fillStyle = k < lit ? '#e4472d' : 'rgba(228,71,45,0.22)'; ctx.fillRect(bx + k * 7, y - 9, 5, 10); }
+}
 function drawDock(i, q, T) {
   const bs = BS(), base = proj(q[0], q[1]), c = proj(q[0], q[1], 22), drop = G.cargo && G.cargo.to === i, t = nowS();
   pShadow(q[0], q[1], 8); stem(base, c);
@@ -2626,6 +2671,7 @@ function drawDock(i, q, T) {
   if (Math.sin(t * 4 + i * 2) > 0.2) disc(c[0], c[1] - 18 * bs, 2.2, i === 0 ? '#e4472d' : i === 1 ? '#f0b43a' : '#a5dccb');   // blinking beacon
   label(STN[i].name.toUpperCase(), c[0] + 22 * bs, c[1] - 6, CREAM, 12.5, true);
   if (drop) label('DROP-OFF', c[0] + 22 * bs, c[1] + 9, '#e4472d', 11.5, true);
+  calcLabel(i, c[0] + 22 * bs, c[1] + (drop ? 24 : 9));
 }
 function rocket(x, y, vx, vy, body, fin, flame) {
   const me = body === 'ME'; if (me) { body = PAINT(); fin = TRIM(); }
@@ -2642,13 +2688,19 @@ function dots(pts, every, r, c, fade) {
   ctx.globalAlpha = 1;
 }
 function routePath(r) { if (!r.path) r.path = simState(launchState(r.from, r.tL, r.bx, r.by), r.target, true).path; return r.path; }
-function drawRoute(r, alpha) {
-  ctx.globalAlpha = alpha; dots(routePath(r), 6, 2.2, '#f0b43a'); ctx.globalAlpha = 1;
+let routeAnim = { r: null, t0: 0 };
+function drawRoute(r, alpha) {   // a picked route draws itself on, quick, head first
+  if (routeAnim.r !== r) routeAnim = { r, t0: nowS() };
+  const path = routePath(r), u = clamp((nowS() - routeAnim.t0) / 0.55, 0, 1), ez = 1 - Math.pow(1 - u, 3), n = Math.max(2, Math.floor(path.length * ez));
+  ctx.globalAlpha = alpha; dots(u < 1 ? path.slice(0, n) : path, 6, 2.2, '#f0b43a'); ctx.globalAlpha = 1;
+  if (u < 1) { const h = proj(path[n - 1][0], path[n - 1][1]); disc(h[0], h[1], 6, 'rgba(246,236,214,0.9)'); disc(h[0], h[1], 3.5, '#f0b43a'); }
+  ctx.globalAlpha = ez;
   const q = stationPos(r.target, r.t0 + r.arrive);
   planeT(); pRing(q[0], q[1], CONFIG.captureRadius + 5, '#f0b43a', 1.5, [3, 3]); screenT();
   const s = proj(q[0], q[1]); label(`ARRIVE +${r.arrive.toFixed(1)}s`, s[0] + 18, s[1] + 18, '#f0b43a', 12, true);
   if (r.lane === 'sling') { const p = planetPos(r.tP); planeT(); pRing(p[0], p[1], CONFIG.planetRadius + 8, '#e46a9c', 1.5, [2, 3]); screenT(); }
-  if (r.delay && G.at >= 0) { const b = stationPos(r.from, r.tL), sb = proj(b[0], b[1]); ctx.strokeStyle = '#e4472d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sb[0], sb[1], 8, 0, TAU); ctx.stroke(); label(`BURN +${r.delay}s`, sb[0] + 12, sb[1] - 10, '#e4472d', 12, true); }
+  if (r.delay && G.at >= 0) { const b = stationPos(r.from, r.tL), sb = proj(b[0], b[1]); ctx.globalAlpha = 1; ctx.strokeStyle = '#e4472d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sb[0], sb[1], 8, 0, TAU); ctx.stroke(); label(`BURN +${r.delay}s`, sb[0] + 12, sb[1] - 10, '#e4472d', 12, true); }
+  ctx.globalAlpha = 1;
 }
 let projCache = { t: -1, path: null, hit: false };
 function drawFlightPath() {   // where you're headed from here, re-plotted a few times a second
@@ -2737,8 +2789,9 @@ function drawPOI(i, q, T) {
   if (!known) {   // an unknown signal: a pulsing question mark
     const k = 0.5 + 0.5 * Math.sin(t * 3 + i);
     ctx.strokeStyle = `rgba(165,220,203,${0.4 + 0.5 * k})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(c[0], c[1], 10 * bs + 6 * k, 0, TAU); ctx.stroke();
-    disc(c[0], c[1], 8 * bs, '#13141d'); ctx.fillStyle = '#a5dccb'; ctx.font = `${15 * bs}px 'Major Mono Display', monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', c[0], c[1] + 1 * bs); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    disc(c[0], c[1], 8 * bs, '#13141d'); ctx.fillStyle = '#a5dccb'; ctx.font = `600 ${15 * bs}px 'Archivo Narrow', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', c[0], c[1] + 1 * bs); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     label('UNKNOWN SIGNAL', c[0] + 18 * bs, c[1] - 4, 'rgba(165,220,203,0.85)', 11.5, true);
+    calcLabel(i, c[0] + 18 * bs, c[1] + 11);
     return;
   }
   ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(bs, bs); ctx.lineWidth = 2 / bs; ctx.strokeStyle = INK;
@@ -2752,6 +2805,7 @@ function drawPOI(i, q, T) {
   if (Math.sin(t * 3 + i) > 0.3) disc(c[0], c[1] - 16 * bs, 2, STN[i].color);
   label(STN[i].name.toUpperCase(), c[0] + 18 * bs, c[1] - 6, CREAM, 12, true);
   if (drop) label('DROP-OFF', c[0] + 18 * bs, c[1] + 8, '#e4472d', 11.5, true);
+  calcLabel(i, c[0] + 18 * bs, c[1] + (drop ? 23 : 8));
 }
 
 // ---- race and favour cards in the drawer ----
@@ -2921,20 +2975,23 @@ function updateBubbles() {
     } else {
       const x = ppl.find(y => y.key === BUB.who);
       if (x.key === 'owner') BUB.seen = G.at + '|' + G.greeting;
-      const acts = actionsFor(x, G.at), mood2 = x.key === 'owner' && G.rel[x.face] != null ? `<div class="moodl">${mood(G.rel[x.face])} ${meter(G.rel[x.face])}</div>` : '';
+      const acts = actionsFor(x, G.at), mood2 = x.key === 'owner' && G.rel[x.face] != null ? `<span class="moodl">${mood(G.rel[x.face])} ${meter(G.rel[x.face])}</span>` : '';
       const tabs = ppl.map(y => `<button class="av ${y.key === x.key ? 'on' : ''}" data-bub="open" data-arg="${y.key}" title="${y.name}">${portrait(y.face)}${y.key !== x.key && hasBusiness(y, G.at) ? '<i class="dot"></i>' : ''}</button>`).join('');
       bubbleLayer.innerHTML = `<div class="wb ac" id="wb"><div class="btabs">${tabs}<span class="sp"></span><button class="bmin" data-bub="min" title="Minimize">−</button></div><div class="who2"><span class="nm2">${x.name.toUpperCase()}${mood2}</span></div><div class="ln">${x.line}</div>${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
       if (window.gsap && first) gsap.from('#wb', { scale: 0.6, opacity: 0, duration: 0.45, ease: 'back.out(2)', transformOrigin: '20px 0' });
       else { const w = document.querySelector('#wb.ac'); if (w) w.scrollTop = keepScroll; }
     }
   }
-  // The bubble hangs below the dock, its tail pointing up at the station and your rig.
-  const q = stationPos(G.at, G.T), c = proj(q[0], q[1], 0), el = document.getElementById('wb'), gap = 30 * BS();
-  const w = el.offsetWidth || 340, h = el.offsetHeight || 200, left = clamp(c[0] - 30, 16, mapW - w - 16);
-  el.style.left = left + 'px'; el.style.top = (c[1] + gap) + 'px';
+  // One anchor for both states, just under the dock's name: the minimized portraits sit there, and the open
+  // bubble grows down from the same spot, its row of portrait tabs landing where the portraits were.
+  const q = stationPos(G.at, G.T), c = proj(q[0], q[1], 0), L = proj(q[0], q[1], 22), el = document.getElementById('wb');
+  const ax = L[0] + (isPoi(G.at) ? 18 : 22) * BS() - 2, ay = L[1] + (G.cargo && G.cargo.to === G.at ? 26 : 14);
+  const w = el.offsetWidth || 340, h = el.offsetHeight || 200;
+  const left = clamp(BUB.min ? ax : ax - 13, 16, mapW - w - 16), top = BUB.min ? ay : ay - 11;   // 13/11 = bubble border + padding
+  el.style.left = left + 'px'; el.style.top = top + 'px';
   if (el.style.setProperty) el.style.setProperty('--tx', clamp(c[0] - left - 9, 12, w - 30) + 'px');
-  const sy0 = c[1] - cam.off;   // where the dock would sit with no nudge
-  cam.offT = clamp(sy0, hudBottom() + 70, innerHeight - 16 - h - gap) - sy0;
+  const sy0 = top - cam.off;   // where the bubble would start with no nudge; slide the view so all of it fits
+  cam.offT = clamp(sy0, hudBottom() + 60, innerHeight - 16 - h) - sy0;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-bub]'); if (!b) return;
@@ -3006,8 +3063,21 @@ addEventListener('mousemove', e => {
     return;
   }
   if (e.target === cv) cv.style.cursor = G.mode === 'docked' && dockAt(e) >= 0 ? 'pointer' : 'grab';
+  mapTip(e);
 });
 addEventListener('mouseup', () => { pan = null; });
+function mapTip(e) {   // hover a place on the map: what it is, and what clicking does
+  const el = document.getElementById('maptip'); if (!el) return;
+  const i = e.target === cv && !pan ? dockAt(e) : -1;
+  if (i < 0) { el.className = ''; return; }
+  const unknown = isPoi(i) && !G.found[i], docked = G.mode === 'docked';
+  const head = unknown ? 'UNKNOWN SIGNAL' : STN[i].name.toUpperCase();
+  const body = i === G.at && !G.ship ? "You're docked here." : !docked ? 'Dock somewhere first, then click here to plot a route.'
+    : unknown ? 'Click to explore. No job needed: plot a course and go see what\'s out there.' : `Click to plot a route${G.cargo && G.cargo.to === i ? ' and drop off your cargo' : ''}.`;
+  el.innerHTML = `<b>${head}</b><span>${body}</span>`; el.className = 'on' + (unknown ? ' sig' : '');
+  el.style.left = Math.min(e.clientX + 16, mapW - 250) + 'px'; el.style.top = (e.clientY + 18) + 'px';
+}
+cv.addEventListener('mouseleave', () => { const el = document.getElementById('maptip'); if (el) el.className = ''; });
 cv.addEventListener('wheel', e => { e.preventDefault(); cam.zoomMul = clamp(cam.zoomMul * Math.exp(-e.deltaY * 0.0015), 0.35, 4); }, { passive: false });
 function setSpeed(s) { if (s > 0) lastSpeed = s; simSpeed = s; renderHud(); updateLive(); }
 addEventListener('keydown', e => {
