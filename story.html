@@ -76,7 +76,7 @@ h3{font:700 12.5px 'Archivo Narrow',sans-serif;letter-spacing:.16em;margin:14px 
 .btn small{display:block;font:400 11px 'IBM Plex Mono',monospace;letter-spacing:0;margin-top:1px}
 .svc{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .flight p{margin:6px 0 10px}
-.dests{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dests{display:flex;flex-wrap:wrap;gap:6px}.dests .btn{padding:3px 9px;font-size:12px;box-shadow:2px 2px 0 var(--shd);width:auto}.dests .btn.drop{border-color:var(--tomato);color:var(--tomato)}.dests .btn.drop.on{color:var(--cream)}
 .btn.on{background:var(--ink);color:var(--cream)}
 .lane{border:2px solid var(--ink);background:var(--cream);padding:7px 9px;margin:8px 0;cursor:pointer}
 .lane:hover{box-shadow:3px 3px 0 var(--shd)}.lane.sel{background:var(--mustard);box-shadow:3px 3px 0 var(--shd)}
@@ -129,6 +129,7 @@ footer .sp{flex:1}
 #seasonBar{display:flex;gap:3px;margin:8px 0 9px}#seasonBar i{flex:1;width:auto;height:6px;background:var(--line)}
 #seasonBar i.on{background:var(--mustard)}#seasonBar i.now{background:var(--tomato)}
 .ctl{display:flex;gap:5px;align-items:center}.ctl .sp{flex:1}
+.mwrap{position:relative}.cmenu{position:absolute;right:0;bottom:calc(100% + 8px);display:flex;flex-direction:column;gap:5px;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--shd);padding:7px;min-width:130px;z-index:5}.cmenu .btn{text-align:left;width:100%}
 .ctl .btn,.camctl .btn{padding:2px 8px;font-size:13px;box-shadow:2px 2px 0 var(--shd)}
 .ctl .btn.on,.camctl .btn.on{background:var(--ink);color:var(--cream)}
 .race{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center}
@@ -309,6 +310,15 @@ footer .sp{flex:1}
 #dev .dg{border-top:1px dashed #f6ecd644;margin-top:8px;padding-top:7px}#dev .dg>b{display:block;font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.18em;color:var(--mustard);margin-bottom:5px}
 #dev button{font:600 11.5px 'Archivo Narrow',sans-serif;letter-spacing:.06em;background:var(--cream);color:var(--ink);border:1.5px solid var(--cream);padding:2px 7px;margin:0 4px 4px 0;cursor:pointer}#dev button:hover{background:var(--mustard)}
 #dev select{font:12px 'IBM Plex Mono',monospace;max-width:200px;margin:0 4px 4px 0}#dev ul{margin:0;padding-left:16px;color:#d9d2c2}#dev li{margin:1px 0}#dev li i{color:#a9a49a}
+#coachRing{position:fixed;z-index:40;display:none;pointer-events:none;border:3px solid var(--tomato);border-radius:6px;box-shadow:0 0 0 4000px rgba(19,20,29,.28);animation:coachp 1.4s ease-in-out infinite}
+@keyframes coachp{0%,100%{outline:2px solid rgba(228,71,45,.55);outline-offset:2px}50%{outline:2px solid rgba(228,71,45,0);outline-offset:9px}}
+#coach{position:fixed;z-index:41;display:none;width:300px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--tomato);padding:12px 14px 12px;font-size:13px;line-height:1.45}
+#coach .ch{display:flex;gap:10px;align-items:center;margin-bottom:6px}#coach .ch .mini{width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;overflow:hidden;flex:none}#coach .ch .mini svg{width:100%;height:100%;display:block}
+#coach .ck{font:700 10px 'Archivo Narrow',sans-serif;letter-spacing:.14em;color:var(--tomato)}#coach .cn{font:600 15px 'Archivo Narrow',sans-serif;letter-spacing:.03em}
+#coach p{margin:4px 0}#coach b{color:var(--tomato)}#coach .crow{display:flex;gap:8px;align-items:center;margin-top:10px}#coach .crow .sp{flex:1}
+#coach .skip{background:none;border:0;padding:0;font:12px 'IBM Plex Mono',monospace;color:var(--dim);text-decoration:underline;cursor:pointer}
+#coach .wait{font:italic 12px 'IBM Plex Mono',monospace;color:var(--dim)}
+#coach .dots{font:11px 'IBM Plex Mono',monospace;color:var(--dim)}
 #maptip{position:fixed;z-index:30;display:none;max-width:240px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--shd);padding:6px 10px 7px;pointer-events:none;font-size:12px;line-height:1.35}
 #maptip.on{display:block}#maptip b{display:block;font:700 11px 'Archivo Narrow',sans-serif;letter-spacing:.16em;color:var(--tomato);margin-bottom:2px}#maptip.sig b{color:var(--teal)}
 /* splash */
@@ -333,7 +343,7 @@ html.dark .lt.ach .sq,html.dark .lrow.ach .sq{color:var(--mustard)}
 </style></head><body>
 <canvas id="map"></canvas>
 <div id="bubbles"></div>
-<div id="hudTop"></div><div id="ach"></div><div id="dlg"></div><div id="maptip"></div><div id="dev"></div><div id="navsay"></div><div id="hudBot"><div id="hudBL" class="hud"></div><div id="hudCam" class="hud"></div></div>
+<div id="hudTop"></div><div id="ach"></div><div id="dlg"></div><div id="maptip"></div><div id="coachRing"></div><div id="coach"></div><div id="dev"></div><div id="navsay"></div><div id="hudBot"><div id="hudBL" class="hud"></div><div id="hudCam" class="hud"></div></div>
 <div id="splash" class="gone"><div class="burst"></div><div class="splash-in">
   <div class="kick">A TRUCKING SEASON IN THE OUTER ORBITS</div>
   <div class="ttl"></div>
@@ -367,6 +377,7 @@ const CONFIG = {
   encounterChance: 0.6,
 };
 const TAU = Math.PI * 2;
+const MENU = { open: false };   // the console's little menu: sound, theme, help
 const STN = [
   { name: "Mabel's Truckstop", short: "Mabel's", who: 'mabel', r: 215, color: '#f0b43a', fuel: 0.5, fix: 1.0 },
   { name: 'Port Bureaucratica', short: 'the Port', who: 'gov', r: 300, color: '#2d4fae', fuel: 0.8, fix: 1.5 },
@@ -820,7 +831,7 @@ function arriveAt(i, opt = {}) {
   if (!opt.quiet) { sfx.dock(); pulse(i, '#a5dccb'); }
   // Port inspectors check anything that hums, before the cargo leaves the hold.
   const p = 0.3 + (G.news.inspectors ? 0.45 : 0) - (G.rel.gov >= 2 ? 0.3 : 0) - (paintIs('cobalt') ? 0.2 : 0) - (paintIs('cream') || decalIs('none') ? 0.15 : 0);
-  if (!opt.quiet && i === 1 && G.cargo && G.cargo.shady && Math.random() < p) { G.pendingArrival = i; openEncounter('port_inspect'); return; }
+  if (!opt.quiet && !COACH.on && i === 1 && G.cargo && G.cargo.shady && Math.random() < p) { G.pendingArrival = i; openEncounter('port_inspect'); return; }
   completeArrival(i, opt);
 }
 function completeArrival(i, opt = {}) {
@@ -844,7 +855,7 @@ function completeArrival(i, opt = {}) {
   if (G.T >= seasonEnd()) { endSeason(); return; }
   if (!opt.quiet && isPoi(i) && !G.found[i]) { discover(i); renderPanel(); return; }
   if (!opt.quiet && !raced) navSay('arrive', true);
-  if (!opt.quiet && !isPoi(i) && !raced && !G.race && Math.random() < 0.4) { const ev = dockEvent(i); if (ev) setTimeout(() => { if (G.mode === 'docked' && G.at === i) openEncounter(ev); }, 900); }
+  if (!opt.quiet && !COACH.on && !isPoi(i) && !raced && !G.race && Math.random() < 0.4) { const ev = dockEvent(i); if (ev) setTimeout(() => { if (G.mode === 'docked' && G.at === i) openEncounter(ev); }, 900); }
 }
 // ---- the daily paper: what's going on in the system today, and who's saying it ----
 function rollNews() { return { inspectors: Math.random() < 0.3, pirates: Math.random() < 0.3, junk: Math.random() < 0.25, quiet: Math.random() < 0.2 }; }
@@ -928,7 +939,10 @@ function act(a, arg) {
   if (a === 'fold') { const el = document.querySelector(`[data-act="fold"][data-arg="${arg}"]`); FOLD[arg] = !(el && el.dataset.open === '1'); try { localStorage.setItem('haulstars.fold', JSON.stringify(FOLD)); } catch (e) { } renderPanel(); return; }
   if (a === 'honk') { honk(); return; }
   if (a === 'mute') { SND.on = !SND.on; renderHud(); updateLive(); return; }
-  if (a === 'theme') { setTheme(isDark() ? 'light' : 'dark'); renderPanel(); return; }
+  if (a === 'menu') { MENU.open = !MENU.open; renderHud(); updateLive(); return; }
+  if (a === 'mainmenu') { MENU.open = false; renderHud(); updateLive(); if (!confirm('Leave this season and go back to the main menu? Your progress this season will be lost.')) return; COACH.on = false; drawCoach(); setSpeed(1); const sp = document.getElementById('splash'); sp.style.opacity = ''; showSplash(); return; }
+  if (a === 'guide') { MENU.open = false; renderHud(); updateLive(); startCoach(true); return; }
+  if (a === 'theme') { setTheme(isDark() ? 'light' : 'dark'); renderPanel(); renderHud(); updateLive(); return; }
   if (a === 'speed') { setSpeed(+arg); return; }
   if (a === 'use' || a === 'toss') {
     const it = G.hold[+arg]; if (!it || G.mode === 'encounter') return;
@@ -948,8 +962,8 @@ function act(a, arg) {
   if (a === 'accept') { const o = G.offers[+arg]; if (!G.cargo && !o.taken) { G.cargo = o; o.taken = true; toast(`Loaded: ${o.name}. Due in ${Math.round(o.due - G.T)}s.`); navSay('loaded'); setDest(o.to); return; } }
   else if (a === 'dest') { setDest(+arg); return; }
   else if (a === 'lane') { const r = G.routes && G.routes[arg]; if (r && laneOpen(arg) && r.dv <= G.fuel) { G.sel = arg; G.burn = [0, 0]; } }
-  else if (a === 'refuel') { const p = fuelPrice(); if (p <= 0) return; const units = Math.min(tankMax() - G.fuel, Math.floor(G.money / p)); if (units > 0) { G.fuel += units; G.money -= Math.ceil(units * p); } }
-  else if (a === 'repair') { const p = STN[G.at].fix, pts = Math.min(100 - G.hull, Math.floor(G.money / p)); if (pts > 0) { G.hull += pts; G.money -= Math.ceil(pts * p); } }
+  else if (a === 'refuel') { const p = fuelPrice(); if (p <= 0) return; const units = Math.min(tankMax() - G.fuel, Math.floor(G.money / p)); if (units > 0) { sfx.refuel(units / tankMax()); G.fuel += units; G.money -= Math.ceil(units * p); } }
+  else if (a === 'repair') { const p = STN[G.at].fix, pts = Math.min(100 - G.hull, Math.floor(G.money / p)); if (pts > 0) { sfx.repair(); G.hull += pts; G.money -= Math.ceil(pts * p); } }
   else if (a === 'upgrade') { const u = UPG[G.at]; if (!G.up[u.id] && u.req() && G.money >= u.cost) { G.money -= u.cost; G.up[u.id] = 1; story(`Bought ${u.name}. The navigator now knows the ${LANES[u.lane].name}.`); toast(`Unlocked: ${LANES[u.lane].name}.`); } }
   else if (a === 'social') { const s = SOCIAL[G.at]; if (!G.visit.social && s.ok()) { G.visit.social = 1; const r = s.go(); if (r) G.greeting = r; else return; } }
   else if (a === 'turnin') {
@@ -1065,8 +1079,9 @@ function flyTick() {
   const r = check(G.ship);
   if (r && r.dock != null) { arriveAt(r.dock); return true; }
   if (r && r.crash) { G.hull = Math.max(0, G.hull - hurt(40)); if (r.crash === 'sun') G.flags.sunKiss = 1; openEncounter('crash_' + r.crash); return true; }
+  if (G.enc && G.T >= G.enc.t && COACH.on) G.enc = null;   // no surprises while Mabel is showing you the ropes
   if (G.enc && G.T >= G.enc.t) { G.enc = null; const id = G.heist && G.heist.stage === 'getaway' && !G.heist.chased ? (G.heist.chased = 1, 'heist_patrol') : pickEncounter(); if (id) { openEncounter(id); return true; } }
-  if (nearDusty() && G.T - G.lastDusty > 75) { G.lastDusty = G.T; if (Math.random() < 0.35) { openEncounter(pick(['dusty_race', 'dusty_breakdown', 'dusty_secret'].filter(k => ENC[k].weight() > 0)) || 'dusty_race'); return true; } }
+  if (!COACH.on && nearDusty() && G.T - G.lastDusty > 75) { G.lastDusty = G.T; if (Math.random() < 0.35) { openEncounter(pick(['dusty_race', 'dusty_breakdown', 'dusty_secret'].filter(k => ENC[k].weight() > 0)) || 'dusty_race'); return true; } }
   if (G.fixAt && G.T >= G.fixAt) { offerFix('wobble'); return true; }
   const far = Math.hypot(G.ship.x, G.ship.y) > 1300, long = G.T - G.lastBurnT > 30;
   if ((far || long) && G.T - G.adriftAt > 20) { G.adriftAt = G.T; openEncounter('adrift'); return true; }
@@ -2210,7 +2225,7 @@ const UNLOCK = { express: 'The Port sells Official Survey Maps.', sling: 'Mabel 
 function navHtml() {
   const all = (G.race ? [G.race.def.legs[G.race.leg]] : G.heist && G.heist.stage === 'getaway' ? [2] : STN.map((_, j) => j)).filter(j => j !== G.at);
   const known = all.filter(found), unknown = all.filter(j => !found(j));
-  const dests = known.map(j => `<button class="btn ${G.dest === j ? 'on' : ''}" data-act="dest" data-arg="${j}">${STN[j].short}<small>${G.cargo && G.cargo.to === j ? 'drop-off' : isPoi(j) ? 'outpost' : '&nbsp;'}</small></button>`).join('');
+  const dests = known.map(j => `<button class="btn ${G.dest === j ? 'on' : ''} ${G.cargo && G.cargo.to === j ? 'drop' : ''}" data-act="dest" data-arg="${j}" title="${STN[j].name}${G.cargo && G.cargo.to === j ? ' · drop-off' : isPoi(j) ? ' · outpost' : ''}">${STN[j].short}${G.cargo && G.cargo.to === j ? ' ↓' : ''}</button>`).join('');
   const sigs = unknown.length ? `<div class="sigs">${unknown.map(j => `<button class="btn sig ${G.dest === j ? 'on' : ''}" data-act="dest" data-arg="${j}">? signal</button>`).join('')}</div>` : '';
   let body = '';
   if (G.dest == null) body = '<p class="note">Pick a destination. The navigator will do the maths and judge you silently.</p>';
@@ -2299,7 +2314,7 @@ function renderHud() {
   document.getElementById('hudBL').innerHTML = `
     <div class="con-top"><div><div class="lbl">SEASON ONE</div><div class="dayrow"><span class="disp" id="dayTxt"></span><small>OF ${CONFIG.seasonDays}</small><span class="clock" id="clock"></span></div></div></div>
     <div id="seasonBar">${'<i></i>'.repeat(CONFIG.seasonDays)}</div>
-    <div class="ctl">${[[0, '❚❚'], [1, '1x'], [2, '2x'], [4, '4x']].map(([s, l]) => `<button class="btn ${s === simSpeed ? 'on' : ''}" data-act="speed" data-arg="${s}" title="${s ? 'Key ' + s : 'Key P'}">${l}</button>`).join('')}<span class="sp"></span><button class="btn" data-act="honk" title="Key H">honk</button><button class="btn ${SND.on ? '' : 'on'}" data-act="mute">${SND.on ? 'sound' : 'muted'}</button><button class="btn" data-act="theme" title="Light or dark panels">${isDark() ? 'light' : 'dark'}</button></div>
+    <div class="ctl">${[[0, '❚❚'], [1, '1x'], [2, '2x'], [4, '4x']].map(([s, l]) => `<button class="btn ${s === simSpeed ? 'on' : ''}" data-act="speed" data-arg="${s}" title="${s ? 'Key ' + s : 'Key P'}">${l}</button>`).join('')}<span class="sp"></span><button class="btn" data-act="honk" title="Key H">honk</button><span class="mwrap"><button class="btn ${MENU.open ? 'on' : ''}" data-act="menu" title="Sound, theme and help">menu</button>${MENU.open ? `<div class="cmenu"><button class="btn" data-act="mute">${SND.on ? 'Sound: on' : 'Sound: off'}</button><button class="btn" data-act="theme">${isDark() ? 'Light panels' : 'Dark panels'}</button><button class="btn" data-act="guide">How to play</button><button class="btn" data-act="mainmenu">Main menu</button></div>` : ''}</span></div>
     <div class="pred">Navigator knows <b id="lanesTxt">${LANE_ORDER.filter(laneOpen).length} of 4</b> lanes${burnErr() > 0.01 ? ' · <span class="neg">hull wobble</span>' : ''}</div>`;
   document.getElementById('hudCam').innerHTML = `<div class="lbl">CAMERA</div>
     <div class="camctl">${[['ship', 'Ship', 'F'], ['system', 'Sun', 'C']].map(([m, l, k]) => `<button class="btn ${cam.mode === m ? 'on' : ''}" data-cam="${m}" title="Key ${k}">${l}</button>`).join('')}<button class="btn" data-cam="rotL" title="Key Q">⟲</button><button class="btn" data-cam="rotR" title="Key E">⟳</button><button class="btn" data-cam="out" title="Key −">−</button><button class="btn" data-cam="in" title="Key +">+</button></div>
@@ -2515,6 +2530,18 @@ const sfx = {
   card: () => noise(0, 0.05, 0.1, 2500),
   ach: () => { [659, 988, 1319].forEach((f, i) => tone(f, i * 0.09, 0.16, 'triangle', 0.05)); noise(0.27, 0.15, 0.05, 6000); },
   pickup: () => [660, 880, 1320].forEach((f, i) => tone(f, i * 0.06, 0.12, 'triangle', 0.05)),
+  // the pump: nozzle clunk, a run of glugs climbing in pitch as the tank fills, then the auto shut-off click
+  refuel: (share = 1) => {
+    const n = Math.round(4 + 6 * clamp(share, 0, 1)); tone(140, 0, 0.08, 'square', 0.05); noise(0, 0.05, 0.08, 900);
+    for (let i = 0; i < n; i++) { const t0 = 0.12 + i * 0.085, f = 170 + i * (260 / n); tone(f, t0, 0.07, 'sine', 0.07, f * 1.35); noise(t0, 0.05, 0.035, 500 + i * 60); }
+    const e = 0.12 + n * 0.085; tone(1250, e + 0.04, 0.03, 'square', 0.035); tone(900, e + 0.08, 0.05, 'square', 0.03);
+  },
+  // the hull shop: three wrench clanks and a ratchet, then a bright 'good as new' ping
+  repair: () => {
+    [0, 0.16, 0.3].forEach((t0, i) => { noise(t0, 0.09, 0.13, 2600 - i * 300); tone(520 + i * 45, t0, 0.14, 'triangle', 0.045, 380); });
+    for (let i = 0; i < 6; i++) noise(0.48 + i * 0.035, 0.018, 0.07, 4200);
+    tone(1480, 0.74, 0.28, 'triangle', 0.05); tone(2220, 0.78, 0.22, 'sine', 0.025);
+  },
 };
 // The engine: a low buzz plus rushing noise. Pitch and brightness follow the ship's speed.
 const ENG = {};
@@ -2812,6 +2839,24 @@ function drawSignal(i, c, bs, k) {   // an unknown signal: a halftone smudge you
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   label('UNKNOWN SIGNAL', c[0] + 18 * bs * k, c[1] - 4, 'rgba(165,220,203,0.85)', 11.5, true);
 }
+// Docks are busy places: the icon floats a little on its stem, a ripple goes out now and then like a radio
+// call, and a couple of tiny shuttles loop around it (behind it on the far side, in front on the near side).
+function dockBob(i, bs) { return Math.sin(nowS() * 1.3 + i * 1.7) * 2.2 * bs; }
+function dockCall(i, q, col) {
+  const t = nowS(), per = 5 + (i % 3), u = ((t + i * 1.9) % per) / 1.6; if (u >= 1) return;
+  planeT(); ctx.globalAlpha = (1 - u) * 0.45; pRing(q[0], q[1], CONFIG.captureRadius * (1 + u * 1.4), col, 1.4); ctx.globalAlpha = 1; screenT();
+}
+function dockTraffic(i, c, bs, front, n) {
+  const t = nowS();
+  for (let k = 0; k < n; k++) {
+    const sp = (0.9 + k * 0.45) * (k % 2 ? -1 : 1), rx = (24 + k * 7) * bs, ry = (8 + k * 3) * bs;
+    for (let j = 3; j >= 0; j--) {
+      const a = t * sp + i * 2.3 + k * 2.6 - j * 0.1 * Math.sign(sp), isFront = Math.sin(a) > 0; if (isFront !== front) continue;
+      ctx.globalAlpha = j ? 0.35 - j * 0.08 : 0.95; disc(c[0] + Math.cos(a) * rx, c[1] + Math.sin(a) * ry, j ? 1.2 : 1.7, j ? '#f6ecd6' : k ? '#a5dccb' : '#f0b43a');
+    }
+  }
+  ctx.globalAlpha = 1;
+}
 function dockHatch(shape, rot, away) {   // engraved ink hatching on the side of a dock facing away from the sun
   const ux = Math.cos(away - rot), uy = Math.sin(away - rot);
   ctx.save(); shape(); ctx.clip(); ctx.lineWidth = Math.max(0.35, 0.9 / BS()); ctx.strokeStyle = 'rgba(29,27,34,0.7)'; ctx.beginPath();
@@ -2824,14 +2869,19 @@ function dockHatch(shape, rot, away) {   // engraved ink hatching on the side of
 function drawDock(i, q, T) {
   const bs = BS(), base = proj(q[0], q[1]), c = proj(q[0], q[1], 22), drop = G.cargo && G.cargo.to === i, t = nowS();
   const sc = proj(0, 0, CONFIG.sunRadius), away = Math.atan2(c[1] - sc[1], c[0] - sc[0]);
+  c[1] += dockBob(i, bs);
+  dockCall(i, q, i === 0 ? '#e4472d' : i === 1 ? '#f0b43a' : '#a5dccb');
   pShadow(q[0], q[1], 8); stem(base, c);
   const k = dockScale(i);
+  dockTraffic(i, c, bs * k, false, 2);
+  dockTraffic(i, c, bs * k * 0.8, false, 1);
   ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(bs * k, bs * k); ctx.lineWidth = 2 / bs; ctx.strokeStyle = INK;
   const ink = (shape, fill, rot) => { shape(); ctx.fillStyle = fill; ctx.fill(); dockHatch(shape, rot, away); ctx.lineWidth = 2 / bs; ctx.strokeStyle = INK; shape(); ctx.stroke(); };
   if (i === 0) { const r = t * 0.3; ctx.rotate(r); ink(() => { ctx.beginPath(); ctx.moveTo(-14, 7); ctx.quadraticCurveTo(-4, -15, 15, -8); ctx.quadraticCurveTo(2, -3, -1, 11); ctx.quadraticCurveTo(-8, 13, -14, 7); ctx.closePath(); }, '#f0b43a', r); starPath(6, -4, 6, 2, 4); ctx.fillStyle = '#e4472d'; ctx.fill(); }
   if (i === 1) { const r = Math.sin(t * 0.5) * 0.15; ctx.rotate(r); ink(() => starPath(0, 0, 12, 12, 3, Math.PI / 6), '#2d4fae', r); ctx.beginPath(); ctx.arc(0, 0, 5, 0, TAU); ctx.fillStyle = CREAM; ctx.fill(); }
   if (i === 2) { const r = -t * 0.4; ctx.rotate(r); ink(() => starPath(0, 0, 13, 7, 9), '#e4472d', r); ctx.beginPath(); ctx.arc(0, 0, 17, 0, TAU); ctx.strokeStyle = '#a5dccb'; ctx.stroke(); }
   ctx.restore();
+  dockTraffic(i, c, bs * k, true, 2);
   if (Math.sin(t * 4 + i * 2) > 0.2) disc(c[0], c[1] - 18 * bs * k, 2.2, i === 0 ? '#e4472d' : i === 1 ? '#f0b43a' : '#a5dccb');   // blinking beacon
   const lx = c[0] + 22 * bs * k + (k - 1) * 14;
   label(STN[i].name.toUpperCase(), lx, c[1] - 6, TGT.sel[i] ? '#f0b43a' : dockHover(i) ? '#fffaf0' : CREAM, 12.5, true);
@@ -2853,15 +2903,35 @@ function dots(pts, every, r, c, fade) {
   ctx.globalAlpha = 1;
 }
 function routePath(r) { if (!r.path) r.path = simState(launchState(r.from, r.tL, r.bx, r.by), r.target, true).path; return r.path; }
-let routeAnim = { r: null, t0: 0 };
+let routeAnim = { r: null, t0: 0 }, laneAnim = { routes: null, t0: 0, sel: null, out: null };
 function drawRoute(r, alpha) {   // a picked route draws itself on, quick, head first
   if (routeAnim.r !== r) routeAnim = { r, t0: nowS() };
   const path = routePath(r), u = clamp((nowS() - routeAnim.t0) / 0.55, 0, 1), ez = 1 - Math.pow(1 - u, 3), n = Math.max(2, Math.floor(path.length * ez));
   ctx.globalAlpha = alpha; dots(u < 1 ? path.slice(0, n) : path, 6, 2.2, '#f0b43a'); ctx.globalAlpha = 1;
   if (u < 1) { const h = proj(path[n - 1][0], path[n - 1][1]); disc(h[0], h[1], 6, 'rgba(246,236,214,0.9)'); disc(h[0], h[1], 3.5, '#f0b43a'); }
   ctx.globalAlpha = ez;
-  const q = stationPos(r.target, r.t0 + r.arrive);
-  planeT(); pRing(q[0], q[1], CONFIG.captureRadius + 5, '#f0b43a', 1.5, [3, 3]); screenT();
+  const q = stationPos(r.target, r.t0 + r.arrive), age = nowS() - routeAnim.t0 - 0.55, cr = CONFIG.captureRadius + 5;
+  planeT(); ctx.lineDashOffset = -nowS() * 9 / cam.zoom; pRing(q[0], q[1], cr, '#f0b43a', 1.5, [3, 3]); ctx.lineDashOffset = 0;   // the dashes march round
+  if (age > 0) {   // the line has landed: the circle rings out twice, then keeps a slow, soft pulse
+    for (let k = 0; k < 2; k++) { const p = (age - k * 0.2) / 0.75; if (p > 0 && p < 1) { const e = 1 - Math.pow(1 - p, 3); ctx.globalAlpha = (1 - p) * 0.9; pRing(q[0], q[1], cr + e * 26, '#f0b43a', 2.2 * (1 - p) + 0.6); } }
+    const br = 0.5 + 0.5 * Math.sin((age - 0.9) * 3); if (age > 0.9) { ctx.globalAlpha = 0.18 + 0.22 * br; pRing(q[0], q[1], cr + 4 + 3 * br, '#f0b43a', 1); }
+    ctx.globalAlpha = 1;
+  }
+  screenT();
+  if (age > 0) {   // and the dock that will be there rises: its stem draws up through the circle, topped with a marker
+    const g = 1 - Math.pow(1 - clamp(age / 0.35, 0, 1), 3), b = proj(q[0], q[1]), top = proj(q[0], q[1], 22 * g);
+    const tn = nowS(), bob = g >= 1 ? Math.sin(tn * 2.2) * 2.5 : 0;
+    ctx.strokeStyle = '#f0b43a'; ctx.lineWidth = 1.5; ctx.setLineDash([2, 3]); ctx.lineDashOffset = tn * 10; ctx.beginPath(); ctx.moveTo(b[0], b[1]); ctx.lineTo(top[0], top[1] + bob); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0;   // dashes flow upward
+    disc(b[0], b[1], 2.5, '#f0b43a');
+    { const a = tn * 1.6, sp = proj(q[0] + Math.cos(a) * cr, q[1] + Math.sin(a) * cr);   // a spark running round the circle, with a short tail
+      for (let k = 4; k >= 0; k--) { const ak = a - k * 0.12, pk = proj(q[0] + Math.cos(ak) * cr, q[1] + Math.sin(ak) * cr); ctx.globalAlpha = (1 - k / 5) * ez; disc(pk[0], pk[1], 2.6 - k * 0.35, k ? '#f0b43a' : '#fff4d0'); }
+      ctx.globalAlpha = ez; }
+    if (g > 0.6) {   // the marker turns slowly, like a sign on a pole, and bobs
+      const m = (g - 0.6) / 0.4, rr = 5 * m * BS(), sx = Math.cos(tn * 1.8), ty = top[1] + bob;
+      ctx.globalAlpha = m * ez; poly([[top[0], ty - rr * 1.2], [top[0] + rr * sx, ty], [top[0], ty + rr * 1.2], [top[0] - rr * sx, ty]]);
+      ctx.fillStyle = sx > 0 ? '#f0b43a' : '#c98a1e'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = ez;
+    }
+  }
   const s = proj(q[0], q[1]); label(`ARRIVE +${r.arrive.toFixed(1)}s`, s[0] + 18, s[1] + 18, '#f0b43a', 12, true);
   if (r.lane === 'sling') { const p = planetPos(r.tP); planeT(); pRing(p[0], p[1], CONFIG.planetRadius + 8, '#e46a9c', 1.5, [2, 3]); screenT(); }
   if (r.delay && G.at >= 0) { const b = stationPos(r.from, r.tL), sb = proj(b[0], b[1]); ctx.globalAlpha = 1; ctx.strokeStyle = '#e4472d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sb[0], sb[1], 8, 0, TAU); ctx.stroke(); label(`BURN +${r.delay}s`, sb[0] + 12, sb[1] - 10, '#e4472d', 12, true); }
@@ -2882,8 +2952,19 @@ function drawFix() {
 }
 function drawRoutes() {
   if ((G.mode === 'docked' || G.mode === 'countdown') && G.routes) {   // every lane you know, like a map app; the chosen one in colour
-    for (const k of laneOrder()) if (G.routes[k] && laneOpen(k) && k !== G.sel) dots(routePath(G.routes[k]), 7, 1.5, 'rgba(246,236,214,0.4)');
-    if (G.sel) drawRoute(G.routes[G.sel], 0.95);
+    if (laneAnim.routes !== G.routes) laneAnim = { routes: G.routes, t0: nowS() };
+    const cur = G.sel ? G.routes[G.sel] : null;
+    if (cur !== laneAnim.sel) { if (laneAnim.sel) laneAnim.out = { r: laneAnim.sel, t0: nowS() }; laneAnim.sel = cur; }
+    const o = laneAnim.out;   // a lane you just let go of: its yellow snaps back to the dock, fast
+    if (o) { const u = clamp((nowS() - o.t0) / 0.22, 0, 1); if (u >= 1) laneAnim.out = null; else { const path = routePath(o.r), m = Math.floor(path.length * (1 - u * u)); if (m > 1) dots(path.slice(0, m), 6, 2.2, '#f0b43a'); } }
+    if (cur) drawRoute(cur, 0.95);   // the picked lane sits underneath the others
+    let n = 0;
+    for (const k of laneOrder()) if (G.routes[k] && laneOpen(k) && k !== G.sel) {   // the other lanes follow on a beat later, in grey, one after another
+      const path = routePath(G.routes[k]), u = clamp((nowS() - laneAnim.t0 - 0.45 - n++ * 0.14) / 0.6, 0, 1); if (u <= 0) continue;
+      const m = Math.max(2, Math.floor(path.length * (1 - Math.pow(1 - u, 3))));
+      dots(u < 1 ? path.slice(0, m) : path, 7, 1.5, 'rgba(246,236,214,0.4)');
+      if (u < 1) { const h = proj(path[m - 1][0], path[m - 1][1]); disc(h[0], h[1], 3, 'rgba(246,236,214,0.7)'); }
+    }
     return;
   }
   if (G.mode === 'wait' && G.route) { drawRoute(G.route, 0.7); return; }
@@ -2951,6 +3032,7 @@ function drawPickle(T) {   // Little Pickle: small, green, striped, smells of vi
 }
 function drawPOI(i, q, T) {
   const bs = BS(), base = proj(q[0], q[1]), c = proj(q[0], q[1], 20), t = nowS(), known = found(i), drop = G.cargo && G.cargo.to === i;
+  if (known) { c[1] += dockBob(i, bs); dockCall(i, q, STN[i].color || '#a5dccb'); }
   pShadow(q[0], q[1], 6); stem(base, c);
   const k = dockScale(i);
   if (!known) { drawSignal(i, c, bs, k); calcLabel(i, c[0] + 18 * bs * k, c[1] + 11); return; }
@@ -2962,6 +3044,7 @@ function drawPOI(i, q, T) {
   if (i === 7) { const sun = proj(0, 0), a = Math.atan2(c[1] - sun[1], c[0] - sun[0]); ctx.rotate(a); const g = ctx.createLinearGradient(0, 0, 40, 0); g.addColorStop(0, 'rgba(246,236,214,0.8)'); g.addColorStop(1, 'rgba(246,236,214,0)'); ctx.fillStyle = g; poly([[0, -6], [44, -14], [44, 14], [0, 6]]); ctx.fill(); disc(0, 0, 7, CREAM); ctx.stroke(); }
   if (i === 8) { ctx.fillStyle = '#e46a9c'; ctx.fillRect(-10, -12, 20, 22); ctx.strokeRect(-10, -12, 20, 22); for (let k = 0; k < 3; k++) { ctx.fillStyle = Math.sin(t * 6 + k) > 0 ? '#f0b43a' : CREAM; ctx.fillRect(-8 + k * 6, -6, 4, 7); } ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(10, -6); ctx.lineTo(15, -12); ctx.stroke(); disc(15, -13, 2, '#e4472d'); ctx.fillStyle = '#f0b43a'; ctx.font = '700 7px sans-serif'; ctx.fillText('777', -7, 7); }
   ctx.restore();
+  dockTraffic(i, c, bs * k * 0.8, true, 1);
   if (Math.sin(t * 3 + i) > 0.3) disc(c[0], c[1] - 16 * bs * k, 2, STN[i].color);
   const lx = c[0] + 18 * bs * k + (k - 1) * 12;
   label(STN[i].name.toUpperCase(), lx, c[1] - 6, TGT.sel[i] ? '#f0b43a' : dockHover(i) ? '#fffaf0' : CREAM, 12, true);
@@ -3326,7 +3409,72 @@ function startSeason() {
   au(); if (SND.ctx && SND.ctx.state === 'suspended') SND.ctx.resume(); sfx.go();
   const s = document.getElementById('splash');
   if (window.gsap) gsap.to(s, { opacity: 0, duration: 0.6, onComplete: () => s.className = 'gone' }); else s.className = 'gone';
+  let done = false; try { done = localStorage.getItem('haulstars.coach') === 'done'; } catch (e) { }
+  if (!done) setTimeout(() => startCoach(false), 900);
 }
+
+// ============================ FIRST RUN: MABEL SHOWS YOU THE ROPES ============================
+// A handful of steps, each pointing at the one thing to do next and waiting for you to do it.
+// Skippable at any point; replay any time from the console's 'how to play' button.
+const COACH_STEPS = [
+  { id: 'goal', at: () => document.querySelector('.tb-points'), next: 'Show me the ropes',
+    text: () => `Welcome to the outer orbits, hon. Here's the deal: you've got <b>12 days</b> to out-haul Dusty Valentine and win <b>Trucker of the Year</b>.<p>Your <b>season points</b> are up here. Credits and respect both count. Most points on day 12 takes the trophy.</p>` },
+  { id: 'job', at: () => coachFold('jobs'), done: () => !!G.cargo,
+    text: () => `First, a job. Everything on the board pays <b>credits</b> and has a <b>deadline</b>. Pick one and hit <b>Take it</b>.`, wait: 'take a job to carry on' },
+  { id: 'lanes', at: () => coachFold('nav'), done: () => !!G.sel && !G.search, next: 'Got it',
+    text: () => `The navigator plots a few <b>lanes</b> to the drop-off. The <b>yellow</b> one on the map is picked; the grey ones are other ways there. Click a lane to compare: some are quicker, some save fuel.`, wait: 'the navigator is plotting…' },
+  { id: 'launch', at: () => document.querySelector('.launch'), done: () => ['countdown', 'wait', 'fly', 'correct'].includes(G.mode),
+    text: () => `Happy with it? Hit <b>Launch</b>, or press <b>space</b>. Your ship burns once, then coasts on gravity the rest of the way.`, wait: 'launch to carry on' },
+  { id: 'fly', at: () => document.getElementById('hudBL'), done: () => G.mode === 'docked' && !G.ship,
+    text: () => `You're coasting now. Use these to <b>speed up time</b> if it's slow going. If you drift off course, the navigator will offer a correction burn. It costs a little fuel.`, wait: 'enjoy the drive' },
+  { id: 'home', at: () => document.querySelector('#hudTop .tbcol'), next: "Let's haul",
+    text: () => `There you go, trucker. Deliveries pay <b>credits</b> and earn <b>respect</b>. Keep an eye on <b>fuel</b> and <b>hull</b> up here and top them up at docks.<p>And those <b>?</b> signals on the map? Fly out and see what's there. Some of the best stuff in the system is off the job board.</p>` },
+];
+const COACH = { on: false, i: 0, armed: 0 };
+function coachFold(id) { if (FOLD[id] === false) { FOLD[id] = true; renderPanel(); } const b = document.querySelector(`[data-act="fold"][data-arg="${id}"]`); return b && b.parentElement; }
+function startCoach(replay) {
+  COACH.on = true; COACH.i = 0; COACH.armed = nowS();
+  if (replay && G.cargo) COACH.i = G.mode === 'docked' ? 2 : 4;   // replaying mid-job: skip ahead to where you are
+  drawCoach(true);
+}
+function endCoach() { COACH.on = false; try { localStorage.setItem('haulstars.coach', 'done'); } catch (e) { } drawCoach(); }
+function coachTick() {   // called every frame: advance when you've done the thing, and keep the spotlight on its target
+  if (!COACH.on) return;
+  const st = COACH_STEPS[COACH.i];
+  if (st.done && st.done() && !st.next) { COACH.i++; COACH.armed = nowS(); sfx.click(); if (COACH.i >= COACH_STEPS.length) return endCoach(); drawCoach(true); return; }
+  drawCoach();
+}
+function drawCoach(fresh) {
+  const ring = document.getElementById('coachRing'), box = document.getElementById('coach'); if (!ring || !box) return;
+  const hide = !COACH.on || G.mode === 'encounter' || !document.getElementById('splash') || document.getElementById('splash').className !== 'gone';
+  if (hide) { ring.style.display = box.style.display = 'none'; return; }
+  const st = COACH_STEPS[COACH.i], el = st.at && st.at(), ready = !st.done || st.done();
+  if (fresh || box.dataset.step !== st.id || box.dataset.ready !== String(ready)) {
+    box.dataset.step = st.id; box.dataset.ready = String(ready);
+    box.innerHTML = `<div class="ch"><span class="mini">${portrait('mabel')}</span><div><div class="ck">MABEL SHOWS YOU THE ROPES</div><div class="cn">${['The goal', 'Take a job', 'Pick a lane', 'Launch', 'On the road', 'You made it'][COACH.i]}</div></div></div>
+      <div>${st.text()}</div>
+      <div class="crow">${st.next ? (ready ? `<button class="btn hot" data-coach="next">${st.next}</button>` : `<span class="wait">${st.wait || ''}</span>`) : `<span class="wait">${st.wait || ''}</span>`}<span class="sp"></span><span class="dots">${COACH.i + 1} / ${COACH_STEPS.length}</span>${COACH.i < COACH_STEPS.length - 1 ? '<button class="skip" data-coach="skip">skip</button>' : ''}</div>`;
+    if (fresh && window.gsap) gsap.from(box, { y: 10, opacity: 0, duration: 0.3, ease: 'back.out(2)' });
+  }
+  box.style.display = 'block';
+  const W = 300, H = box.offsetHeight || 180;
+  if (el && el.getBoundingClientRect) {
+    const r = el.getBoundingClientRect(), pad = 5;
+    ring.style.display = 'block'; ring.style.left = (r.left - pad) + 'px'; ring.style.top = (r.top - pad) + 'px'; ring.style.width = (r.width + pad * 2) + 'px'; ring.style.height = (r.height + pad * 2) + 'px';
+    let x, y;
+    if (r.left > innerWidth * 0.55) { x = r.left - W - 26; y = r.top; }                // panel on the right: sit to its left
+    else if (r.top < innerHeight * 0.35) { x = r.left; y = r.bottom + 18; }             // HUD along the top: sit below
+    else { x = r.left; y = r.top - H - 18; }                                             // console at the bottom: sit above
+    if (r.right > innerWidth - 40 && r.top < innerHeight * 0.35) { x = r.right - W; }
+    box.style.left = clamp(x, 12, innerWidth - W - 12) + 'px'; box.style.top = clamp(y, 12, innerHeight - H - 12) + 'px';
+  } else { ring.style.display = 'none'; box.style.left = (mapW / 2 - W / 2) + 'px'; box.style.top = (innerHeight / 2 - H / 2) + 'px'; }
+}
+document.addEventListener('click', e => { if (MENU.open && !e.target.closest('.mwrap')) { MENU.open = false; renderHud(); updateLive(); } });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-coach]'); if (!b) return;
+  if (b.dataset.coach === 'skip') { endCoach(); sfx.click(); return; }
+  COACH.i++; COACH.armed = nowS(); sfx.click(); if (COACH.i >= COACH_STEPS.length) return endCoach(); drawCoach(true);
+});
 
 // ============================ INPUT + LOOP ============================
 let pan = null, lastSpeed = 1;
@@ -3405,7 +3553,7 @@ function frame(now) {
     while (acc >= CONFIG.dt && G.mode === 'fly') { acc -= CONFIG.dt; if (flyTick()) { acc = 0; break; } }
   }
   if (day() !== lastDay) { lastDay = day(); newDay(); }
-  stepAtmosphere(real); updateCamera(real); draw(); drawEncounterLink(); updateBubbles(); updateLive(); drawTV(); drawRigPreview(); watchAchievements(); watchNav();
+  stepAtmosphere(real); updateCamera(real); draw(); drawEncounterLink(); updateBubbles(); updateLive(); drawTV(); drawRigPreview(); watchAchievements(); watchNav(); coachTick();
   engineUpdate(G.ship ? Math.hypot(G.ship.vx, G.ship.vy) : 0, G.mode === 'fly' && simSpeed > 0);
   requestAnimationFrame(frame);
 }
