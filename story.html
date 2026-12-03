@@ -482,24 +482,70 @@ function simState(s0, target, wantPath) {
   }
   return { hit: !!(res && res.dock === target), minP, minR, minD, tP, tEnd: s.t, path };
 }
+// The same trip as simState(), for the navigator's thousands of test flights. Every test flight from one
+// launch time ticks through the same clock, so the planets and stations are looked up once per tick in a
+// table instead of recomputed per flight. Same step() maths, same check(), same answers; about 3x quicker.
+function flightTable(from, target, tL) {
+  const n = Math.round(CONFIG.maxFlight / CONFIG.dt), T = new Float64Array((n + 1) * 6); let t = tL;
+  for (let i = 0; i <= n; i++) {
+    const p = planetPos(t), k = picklePos(t), q = stationPos(target, t), o = i * 6;
+    T[o] = p[0]; T[o + 1] = p[1]; T[o + 2] = k[0]; T[o + 3] = k[1]; T[o + 4] = q[0]; T[o + 5] = q[1];
+    t += CONFIG.dt;
+  }
+  return { T, n };
+}
+function simFast(s0, tab) {
+  const C = CONFIG, dt = C.dt, T = tab.T, e2 = C.eps * C.eps, GS = C.G * C.sunMass, GP = C.G * C.planetMass, GK = C.G * C.pickleMass;
+  const cap = C.captureRadius;
+  let x = s0.x, y = s0.y, vx = s0.vx, vy = s0.vy, t = s0.t, hit = false, done = false;
+  let minP = 1e9, minR2 = 1e18, minD2 = 1e18, tP = t;
+  for (let i = 0; i < tab.n && !done; i++) {
+    const o = i * 6;
+    let dx = -x, dy = -y, r2 = dx * dx + dy * dy, r = Math.sqrt(r2) || 1e-9, a = GS / (r2 + e2), ax = a * dx / r, ay = a * dy / r;
+    dx = T[o] - x; dy = T[o + 1] - y; r2 = dx * dx + dy * dy; r = Math.sqrt(r2) || 1e-9; a = GP / (r2 + e2); ax += a * dx / r; ay += a * dy / r;
+    dx = T[o + 2] - x; dy = T[o + 3] - y; r2 = dx * dx + dy * dy; r = Math.sqrt(r2) || 1e-9; a = GK / (r2 + e2); ax += a * dx / r; ay += a * dy / r;
+    vx += ax * dt; vy += ay * dt; x += vx * dt; y += vy * dt; t += dt;
+    const u = o + 6;
+    const qx = x - T[u + 4], qy = y - T[u + 5], d2 = qx * qx + qy * qy;   // (check() ignores the launch dock, never the target)
+    if (Math.sqrt(d2) < cap) { hit = done = true; }
+    else if (Math.sqrt(x * x + y * y) < C.sunRadius) done = true;
+    else { const px = x - T[u], py = y - T[u + 1]; if (Math.sqrt(px * px + py * py) < C.planetRadius) done = true;
+      else { const kx = x - T[u + 2], ky = y - T[u + 3]; if (Math.sqrt(kx * kx + ky * ky) < C.pickleRadius) done = true; } }
+    const px = x - T[u], py = y - T[u + 1], dp = Math.sqrt(px * px + py * py);
+    if (dp < minP) { minP = dp; tP = t; }
+    const rr = x * x + y * y; if (rr < minR2) minR2 = rr; if (d2 < minD2) minD2 = d2;
+  }
+  return { hit, minP, minR: Math.sqrt(minR2), minD: Math.sqrt(minD2), tP, tEnd: t };
+}
 // The navigator: sweep launch delays x directions x burn sizes, refine near the close passes, keep what arrives.
 function* searchRoutes(from, target, t0) {
-  const C = CONFIG, nA = C.searchAngles, dA = TAU / nA, dM = C.searchMagStep, cells = [], hits = [];
-  const total = C.searchDelays.length * nA + C.refineTop; let done = 0;
+  // The base sweep. With the Q.U.A.C.K. aboard, a second sweep adds later launch
+  // windows and the in-between angles, on top of everything the base sweep finds: routes only get better.
+  const C = CONFIG, nA = C.searchAngles, dA = TAU / nA, dM = C.searchMagStep, hits = [];
+  const qcd = typeof G !== 'undefined' && G && G.up && G.up.qcd, extra = C.searchDelays.length + 2, xTop = 60;
+  const total = C.searchDelays.length * nA + C.refineTop + (qcd ? extra * nA + xTop : 0); let done = 0;
+  const tabs = {};
   const tryB = (d, ang, m) => {
-    const bx = Math.cos(ang) * m, by = Math.sin(ang) * m, r = simState(launchState(from, t0 + d, bx, by), target);
+    const tab = tabs[d] || (tabs[d] = flightTable(from, target, t0 + d));
+    const bx = Math.cos(ang) * m, by = Math.sin(ang) * m, r = simFast(launchState(from, t0 + d, bx, by), tab);
     if (r.hit) hits.push({ from, target, t0, delay: d, tL: t0 + d, bx, by, dv: m, arrive: r.tEnd - t0, minP: r.minP, minR: r.minR, tP: r.tP });
     return r.minD;
   };
-  for (const d of C.searchDelays) for (let ai = 0; ai < nA; ai++) {
-    for (let m = dM; m <= C.maxBurn + 1e-9; m += dM) cells.push({ d, ang: ai * dA, m, minD: tryB(d, ai * dA, m) });
-    yield ++done / total;
+  function* sweep(rows, top) {   // rows: [delay, angle offset in steps]
+    const cells = [];
+    for (const [d, off] of rows) for (let ai = 0; ai < nA; ai++) {
+      const ang = (ai + off) * dA;
+      for (let m = dM; m <= C.maxBurn + 1e-9; m += dM) cells.push({ d, ang, m, minD: tryB(d, ang, m) });
+      yield ++done / total;
+    }
+    cells.sort((a, b) => a.minD - b.minD);
+    for (const c of cells.slice(0, top)) {
+      for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { const m = c.m + (j / 4 - 0.5) * dM; if (m > 0 && m <= C.maxBurn) tryB(c.d, c.ang + (i / 4 - 0.5) * dA, m); }
+      yield ++done / total;
+    }
   }
-  cells.sort((a, b) => a.minD - b.minD);
-  for (const c of cells.slice(0, C.refineTop)) {
-    for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { const m = c.m + (j / 4 - 0.5) * dM; if (m > 0 && m <= C.maxBurn) tryB(c.d, c.ang + (i / 4 - 0.5) * dA, m); }
-    yield ++done / total;
-  }
+  yield* sweep(C.searchDelays.map(d => [d, 0]), C.refineTop);
+  if (qcd) yield* sweep(C.searchDelays.map(d => [d, 0.5]).concat([[12, 0], [15, 0]]), xTop);
   return hits;
 }
 function pareto(list) {
@@ -523,6 +569,8 @@ function planRoutes(hits) {
   if (Pw.length) out.sunward = balanced(Pw);
   if (typeof G !== 'undefined' && G && fullThrottle() && hits.length) out.race = pareto(hits)[0];
   for (const k in out) out[k] = { ...out[k], lane: k };
+  // The Q.U.A.C.K. can't be certain how much fuel you burned, so it rounds down. A lot.
+  if (typeof G !== 'undefined' && G && G.up && G.up.qcd) for (const k in out) out[k] = { ...out[k], dv0: out[k].dv, dv: Math.max(1, Math.round(out[k].dv * 0.75)) };
   return out;
 }
 // Smallest correction burn from where the ship is now that still reaches the target.
@@ -791,6 +839,16 @@ const MISSIONS = [
     targets: () => [5], ready: () => hasItem('blackbox'), turnIn: 5, take: ['blackbox'], reward: { money: 100, respect: 3 }, thanks: 'Hollis listens to the recording, nods, and flickers a little brighter. "No typos. I can rest easy. Well. Easier."' },
   { id: 'still', giver: 7, title: 'The Practice of Stillness', brief: '"Return to us on three different days. That is the whole lesson."', hint: 'Dock at Comet Camp on three separate days.',
     start: m => { m.days = {}; m.days[day()] = 1; }, targets: () => [7], arrive: (m, i) => { if (i === 7) m.days[day()] = 1; }, ready: m => Object.keys(m.days).length >= 3, turnIn: 7, reward: { money: 60, respect: 2 }, after: () => { G.flags.monksFree = 1; }, thanks: '"You have learned to come back. Sit whenever you like now. It will cost you no time at all."' },
+  { id: 'qcd', giver: 3, title: "Don't Look in the Box", brief: 'Professor Quill has built a Q.U.A.C.K.: a Quantum Uncertainty Accounting & Course Kalculator. "It is certain about everything, as long as nobody checks. The K is a quantum spelling." Carry it, unobserved, to three other docks so it can settle, then bring it back to Pip.', hint: "Dock at any three other places with the box aboard. Whatever you do, don't peek.",
+    start: m => { m.docks = {}; addItem('qbox'); },
+    targets: m => Object.keys(m.docks).length >= 3 ? [3] : [],
+    arrive: (m, i) => {
+      if (i === 3 && !hasItem('qbox')) { m.docks = {}; if (addItem('qbox')) toast('Quill hands you another box. "I always build two. Or one. It is genuinely hard to say."'); return; }
+      if (i !== 3 && hasItem('qbox') && !m.docks[i]) { m.docks[i] = 1; const n = Object.keys(m.docks).length; toast(n >= 3 ? 'The box stops humming and starts purring. Take it back to Pip.' : `The box hums at ${STN[i].short}. Settled ${n}/3.`); }
+    },
+    ready: m => Object.keys(m.docks).length >= 3 && hasItem('qbox'), turnIn: 3, take: ['qbox'], reward: { money: 60, respect: 1 },
+    after: () => { G.up.qcd = 1; setTimeout(sfx.quack, 1100); story('Installed the Q.U.A.C.K. (Quantum Uncertainty Accounting & Course Kalculator). It plots routes from futures that have not happened yet, and is never quite sure how much fuel you used, so it bills you for less.'); toast('Installed: the Q.U.A.C.K. Every route costs a quarter less fuel, and the navigator checks more launch windows.'); },
+    thanks: 'Quill bolts the box to your navigator with a strip of tape and great confidence. It quacks once. "There. It is pronounced kwahk. It now knows exactly where you are going, and has no idea how much fuel it took to get there. It rounds down. Do not tell the Port."' },
 ];
 const MAX_MISSIONS = 3;
 const activeMissions = () => MISSIONS.filter(M => G.missions[M.id] && G.missions[M.id].status === 'active');
@@ -1248,6 +1306,7 @@ function launchRoute() {
   G.drain = { from: G.fuel, to: G.fuel - r.dv, t0: r.tL, dur: Math.max(0.5, r.arrive - r.delay) };
   pulse(G.at, '#e4472d');
   G.fuel -= r.dv; G.T = r.tL;
+  if (r.dv0 && r.dv0 > r.dv) setTimeout(sfx.quack, 650);   // the Q.U.A.C.K. fudging the fuel bill, audibly
   G.ship = launchState(G.at, r.tL, bx, by, r.target); G.trail = [[G.ship.x, G.ship.y]]; G.at = -1;
   G.enc = G.heist && G.heist.stage === 'getaway' ? { t: G.T + 1.2 } : Math.random() < Math.min(0.95, LANES[G.lane].chance * (overloaded() ? 1.6 : 1)) ? { t: G.T + 1.2 + Math.random() * 2.5 } : null;
   G.fixAt = simState(G.ship, r.target).hit ? 0 : G.T + 0.8;   // knocked off course? the navigator speaks up shortly
@@ -1405,6 +1464,7 @@ const GIFT_LINES = {
 };
 ITEMS.jewel = { name: 'Royal Purple Jewel', icon: 'jewel', prices: [20, 60, 95], likes: { gov: 1, grin: 1 }, note: () => paintIs('purple') ? 'It hums whenever it is near your paint job. The royals will notice.' : 'Big, purple, probably royal. It seems a little disappointed in your paint job.' };
 FINDS.push(['jewel', 3]);
+ITEMS.qbox = { name: 'The Unobserved Box', icon: 'qbox', prices: [0, 0, 0], likes: {}, use: true, useLabel: 'Peek inside', note: () => 'DO NOT OBSERVE, in eleven languages and one drawing. It hums. It might be warm. It might be the opposite of warm.' };
 const SELL_LINES = ['"Pleasure doing business."', '"I\'ll give you this much and not a credit more."', '"BEEP. ACCEPTABLE."', '"Don\'t tell anyone where you got it. Or where I got it."'];
 function useItem(it) {
   if (it.id === 'ice') { G.fuel = Math.min(tankMax(), G.fuel + 25); takeItem('ice'); return 'You melt the comet ice into the tank. It smells like winter. +25 fuel.'; }
@@ -1416,6 +1476,11 @@ function useItem(it) {
     if (r < 0.7) { addItem('recipe'); return 'The note says "IF FOUND, RETURN TO MABEL." Wrapped inside: a recipe card.'; }
     const poem = pick(['"Roses are red, space is black, I left my keys on the Junkyard rack."', '"Whoever finds this: you owe me five credits. — Dusty"', '"Day 40. The washing machines have started talking to me."']);
     story(`Read a message in a bottle: ${poem}`); return `The note reads: ${poem}`;
+  }
+  if (it.id === 'qbox') {
+    const m = G.missions.qcd; if (m && m.status === 'active') m.docks = {};
+    story('Peeked in the Unobserved Box. It is now observed. Quill will be so disappointed.');
+    return pick(['You peek. Inside: a cat, a second cat, and a note that says NOW YOU HAVE DONE IT. The box resets to 0/3.', 'You peek. Inside is a smaller box labeled DO NOT OBSERVE EITHER. The hum starts over: 0/3.', 'You peek. It is empty, and then it very much is not. Something in there sighs. Back to 0/3.']);
   }
   if (it.id === 'blackbox') { const l = pick(['"Hold my coffee."', '"Is that a planet? Huh. It\'s getting bigger."', '"Dusty, I swear, if you honk one more time—"', '"Mabel, save me a slice."']); return `You play it back. The last recorded words: ${l}`; }
   return '';
@@ -2495,14 +2560,14 @@ function navHtml() {
   const sigs = unknown.length ? `<div class="sigs">${unknown.map(j => `<button class="btn sig ${G.dest === j ? 'on' : ''}" data-act="dest" data-arg="${j}">? signal</button>`).join('')}</div>` : '';
   let body = '';
   if (G.dest == null) body = '<p class="note">Pick a destination. The navigator will do the math and judge you silently.</p>';
-  else if (G.search) body = `<div class="prog"><i id="progFill"></i></div><p class="note">Plotting every way to ${placeShort(G.dest)}. Several of them are stupid. The navigator will hide those.</p>`;
+  else if (G.search) body = `<div class="prog"><i id="progFill"></i></div><p class="note">${G.up.qcd ? `The Q.U.A.C.K. is checking every way to ${placeShort(G.dest)}, including some that haven't happened yet.` : `Plotting every way to ${placeShort(G.dest)}. Several of them are stupid. The navigator will hide those.`}</p>`;
   else if (G.routes) {
     const cards = laneOrder().map(k => {
       const r = G.routes[k], L = LANES[k];
       if (!laneOpen(k)) return r ? `<div class="lane locked"><b>${L.name}</b><small>A route exists. ${UNLOCK[k]}</small></div>` : '';
       if (!r) return '';
       const poor = r.dv > G.fuel, late = G.cargo && G.cargo.to === r.target && G.T + r.arrive > G.cargo.due;
-      return `<div class="lane ${G.sel === k ? 'sel' : ''} ${poor ? 'no' : ''}" data-act="lane" data-arg="${k}"><div class="row2"><b>${L.name}</b><span>${r.dv} fuel</span></div>
+      return `<div class="lane ${G.sel === k ? 'sel' : ''} ${poor ? 'no' : ''}" data-act="lane" data-arg="${k}"><div class="row2"><b>${L.name}</b><span>${r.dv0 ? `<s class="dim">${r.dv0}</s> ` : ''}${r.dv} fuel</span></div>
         <div class="meta">arrive in ${r.arrive.toFixed(1)}s · ${r.delay ? 'burn in ' + r.delay + 's' : 'burn now'}${late ? ' · <b class="neg">LATE</b>' : ''}</div>
         <small>${r.improvised ? 'The only way the basic navigator could find.' : L.blurb}${poor ? ' Not enough fuel.' : ''}</small></div>`;
     }).join('');
@@ -2796,7 +2861,8 @@ function noise(t0, dur, vol, freq) {
 }
 const sfx = {
   click: () => tone(640, 0, 0.04, 'square', 0.02),
-  beep: () => tone(880, 0, 0.09, 'square', 0.04), go: () => tone(1320, 0, 0.3, 'square', 0.045),
+  beep: () => tone(880, 0, 0.09, 'square', 0.04),
+  quack: () => { tone(640, 0, 0.11, 'sawtooth', 0.05, 420); tone(700, 0.02, 0.09, 'square', 0.02, 460); tone(600, 0.16, 0.15, 'sawtooth', 0.05, 330); tone(660, 0.18, 0.12, 'square', 0.02, 360); }, go: () => tone(1320, 0, 0.3, 'square', 0.045),
   launch: () => { noise(0, 0.9, 0.16, 500); tone(120, 0, 0.8, 'sawtooth', 0.035, 50); },
   dock: () => { tone(784, 0, 0.14, 'triangle', 0.08); tone(1175, 0.11, 0.25, 'triangle', 0.07); },
   deliver: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.07, 0.14, 'square', 0.03)),
@@ -3460,6 +3526,7 @@ Object.assign(CHAR.monks, { name: 'The Jellyfish Monks', role: 'very calm, very 
 Object.assign(CHAR.vance, { role: 'crooner, owner of the Lucky Seven' });
 const _itemIcon0 = itemIcon;
 itemIcon = function (k) {
+  if (k === 'qbox') return `<svg viewBox="0 0 40 40"><rect x="7" y="11" width="26" height="21" fill="#a5dccb" stroke="${INK}" stroke-width="2"/><path d="M7 17h26" stroke="${INK}" stroke-width="2"/><text x="20" y="29" text-anchor="middle" font-family="monospace" font-weight="700" font-size="11" fill="${INK}">?!</text><path d="M12 7q3-4 6 0M22 6q3-4 6 0" fill="none" stroke="#e46a9c" stroke-width="2" stroke-linecap="round"/></svg>`;
   const S = b => `<svg viewBox="0 0 40 40">${b}</svg>`, o = `stroke="${INK}" stroke-width="2"`;
   if (k === 'pie') return S(`<path d="M6 22q14-14 28 0z" fill="#f0b43a" ${o}/><rect x="6" y="22" width="28" height="8" fill="#e4472d" ${o}/><path d="M14 10q2-4 0-6M20 10q2-4 0-6M26 10q2-4 0-6" stroke="#ef8a2a" stroke-width="2" fill="none"/>`);
   if (k === 'jewel') return S(`<polygon points="20,5 32,15 26,34 14,34 8,15" fill="#7a4fb0" ${o}/><path d="M8 15h24M20 5l-6 10 6 19 6-19z" stroke="#c9a8ff" stroke-width="1.5" fill="none"/>`);
@@ -3527,7 +3594,7 @@ function rewardText(r) { const b = []; if (r.money) b.push(`+${r.money} cr`); if
 function questsHtml() {
   const act = activeMissions(), past = MISSIONS.filter(M => G.missions[M.id] && G.missions[M.id].status !== 'active');
   const row = M => { const m = G.missions[M.id], left = m.by != null ? Math.max(0, m.by - G.T) : null;
-    const prog = M.id === 'survey' ? ` · readings ${Object.keys(m.visited).length}/3` : M.id === 'still' ? ` · days ${Object.keys(m.days).length}/3` : M.id === 'cream' ? ` · cream ${given(m, 'cream')}/2 handed over, ${countItem('cream')} in the hold` : M.id === 'cow' ? (m.cow ? ' · Bessie aboard' : ' · find Bessie') : '';
+    const prog = M.id === 'survey' ? ` · readings ${Object.keys(m.visited).length}/3` : M.id === 'still' ? ` · days ${Object.keys(m.days).length}/3` : M.id === 'cream' ? ` · cream ${given(m, 'cream')}/2 handed over, ${countItem('cream')} in the hold` : M.id === 'cow' ? (m.cow ? ' · Bessie aboard' : ' · find Bessie') : M.id === 'qcd' ? ` · settled ${Object.keys(m.docks).length}/3${hasItem('qbox') ? '' : ' · <b class="neg">box missing, ask Quill</b>'}` : '';
     return `<div class="quest ${m.status}"><div class="kicker">${CHAR[STN[M.giver].who].name.toUpperCase()} · ${m.status === 'active' ? 'IN PROGRESS' : m.status === 'done' ? 'DONE' : 'FAILED'}</div><b>${M.title}</b>${m.status === 'active' ? `<p>${M.brief}</p><div class="dim">${M.hint}${prog}${left != null ? ` · <b class="neg">${left.toFixed(0)}s left</b>` : ''}</div>` : ''}</div>`; };
   const races = RACES.map(r => `<div class="dim">${r.name}: days ${r.days.join(', ')} at ${STN[r.host].short}</div>`).join('');
   const H = G.heist, heist = !H ? (day() >= 4 ? '<p class="dim">Grin has a proposition for you at the Junkyard.</p>' : '') : `<div class="quest ${H.stage === 'done' ? 'done' : H.stage === 'failed' ? 'failed' : 'active'}"><div class="kicker">THE BIG SCORE · ${H.stage === 'recruit' ? 'PLANNING' : H.stage.toUpperCase()}</div>${['brains', 'distraction', 'inside'].map(r => `<div class="dim">${ROLES[r]}: <b>${crewOf(r) ? crewOf(r).name : 'needed'}</b></div>`).join('')}<div class="dim">Cased the joint: ${H.cased}/2 (once is enough; twice is clever)</div><p>${H.stage === 'recruit' ? (heistReady() ? 'Ready. Go to the Lucky Seven and run the job.' : 'Recruit a crew from your friends, then case the casino.') : H.stage === 'getaway' ? 'Get to the Junkyard before casino security catches up.' : H.stage === 'done' ? `Done. You kept ${H.take} credits.` : 'Caught. Fined, famous, and free.'}</p></div>`;
