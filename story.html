@@ -153,7 +153,7 @@ footer .sp{flex:1}
 #hudBL{left:16px;bottom:16px;width:340px;padding:10px 13px 11px}
 #hudBL .sec{border-top:2px solid var(--ink);margin-top:9px;padding-top:8px}
 #hudBL .cargo{margin-top:7px;font-size:12px;align-items:flex-start}
-.pax{font-size:12px;margin-top:5px}.dim{font-size:11px;color:var(--dim2);margin-top:2px}
+.pax{font-size:12px;margin-top:5px}.aboard{display:flex;align-items:center;gap:4px;margin-top:4px}.aboard .ab-l{font:700 9.5px 'Archivo Narrow',sans-serif;letter-spacing:.14em;color:var(--dim);margin-right:2px}.aboard .mini{width:20px;height:20px;border:1.5px solid var(--ink);border-radius:50%;overflow:hidden;display:inline-block;flex:none}.aboard .mini.hot{border-color:var(--tomato)}.aboard .mini svg{width:100%;height:100%;display:block}.aboard .ab-n{font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}.dim{font-size:11px;color:var(--dim2);margin-top:2px}
 .camctl{display:flex;gap:5px;flex-wrap:wrap;align-items:center;max-width:none}
 .status{margin-top:8px;font-size:12px}
 .st{font:700 11.5px 'Archivo Narrow',sans-serif;letter-spacing:.14em;padding:2px 7px;border:2px solid var(--ink);margin-right:4px;background:var(--paper2)}
@@ -214,7 +214,7 @@ footer .sp{flex:1}
 .unloadcard{border:3px solid var(--ink);background:var(--mustard);color:#1d1b22;padding:8px 10px;margin:12px 0 4px;box-shadow:4px 4px 0 var(--tomato);animation:ulPulse 1.8s ease-in-out infinite}
 @keyframes ulPulse{0%,100%{box-shadow:4px 4px 0 var(--tomato)}50%{box-shadow:7px 7px 0 var(--tomato)}}
 .unloadcard .ul-row{display:flex;gap:10px;align-items:center;justify-content:space-between}.unloadcard .dim{color:#1d1b22b3}.unloadcard .neg{color:#9e2a17}
-.favor.handin .btn{margin-top:6px}
+.favor.handin .btn{margin-top:6px}.favready{background:var(--mint)}.favdone{position:relative;width:min(400px,74vw);overflow:hidden;padding:4px 6px 6px}.favdone p{font-size:13px}.favdone .btn{margin-top:12px}.fstamp{position:absolute;right:16px;top:64px;font:700 26px/1 'Archivo Narrow',sans-serif;letter-spacing:.12em;padding:6px 10px 4px;border:4px solid #2a8c83;color:#2a8c83;border-radius:4px;transform:rotate(-8deg);pointer-events:none;background:#f6ecd6cc}
 .slip{position:relative;box-sizing:border-box;width:min(400px,80vw);background:#f3ead2;color:#1d1b22;border:2px dashed #1d1b2266;padding:14px 18px 14px;font:13px 'IBM Plex Mono',monospace}
 .slip-h{display:flex;justify-content:space-between;font:700 15px 'Archivo Narrow',sans-serif;letter-spacing:.14em;border-bottom:3px double #1d1b22;padding-bottom:6px}
 .slip-to{font:600 11px 'Archivo Narrow',sans-serif;letter-spacing:.16em;margin:6px 0 4px;color:#1d1b22aa}
@@ -224,7 +224,7 @@ footer .sp{flex:1}
 .slip-sig path{fill:none;stroke:#2d4fae;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.slip-sig span{position:absolute;right:0;bottom:-16px;font:600 9.5px 'Archivo Narrow',sans-serif;letter-spacing:.14em;color:#1d1b2299}
 .slip .stamp{position:absolute;right:22px;top:58px;opacity:0;pointer-events:none;font:700 30px/1 'Archivo Narrow',sans-serif;letter-spacing:.12em;padding:6px 12px 4px;border:4px solid currentColor;border-radius:4px;transform:rotate(-9deg);mix-blend-mode:multiply}
 .slip .stamp.ok{color:#2a8c83}.slip .stamp.bad{color:#c4432e}
-.slip-f{display:flex;gap:12px;align-items:center;margin-top:24px;min-height:38px}.slip-f .dim{font-size:11px;color:#1d1b2299}.slip-f .paid{flex:1;font:700 20px 'Archivo Narrow',sans-serif}.favor p{font-size:12.5px;margin:4px 0}
+.slip-f{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:24px;min-height:38px}.slip-f .btn{white-space:nowrap;margin-left:auto;order:2}.slip-sig em{position:absolute;right:4px;top:2px;font:italic 400 12px Georgia,serif;opacity:0}.slip.signed .slip-sig em{opacity:.85;transition:opacity .4s .5s}.slip-f .dim{font-size:11px;color:#1d1b2299}.slip-f .paid{flex:1;font:700 20px 'Archivo Narrow',sans-serif}.favor p{font-size:12.5px;margin:4px 0}
 .quest{border:2px solid var(--ink);background:var(--cream);padding:7px 10px;margin:8px 0}.quest p{font-size:12.5px;margin:4px 0}.quest.done{opacity:.6}.quest.failed{opacity:.5;text-decoration:line-through}
 .st-race{background:var(--mustard);background-image:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 12px)}
 .podium{display:grid;gap:4px;font-size:14px}.podium span{display:flex;gap:8px;border-bottom:1px dashed var(--line);padding:2px 0}.podium span.me{font-weight:700;color:var(--tomato)}.podium i{margin-left:auto;font-style:normal;font-family:'IBM Plex Mono',monospace}
@@ -245,7 +245,7 @@ footer .sp{flex:1}
 .tb .hi{width:30px;height:30px;flex:none;border:2px solid var(--ink);border-radius:50%;background:var(--paper2);display:flex;align-items:center;justify-content:center}
 .tb .hi svg{width:20px;height:20px}
 .tl{font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.14em;color:var(--tomato);white-space:nowrap}
-.tv1{font-size:12.5px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tv2{font-size:11px;color:var(--dim);white-space:nowrap}
+.tv1{font-size:12.5px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tv1.load{display:flex;align-items:center;gap:5px;max-width:230px;margin:1px 0}.tv1.load b{overflow:hidden;text-overflow:ellipsis;min-width:0}.tv1.load .lp{margin-left:auto;font-size:11px;color:var(--dim);flex:none}.tv1.load .tag{flex:none}.crate{flex:none;display:inline-grid;place-items:center;width:15px;height:13px;font:700 9.5px 'Archivo Narrow',sans-serif;font-style:normal;background:#b8935a;color:#1d1b22;border:1.5px solid #1d1b22}.loads{font-size:10px;background:var(--mustard);color:#1d1b22;padding:0 4px;margin-left:4px;letter-spacing:.08em}.tv2.over{color:var(--tomato);font-size:10px;letter-spacing:.04em}.tv2{font-size:11px;color:var(--dim);white-space:nowrap}
 .tb .big{font:500 19px/1.1 'IBM Plex Mono',monospace}.tb .big small{font:700 11px 'Archivo Narrow',sans-serif;letter-spacing:.06em;color:var(--teal)}
 .tb .status{margin-top:2px;font-size:12px;white-space:nowrap}
 .tb-ship .bar{grid-template-columns:34px 92px 34px;margin:1px 0;font-size:10.5px}.tb-ship .track{height:9px}
@@ -356,9 +356,16 @@ footer .sp{flex:1}
 #splash .go:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:9px 9px 0 var(--mustard);animation:none}
 #splash .go:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--mustard)}
 @keyframes goPulse{0%,100%{transform:scale(1)}8%{transform:scale(1.06) rotate(-1.5deg)}16%{transform:scale(1) rotate(1deg)}24%{transform:scale(1)}}
+#coldopen{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(8,8,12,.94)}#coldopen.on{display:flex}
+.co-in{width:min(700px,94vw);color:#f6ecd6}.co-tv{margin:0;border-color:#f6ecd6;box-shadow:10px 10px 0 #e4472d}.co-tv .ticker span{color:#1d1b22}
+.co-cap{font:500 15px/1.5 'IBM Plex Mono',monospace;margin:18px 2px 12px;min-height:46px}
+.co-f{display:flex;gap:10px;align-items:center}.co-f .btn:first-of-type{margin-left:auto}.co-f .btn:not(.hot){background:transparent;color:#f6ecd6;border-color:#f6ecd666}
+.co-dots{display:flex;gap:6px}.co-dots i{width:8px;height:8px;border-radius:50%;background:#f6ecd633}.co-dots i.on{background:#f0b43a}
 /* ---- dark mode ---- */
 html.dark{--paper:#15141a;--paper2:#1c1b22;--cream:#101015;--ink:#c9bfa9;--dim:#857e70;--dim2:#766f63;--line:#c9bfa91f;--shd:#030306;--tomato:#c4432e;--mustard:#cf9d3c;--mint:#8fbfb1;--pink:#c45f89}
-html.dark #panel,html.dark .hud,html.dark .card,html.dark #coach,html.dark .wb{border-color:#4a4639}
+html.dark #panel,html.dark .hud,html.dark .card,html.dark #coach,html.dark .wb,html.dark .tb{border-color:#4a4639}
+html.dark .achlist span{border-color:#1d1b22}html.dark .achlist span.no{background:transparent;border:1.5px dashed #4a4639;color:var(--dim);opacity:1}
+html.dark .heistcard{color:#f6ecd6;border-color:#4a4639}html.dark .gsv.none{color:var(--dim2)}html.dark .bmin{color:var(--ink)}html.dark #hint,html.dark #hud{color:#f6ecd6}html.dark .heistcard .dim{color:#d9c8d9}
 html.dark .lt.ach,html.dark .tach,html.dark #ach,html.dark #navsay,html.dark #dev,html.dark .tst.tach{background:#09090d;color:#d8ceb8}
 html.dark .lt .sq,html.dark .lrow .sq,html.dark .lane.sel,html.dark .chip,html.dark .st-dock,html.dark .st-count,html.dark .st-race,html.dark .floater.good,html.dark .ticker,html.dark .gsv,html.dark .achlist span,html.dark #navsay b,html.dark .cs-h:hover b,html.dark .arow:hover,html.dark .arow:hover b,html.dark .arow:hover i,html.dark .btn:not(.on):not(.hot):hover:not(:disabled),html.dark .bmin:hover,html.dark .dlg-x:hover,html.dark .tst button:hover{color:#1d1b22}
 html.dark .btn:not(.on):not(.hot):hover:not(:disabled){background:var(--mustard)}
@@ -373,7 +380,7 @@ html.dark .lt.ach .sq,html.dark .lrow.ach .sq{color:var(--mustard)}
 <div id="splash" class="gone"><div class="burst"></div><div class="splash-in">
   <div class="kick">A TRUCKING SEASON IN THE OUTER ORBITS</div>
   <div class="ttl"></div>
-  <div class="tag2">Haul cargo, make friends, make enemies, and win a trophy that is mostly decorative.</div>
+  <div class="tag2">Haul cargo, make friends, make enemies, and win the Haul-Off before Velvet Vance forecloses on Mabel's.</div>
   <div id="contWrap"></div>
   <button class="btn hot go" id="newRun" onclick="openRigEditor('start')">Fire up the rig →</button>
   <div class="tag2 small">Sound on. Space launches. Scroll zooms. Drag pans.</div>
@@ -640,13 +647,13 @@ Object.assign(CHAR, {
 });
 const POIS = {
   8: { reward: 40, cargo: ['Loaded Dice (Very)', 'Crates of Poker Chips', 'Velvet Rope, 40 Meters'],
-    discover: 'A casino shaped like a giant slot machine, orbiting with its lights on full and its morals off. A man in a velvet suit croons over the docking bay speakers: "Welcome to the Lucky Seven, friend. Leave your luck at the door. We\'ll keep it safe."',
+    discover: 'A casino shaped like a giant slot machine, orbiting with its lights on full and its morals off. A blue-skinned crooner in a velvet suit, ear fins and all, purrs over the docking bay speakers: "Welcome to the Lucky Seven, friend. Leave your luck at the door. We\'ll keep it safe."',
     lines: ['"The house always wins. I am the house. Do the math."', '"Lovely rig. Shame if it ended up as collateral."', '"I never forget a face. I do occasionally sell one."', '"Try the roulette. It is rigged, but warmly."'] },
   3: { reward: 30, cargo: ['Telescope Lenses', 'A Very Old Star Chart', 'Crate of Tea for Professor Quill'],
     discover: 'A tiny moon of Old Heavy, and on it a dome full of telescopes. A woman in three cardigans waves you in. "A visitor! Nobody visits. Come look at the stars. They are mostly fine."',
     lines: ['"The stars say you will have a medium day. They are rarely wrong about medium."', '"Old Heavy wobbles a little every Tuesday. I have written forty papers about it. Nobody reads them."', '"Tea? It is mostly moon dust. You get used to it."', '"I named a comet after my cat. The comet does not know."'] },
   4: { reward: 25, cargo: ['Solar Pies (Hot)', 'Fireproof Oven Mitts', 'Bottled Sunshine'],
-    discover: 'A rock skimming the sun, a neon sign that says EAT, and a chef in an asbestos apron who is somehow not on fire. "Welcome to the Scorch! Wipe your feet. Your feet are melting. Wipe them anyway."',
+    discover: 'A rock skimming the sun, a neon sign that says EAT, and a three-eyed fire-salamander chef in an asbestos apron who is very much on fire and completely fine about it. "Welcome to the Scorch! Wipe your feet. Your feet are melting. Wipe them anyway."',
     lines: ['"Everything here is cooked by the sun. Including me."', '"Cheapest fuel in the system. Solar powered. Do not ask how hot."', '"Pirates eat here on Tuesdays. Wear sunglasses. Also, wear sunglasses."', '"The special today is: hot. The special every day is: hot."'] },
   5: { reward: 40, cargo: [],
     discover: 'Out past the Junkyard, the broken halves of a great old freighter turn slowly in the dark: the VALIANT. On the bridge, a translucent captain salutes. "Captain Hollis. You may salvage. Mind the ghosts. I am one of them."',
@@ -655,12 +662,12 @@ const POIS = {
     discover: 'Little Pickle is green, small, and smells faintly of vinegar. Orbiting it: a barn. On the barn: a man in a cowboy hat and a fishbowl. "Howdy! Name\'s Earl. Them\'s my space cows. Don\'t make eye contact, they get ideas."',
     lines: ['"Cows float up here. Milking takes a lasso and faith."', '"Little Pickle\'s gravity is small but friendly. Like me."', '"Mabel buys my cream by the crate. Says it\'s the secret to the cherry pie. Don\'t tell her I told you."', '"Lost a cow to the comet monks last week. She seems happier now."'] },
   7: { reward: 50, cargo: ['Holy Comet Ice', 'Prayer Bells (Silent)', 'One Very Calm Monk'],
-    discover: 'The comet is moving the wrong way around the sun, and on it a dozen monks in orange robes sit perfectly still. One opens an eye. "You came the long way. Good. The long way is the way." He closes the eye.',
+    discover: 'The comet is moving the wrong way around the sun, and on it a dozen jellyfish in orange robes float perfectly still, glowing softly. One opens an eye. "You came the long way. Good. The long way is the way." He closes the eye.',
     lines: ['"We orbit backwards so we can see where we\'ve been."', '"Rest here. The comet does not hurry, and neither shall you."', '"Your hull is tired. So are you. Sit."', '"Dusty Valentine came once. He could not sit still. We have not forgotten."'] },
 };
 // Each place has one or two things to do that you can't do anywhere else.
 const POI_ACTS = {
-  8: [{ id: 'roulette', label: 'Spin the roulette wheel', note: 'bet 20 cr · red, black or the zero', ok: () => G.money >= 20, go: () => { openRoulette(); return null; } },
+  8: [{ id: 'roulette', label: 'Spin the roulette wheel', note: 'bet 20 cr · red, black or the zero', repeat: true, ok: () => G.money >= 20, go: () => { openRoulette(); return null; } },
        { id: 'case', label: 'Case the joint', note: 'for the Big Score · better odds', ok: () => G.heist && G.heist.stage === 'recruit' && G.heist.cased < 2, go: () => { G.heist.cased++; story(`Cased the Lucky Seven (${G.heist.cased} of 2). Counted the guards, the cameras and the exits. Ordered a drink, for cover.`); return G.heist.cased === 1 ? 'You count four guards, nine cameras and one service door with a broken lock. Vance watches you from the stage the whole time. Smiling.' : 'Second visit. You notice the vault has a twin, a decoy. You notice the bin truck leaves at midnight. You notice Vance noticing you. Everyone is noticing.'; } }],
   3: [{ id: 'stars', label: 'Read the stars', note: "8 cr · tomorrow's news, today", ok: () => G.money >= 8, go: () => { G.money -= 8; G.newsNext = rollNews(); const n = G.newsNext, b = []; if (n.inspectors) b.push('inspectors at every dock'); if (n.pirates) b.push('pirates near the sun'); if (n.junk) b.push('a junk storm off Old Heavy'); return `Quill squints into the eyepiece. "Tomorrow: ${b.length ? b.join(', ') : 'a quiet day, for once'}. And Dusty is heading for ${STN[G.dusty.to].short}."`; } },
        { id: 'frag', label: 'Buy a star-map fragment', note: '25 cr', ok: () => G.money >= 25 && G.hold.length < holdMax(), go: () => { G.money -= 25; addItem('mapfrag'); return '"I have dozens. I keep finding them in my socks."'; } }],
@@ -671,12 +678,35 @@ const POI_ACTS = {
   7: [{ id: 'sit', label: 'Sit with the monks', note: 'hull fully mended · takes 6s', ok: () => G.hull < 100, go: () => { G.hull = 100; if (!G.flags.monksFree) advanceDocked(6); return 'You sit. You breathe. Somehow, while you were breathing, someone fixed your hull. Nobody will say who.'; } },
        { id: 'ice', label: 'Buy comet ice', note: '10 cr', ok: () => G.money >= 10 && G.hold.length < holdMax(), go: () => { G.money -= 10; addItem('ice'); return '"It is the comet. Take a little. It will not miss it."'; } }],
 };
+// How you say hello, and how GNN spins it, so no two discoveries read the same.
+const DISC_HI = {
+  3: [['Look through the telescope', 'Quill lets you have a peek. You see your own rig, very small, and a smudge on the windshield you will now never unsee.'], ['Ask what\'s out there', '"Everything," says Quill. "And a surprising amount of it is a sock."']],
+  4: [['Order the special', 'It is on fire. It is supposed to be on fire. Chef Flambé watches you eat it with tears in all of his eyes.'], ['Compliment the kitchen', '"Mon dieu, a trucker with taste." Flambé lights a candle in your honor. Then the curtains. Then the candle again.']],
+  5: [['Salute the captain', 'Hollis salutes back. His hand goes through his own hat. "Old habits," he says. "Old everything."'], ['Ask about the ghosts', '"Friendly, mostly. Don\'t let the cook make you breakfast. He hasn\'t been able to taste anything since 2140."']],
+  6: [['Tip your hat to Earl', 'Earl tips his back. A cow floats past behind him and tips nothing, because it is a cow.'], ['Pet a space cow', 'The cow allows it, then gently headbutts you across the barn. Earl says that means she likes you. Earl may be lying.']],
+  7: [['Sit down quietly', 'You sit. Nobody speaks. After a while the head monk nods once, which you are told later is basically a parade.'], ['Ask why it goes backwards', 'The monk opens one eye. "Why do you go forwards?" You do not have a good answer. You think about it for the rest of the day.']],
+  8: [['Tip the doorman', 'The doorman pockets it without looking. Somewhere inside, a slot machine plays a little song about you.'], ['Walk in like you own it', 'Velvet Vance clocks you from across the room and raises a glass. "Ooh. Confidence. I love to see it. I love to take it."']],
+};
+function gnnTake(i) {
+  const n = STN[i].name, who = CHAR[STN[i].who].name;
+  return pick([
+    `${who} is now on your map, and GNN is calling it the discovery of the week.`,
+    `GNN interrupts a cooking segment to cover it. The anchor pronounces ${n} three different ways, all wrong.`,
+    `GNN runs it as "LOCAL TRUCKER FINDS THING". Ratings are through the roof.`,
+    `Dusty Valentine tells GNN he "totally knew about ${n} already." Nobody believes him, including Dusty.`,
+    `The Trucker's Almanac sends you a fruit basket. Some of the fruit is from space. Some of it is still moving.`,
+    `GNN gives ${n} its own jingle. It is bad. You will hum it for the rest of the season.`,
+    `Mabel calls in to GNN to say she's proud of you, then to ask if ${who} needs a supplier for pie.`,
+    `By nightfall there are three ${n} souvenir mugs for sale at the Port. None of them are spelled right.`,
+    `Governor Pomp issues a press release claiming partial credit for ${n}. It's eleven pages long.`,
+  ]);
+}
 function discover(i) {
   G.found[i] = 1; const P = POIS[i];
   G.money += P.reward; G.respect += 2; G.flags.lastFound = STN[i].name; G.flags.lastFoundDay = day();
   story(`Discovered ${STN[i].name}. GNN ran it as an exclusive. +${P.reward} cr finder's fee.`);
   ENC.discover = { who: STN[i].who, title: STN[i].name, text: () => `${P.discover}<br><br><i class="almanac">The Trucker's Almanac adds: ${ALMANAC[i]}</i>`,
-    choices: () => [{ label: 'Say hello', note: `+${P.reward} cr finder's fee · +2 respect`, go: () => fx({}, `${CHAR[STN[i].who].name} is now on your map, and GNN is calling it the discovery of the week.`) }] };
+    choices: () => (DISC_HI[i] || [['Say hello', '']]).map(([label, say], k) => ({ label, note: k ? 'they like that' : `+${P.reward} cr finder's fee · +2 respect`, go: () => fx(k ? { rel: { [STN[i].who]: 1 } } : {}, `${say ? say + ' ' : ''}${gnnTake(i)}`) })) };
   setTimeout(() => { if (G.mode === 'docked' && G.at === i) openEncounter('discover'); }, 700);
 }
 function poiGreet(i) { return fresh('poi' + i, POIS[i].lines); }
@@ -727,7 +757,7 @@ function finishRace() {
   G.money += prize; G.respect += [3, 2, 1, 0][place] + (paintIs('pink') && place < 3 ? 1 : 0); if (beatDusty) relAdd('dusty', -1);
   G.raceWins = (G.raceWins || 0) + (place === 0 ? 1 : 0); if (place === 0) achieve('race_win'); if (place === 3) achieve('race_last');
   story(`${R.def.name}: finished ${['1st', '2nd', '3rd', '4th'][place]} in ${total.toFixed(1)}s${prize ? `, +${prize} cr` : ''}.${beatDusty ? ' Beat Dusty, too.' : ''}`);
-  G.race = null;
+  G.race = null; G.raceField = field.map(f => ({ name: f.name, me: !!f.me }));
   ENC.race_finish = { who: 'radio', title: `${R.def.name}: results`, text: () => `<span class="podium">${field.map((f, k) => `<span class="${f.me ? 'me' : ''}"><b>${k + 1}.</b> ${f.name} <i>${f.t.toFixed(1)}s</i></span>`).join('')}</span>`,
     choices: () => [{ label: place === 0 ? 'Spray the fuel bottle' : place < 3 ? 'Take a bow' : 'Wave anyway', note: prize ? `+${prize} cr purse` : 'no purse this time', go: () => fx({}, place === 0 ? 'You spray celebratory fuel all over the podium. GNN calls it "reckless and iconic."' : place < 3 ? 'The crowd cheers. Somebody throws a hat. It is not the Governor\'s, sadly.' : 'Slow Pete pats you on the back. "Next time, kid."') }] };
   G.tvScene = 'race_finish';
@@ -778,9 +808,28 @@ function finishMission(M, m) {
   m.status = 'done';
   story(`Favor done: ${M.title}. ${CHAR[STN[M.giver].who].name} won't forget it.`);
 }
+function favorDone(M, m) {   // the moment: a thank-you card with a big stamp, so there's no doubt it counted
+  const m0 = G.money, r0 = G.respect, k = STN[M.giver].who;
+  finishMission(M, m); G.greeting = M.thanks;
+  const dm = G.money - m0, dr = G.respect - r0, chips = [dm ? `+${dm} cr` : '', dr ? `+${dr} respect` : '', ...Object.keys(M.reward.rel || {}).map(x => `${CHAR[x].name} likes that`), M.reward.item ? `got ${ITEMS[M.reward.item].name}` : ''].filter(Boolean);
+  openDlgHtml(`<div class="favdone"><div class="enc-head"><div class="por big">${portrait(k)}</div><div><div class="kicker">A FAVOR FOR ${CHAR[k].name.toUpperCase()}</div><h2>${M.title}</h2></div></div>
+    <p>${M.thanks}</p><div class="chips">${chips.map(c => `<span class="chip">${c}</span>`).join('')}</div><div class="fstamp">FAVOR DONE</div>
+    <button class="btn hot" data-dlgclose="1">Much obliged</button></div>`);
+  setTimeout(sfx.deliver, 150); if (dm > 0) setTimeout(sfx.chaching, 520);
+  if (window.gsap) { gsap.fromTo('#dlg .fstamp', { opacity: 0, scale: 2.6, rotation: -20 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.22, delay: 0.35, ease: 'power4.in', onComplete: () => { noise(0, 0.08, 0.2, 260); tone(90, 0, 0.12, 'sine', 0.12, 40); } }); gsap.from('#dlg .chip', { y: 10, opacity: 0, stagger: 0.1, duration: 0.3, delay: 0.6 }); }
+  renderPanel();
+}
 function handInCards(i) {   // a favor that asks for several of something: hand over what you've got now, the rest later
-  return activeMissions().filter(M => M.turnIn === i && !M.timed && (M.take || []).length > 1).map(M => {
-    const m = G.missions[M.id], left = stillOwed(M, m), k = Object.keys(left).find(x => left[x] > 0 && countItem(x) > 0); if (!k) return '';
+  return activeMissions().filter(M => M.turnIn === i).map(M => {
+    const m = G.missions[M.id], who = CHAR[STN[M.giver].who];
+    if (M.ready(m)) {
+      const r = M.reward, gets = [r.money ? `${r.money} cr` : '', r.respect ? `+${r.respect} respect` : '', r.item ? ITEMS[r.item].name : ''].filter(Boolean).join(' · ');
+      const owe = Object.entries(stillOwed(M, m)).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${ITEMS[k].name}`).join(', ');
+      return `<div class="unloadcard favready"><div class="kicker">FAVOR READY · ${who.name.toUpperCase()}</div><div class="ul-row"><div><b>${M.title}</b><div class="dim">${owe ? `hand over ${owe} · ` : ''}${gets || 'their undying gratitude'}</div></div>
+        <button class="btn hot" data-handin="${M.id}" data-done="1" ${!docked() ? 'disabled' : ''}>Complete ✓</button></div></div>`;
+    }
+    if (M.timed || (M.take || []).length < 2) return '';
+    const left = stillOwed(M, m), k = Object.keys(left).find(x => left[x] > 0 && countItem(x) > 0); if (!k) return '';
     const total = M.take.filter(x => x === k).length, n = Math.min(left[k], countItem(k));
     return `<div class="favor handin"><div class="kicker">A FAVOR · ${CHAR[STN[M.giver].who].name.toUpperCase()}</div><b>${M.title}</b><div class="dim">${given(m, k)} of ${total} ${ITEMS[k].name} handed over so far</div>
       <button class="btn hot" data-handin="${M.id}" ${!docked() ? 'disabled' : ''}>Hand over ${n} ${ITEMS[k].name}<small>${n >= left[k] ? 'that settles it' : `${left[k] - n} more after this`}</small></button></div>`;
@@ -789,10 +838,11 @@ function handInCards(i) {   // a favor that asks for several of something: hand 
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-handin]'); if (!b || b.disabled) return;
   const M = MISSIONS.find(x => x.id === b.dataset.handin), m = M && G.missions[M.id]; if (!m || m.status !== 'active') return;
+  if (b.dataset.done) { if (M.ready(m)) favorDone(M, m); return; }
   const left = stillOwed(M, m), k = Object.keys(left).find(x => left[x] > 0 && countItem(x) > 0); if (!k) return;
   const n = Math.min(left[k], countItem(k)); m.given = m.given || {};
   for (let j = 0; j < n; j++) takeItem(k); m.given[k] = given(m, k) + n;
-  if (M.ready(m)) { finishMission(M, m); setTimeout(sfx.deliver, 150); toast(`Favor complete: ${M.title}!`); G.greeting = M.thanks; }
+  if (M.ready(m)) favorDone(M, m);
   else { sfx.chaching(); toast(`Handed over ${n} ${ITEMS[k].name}. ${CHAR[STN[M.giver].who].name} is keeping count.`); }
   renderPanel();
 });
@@ -802,9 +852,9 @@ function missionsArrive(i) {   // progress, completion and failure checks, every
     const m = G.missions[M.id];
     if (M.timed && m.by != null && G.T > m.by && !m.ok) { m.status = 'failed'; story(`Missed the clock on "${M.title}".`); toast(`Favor failed: ${M.title}. Too slow.`); continue; }
     if (M.arrive) M.arrive(m, i);
-    if (i === M.turnIn && M.ready(m)) { finishMission(M, m); done.push(M); }
+    if (i === M.turnIn && M.ready(m)) done.push(M);
   }
-  if (done.length) { setTimeout(sfx.deliver, 250); toast(`Favor complete: ${done.map(M => M.title).join(', ')}!`); return done[done.length - 1]; }
+  if (done.length) { setTimeout(sfx.beep, 600); toast(`Favor ready to hand in: ${done.map(M => M.title).join(', ')}. Hit Complete in the dock panel.`); }
   return null;
 }
 function questTargets() { const t = {}; for (const M of activeMissions()) for (const x of M.targets(G.missions[M.id])) t[x] = M.title; const H = G.heist; if (H && H.stage === 'recruit') { t[CASINO] = 'The Big Score'; for (const c of CREW) if (!H.crew[c.role] && c.req()) t[c.at] = 'The Big Score'; } if (H && H.stage === 'getaway') t[2] = 'Getaway'; return t; }
@@ -964,6 +1014,28 @@ function regularLineRaw(r) {
   }
   return '';
 }
+// Everyone riding along: a passenger, crew for the Big Score, a cow.
+function aboard() {
+  const a = [], H = G.heist, px = G.passenger;
+  if (px) a.push({ face: px.face || 'pax:' + px.name, name: px.name, tag: px.known ? 'passenger · WANTED' : 'passenger', hot: px.known });
+  if (H && (H.stage === 'recruit' || H.stage === 'night')) for (const r in H.crew) { const c = CREW.find(x => x.id === H.crew[r]); if (c) a.push({ face: c.face, name: c.name, tag: ROLES[r].toLowerCase() }); }
+  if (G.missions.cow && G.missions.cow.status === 'active' && G.missions.cow.cow) a.push({ face: 'cow', name: 'Bessie', tag: 'a cow, mooing sternly' });
+  return a;
+}
+function drawAboard(x, y) {   // zoom in and you can see them in the cab windows, bobbing along
+  const a = aboard(), v = lodIn(1.1, 1.6); if (!a.length || v <= 0.01) return;
+  const s = proj(x, y), r = clamp(6.5 * BS(), 7, 15), t = nowS();
+  faded(v, () => {
+    ctx.strokeStyle = 'rgba(246,236,214,0.5)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(s[0], s[1] - 6); ctx.lineTo(s[0], s[1] - 10 - r); ctx.stroke();
+    a.forEach((m, k) => {
+      const cx = s[0] + (k - (a.length - 1) / 2) * r * 2.3, cy = s[1] - 12 - r * 2 + Math.sin(t * 3 + k * 1.7) * 1.5, img = portraitImg(m.face);
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(cx, cy, r + 1.5, 0, TAU); ctx.fill();
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.clip(); if (img.complete) ctx.drawImage(img, cx - r, cy - r, 2 * r, 2 * r); ctx.restore();
+      ctx.strokeStyle = m.hot ? '#e4472d' : CREAM; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke();
+    });
+    if (a.length === 1 && LOD.z > 2) label(a[0].name.toUpperCase(), s[0] + r + 4, s[1] - 12 - r * 2 + 4, 'rgba(246,236,214,0.7)', 9, false);
+  });
+}
 const PAX_NAMES = ['Mr. Nobody', 'A Mime Named Phil', 'Agnes the Accountant', 'Two Kids in One Coat', 'Rex, Allegedly a Dentist', 'A Man Holding a Ham'];
 function fuelShown() {   // the gauge drains over the trip instead of all at once
   const d = G.drain; if (!d) return G.fuel;
@@ -982,6 +1054,23 @@ function unloadCard() {
   return `<div class="unloadcard"><div class="kicker">CARGO FOR THIS DOCK</div><div class="ul-row"><div><b>${rows.map(r => r.name).join('</b> + <b>')}</b><div class="dim">${pay} cr on signature · ${c.dinged ? '<b class="neg">dented</b>' : late ? '<b class="neg">late</b>' : 'on time'}</div></div>
     <button class="btn hot" data-unload="open">Unload →</button></div></div>`;
 }
+// Everybody signs like themselves. [path, ink, width, aside]
+const SIGS = {
+  mabel: ['M6 34 C 12 34, 14 24, 20 24 c 24 -28 -14 -28 10 0 c 24 -28 -14 -28 10 0 c 4 6, 8 6, 12 0 c 24 -28 -14 -28 10 0 c 24 -28 -14 -28 10 0 c 6 8, 10 8, 14 0 c 24 -28 -14 -28 10 0 c 8 10, 24 10, 30 -4 c 4 -10, -8 -14, -10 -4 c -2 10, 20 18, 44 4 c 10 -6, 16 -2, 30 -2', '#c2416f', 2.2, '♥ hon'],
+  grin: ['M6 36 L 16 6 L 22 34 L 30 12 L 36 30 L 44 4 L 50 32 L 62 14 L 68 30 L 80 8 L 86 28 L 98 16 L 104 32 M 114 8 L 136 36 M 136 8 L 114 36 M 146 32 L 236 18', '#c4432e', 2.6, '(his mark)'],
+  gov: ['M10 34 C 20 30, 30 4, 36 6 C 42 8, 30 34, 26 36 M 30 22 C 40 18, 46 20, 50 24 C 54 30, 60 22, 64 18 C 66 26, 70 30, 76 22 C 80 16, 84 28, 90 24 C 96 20, 98 14, 104 22 C 108 30, 114 22, 118 18 C 122 26, 128 28, 134 22 M 22 42 C 80 36, 150 32, 200 38 C 222 41, 234 32, 224 28 C 216 26, 212 36, 238 42', '#1f3577', 1.4, 'in triplicate'],
+  vance: ['M8 40 C 30 -6, 42 -6, 30 30 C 26 44, 60 0, 64 24 C 66 34, 74 14, 80 20 C 86 26, 90 16, 98 22 C 120 38, 150 -4, 180 14 C 200 26, 212 40, 236 6 M 214 8 L 220 22 M 210 15 L 226 15', '#8a3aa0', 2.4, 'xoxo'],
+  earl: ['M10 10 L10 34 L24 34 M10 10 L24 10 M10 22 L20 22 M30 34 L37 10 L44 34 M33 25 L41 25 M50 34 L50 10 C 62 10, 62 22, 50 22 L 62 34 M68 10 L68 34 L80 34 M90 30 C 96 36, 104 36, 110 30', '#4f7d1f', 2.4, 'his own self'],
+  hollis: ['M8 26 C 20 14, 30 34, 42 22 C 54 10, 62 32, 76 22 C 90 12, 96 30, 110 24 C 124 18, 130 28, 144 22 C 160 16, 200 26, 230 20', '#5fa08f', 1.6, '(posthumously)'],
+  monks: ['M 120 7 C 142 7, 142 39, 120 39 C 98 39, 98 9, 116 9', '#6f6b5f', 3.2, 'signed in silence'],
+  quill: ['M8 30 C 18 10, 26 10, 28 30 C 30 40, 44 14, 50 26 C 54 34, 62 20, 70 26 C 78 32, 86 18, 96 24 C 108 30, 140 22, 170 24 M 200 6 L 206 34 L 190 16 L 214 16 L 196 34 Z', '#2d4fae', 1.8, 'and a star'],
+  flambe: ['M8 34 C 20 30, 26 8, 34 14 C 40 20, 30 32, 44 30 C 56 28, 58 16, 66 22 C 72 28, 78 30, 88 20 C 96 12, 104 30, 116 24 M 132 36 C 124 22, 140 16, 134 2 C 150 14, 152 28, 144 36 C 142 28, 136 30, 132 36', '#d9661a', 2.2, 'ooh la la'],
+};
+const SIG0 = 'M6 30 C 20 6, 30 6, 28 26 S 40 40, 52 18 C 58 8, 66 34, 74 22 C 82 10, 88 30, 98 24 C 110 16, 112 36, 124 20 L 132 30 C 140 12, 150 12, 156 26 C 162 38, 176 8, 186 22 C 196 34, 210 18, 234 20';
+function sigHtml(k, name) {
+  const [d, ink, w, aside] = SIGS[k] || [SIG0, '#2d4fae', 2.2, ''];
+  return `<div class="slip-sig"><svg viewBox="0 0 240 46"><path id="scrawl" d="${d}" style="stroke:${ink};stroke-width:${w}"/></svg>${aside ? `<em style="color:${ink}">${aside}</em>` : ''}<span>RECEIVED BY ${name.toUpperCase()}</span></div>`;
+}
 function openReceipt() {
   if (!unloadPending()) return;
   const c = G.cargo, t = G.unload.t, rows = [c].concat(c.double ? [c.double] : []), who = CHAR[STN[c.to].who];
@@ -991,7 +1080,7 @@ function openReceipt() {
   openDlgHtml(`<div class="slip"><div class="slip-h"><span>BILL OF LADING</span><span>No. ${4100 + G.deliveries * 7 + rnd(7)}</span></div>
     <div class="slip-to">${STN[c.to].name.toUpperCase()} · RECEIVING</div>
     <table>${rows.map(r => `<tr><td><b>${r.name}</b><small>from ${r.from >= 0 ? STN[r.from].short : 'parts unknown'}</small></td><td>due ${fmt(r.due)}<small class="${t > r.due ? 'neg' : ''}">in ${fmt(t)}</small></td><td class="amt">${r.pay} cr</td></tr>`).join('')}</table>
-    <div class="slip-sig"><svg viewBox="0 0 240 46"><path id="scrawl" d="M6 30 C 20 6, 30 6, 28 26 S 40 40, 52 18 C 58 8, 66 34, 74 22 C 82 10, 88 30, 98 24 C 110 16, 112 36, 124 20 L 132 30 C 140 12, 150 12, 156 26 C 162 38, 176 8, 186 22 C 196 34, 210 18, 234 20"/></svg><span>RECEIVED BY ${who.name.toUpperCase()}</span></div>
+    ${sigHtml(STN[c.to].who, who.name)}
     <div class="stamp ${verdict[1]}">${verdict[0]}</div>
     <div class="slip-f" id="slipF"><button class="btn hot" data-unload="sign">Sign for it</button><span class="dim">They won't read it. Nobody ever reads it.</span></div></div>`);
   const path = document.getElementById('scrawl'), L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
@@ -1010,9 +1099,9 @@ function signReceipt() {
   };
   tone(500, 0, 0.05, 'triangle', 0.02); noise(0, 0.45, 0.03, 3000);   // pen scratch
   if (window.gsap) {
-    gsap.to(path, { strokeDashoffset: 0, duration: 0.55, ease: 'power1.inOut' });
+    gsap.to(path, { strokeDashoffset: 0, duration: 0.55, ease: 'power1.inOut' }); slip.classList.add('signed');
     gsap.fromTo(stamp, { opacity: 0, scale: 2.8, rotation: -24 }, { opacity: 1, scale: 1, rotation: -9, duration: 0.2, delay: 0.62, ease: 'power4.in', onComplete: land });
-  } else { path.style.strokeDashoffset = 0; stamp.style.opacity = 1; land(); }
+  } else { path.style.strokeDashoffset = 0; stamp.style.opacity = 1; slip.classList.add('signed'); land(); }
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-unload]'); if (!b) return;
@@ -1044,7 +1133,7 @@ const SOCIAL = [
     go: () => { G.money -= 8; relAdd('mabel', 1); return 'Cherry. Still warm. Mabel watches you eat the whole slice with deep satisfaction.'; } },
   { label: "Compliment his hat", note: 'free · risky', ok: () => true,
     go: () => { if (Math.random() < 0.55) { relAdd('gov', 1); return 'He blushes. Officially.'; } return 'He narrows his eyes. "Is that sarcasm? I have a form for sarcasm."'; } },
-  { label: 'Cards with Grin', note: 'bet 20 cr', ok: () => G.money >= 20, go: () => { openCards(); return null; } },
+  { label: 'Cards with Grin', note: 'bet 20 cr · deal again any time', repeat: true, ok: () => G.money >= 20, go: () => { openCards(); return null; } },
 ];
 function fuelPrice() { const base = G.at === 0 && G.rel.mabel >= 2 ? 0.35 : STN[G.at].fuel; return base && G.at === 0 && paintIs('mustard') ? +(base - 0.05).toFixed(2) : base; }
 function act(a, arg) {
@@ -1080,13 +1169,13 @@ function act(a, arg) {
   else if (a === 'refuel') { const p = fuelPrice(); if (p <= 0) return; const units = Math.min(tankMax() - G.fuel, Math.floor(G.money / p)); if (units > 0) { sfx.refuel(units / tankMax()); G.fuel += units; G.money -= Math.ceil(units * p); } }
   else if (a === 'repair') { const p = STN[G.at].fix, pts = Math.min(100 - G.hull, Math.floor(G.money / p)); if (pts > 0) { sfx.repair(); G.hull += pts; G.money -= Math.ceil(pts * p); } }
   else if (a === 'upgrade') { const u = UPG[G.at]; if (!G.up[u.id] && u.req() && G.money >= u.cost) { G.money -= u.cost; G.up[u.id] = 1; story(`Bought ${u.name}. The navigator now knows the ${LANES[u.lane].name}.`); toast(`Unlocked: ${LANES[u.lane].name}.`); } }
-  else if (a === 'social') { const s = SOCIAL[G.at]; if (!G.visit.social && s.ok()) { G.visit.social = 1; const r = s.go(); if (r) G.greeting = r; else return; } }
+  else if (a === 'social') { const s = SOCIAL[G.at]; if ((s.repeat || !G.visit.social) && s.ok()) { if (!s.repeat) G.visit.social = 1; const r = s.go(); if (r) G.greeting = r; else return; } }
   else if (a === 'turnin') {
     const px = G.passenger; if (!px || G.at !== 1) return; G.passenger = null;
     if (px.wanted) { G.money += 60; relAdd('gov', 1); story(`Turned ${px.name} in at the Port for a 60 credit bounty. They cursed you in three languages.`); G.greeting = 'Excellent work, citizen. Your bounty has been processed. Eventually. Now, actually.'; }
     else { relAdd('gov', -1); story(`Accused ${px.name} of being a fugitive. They were not. The Governor was not amused.`); G.greeting = 'This person is a registered dentist. You have wasted forty minutes of my time.'; }
   }
-  else if (a === 'poi') { const A = (POI_ACTS[G.at] || [])[+arg]; if (A && !G.visit['p' + arg] && (!A.ok || A.ok())) { G.visit['p' + arg] = 1; const r = A.go(); if (r == null) return; G.greeting = r; } }
+  else if (a === 'poi') { const A = (POI_ACTS[G.at] || [])[+arg]; if (A && (A.repeat || !G.visit['p' + arg]) && (!A.ok || A.ok())) { if (!A.repeat) G.visit['p' + arg] = 1; const r = A.go(); if (r == null) return; G.greeting = r; } }
   else if (a === 'rest') { G.rests = (G.rests || 0) + 1; if (G.rests === 5) achieve('rest5'); advanceDocked(3); }
   else if (a === 'launch') { launch(); return; }
   else if (a === 'ask') { if (G.mode === 'fly' && navTarget() != null) offerFix('ask'); return; }
@@ -1384,7 +1473,7 @@ const ENC = {
       { label: 'Tip your helmet', note: '', go: () => fx({ rel: { dusty: 1 } }, 'He tips his back. "Don\'t get used to it, rookie." Professional courtesy, technically.') },
       { label: 'Cut him off', note: '+respect · he loses time', go: () => { G.dusty.t0 += 8; return fx({ respect: 1, rel: { dusty: -2 } }, 'You swerve across his bow. He spills a whole milkshake into his helmet.', 'Cut off Dusty Valentine. Milkshake everywhere. He will not forget.'); } }] },
   customs: { who: 'customs', weight: () => G.cargo ? (G.rel.gov <= -2 ? 4 : 2) : 0, title: 'Customs skiff, lights flashing',
-    text: () => G.cargo.shady ? `An inspector with a clipboard the size of a door wants your manifest. Your ${G.cargo.name} picks this moment to start humming.` : `An inspector with a clipboard the size of a door wants your manifest. You're hauling ${G.cargo.name}. Perfectly legal. Probably.`,
+    text: () => G.cargo.shady ? `Inspector Blink pops out his one enormous eye, polishes it on his sleeve, and holds it up to your manifest. Your ${G.cargo.name} picks this moment to start humming.` : `Inspector Blink pops out his one enormous eye and holds it up to your manifest. You're hauling ${G.cargo.name}. Perfectly legal. Probably.`,
     choices: () => G.cargo.shady ? [
       { label: 'Slide him 30 credits', note: '−30 cr', ok: () => G.money >= 30, go: () => fx({ money: -30, rel: { gov: -1 } }, 'The clipboard lowers. "Drive safe, citizen. This conversation did not happen. There is a form confirming it did not happen."') },
       permitChoice(60),
@@ -1413,7 +1502,7 @@ const ENC = {
       { label: 'Grab it', note: G.hold.length >= holdMax() ? 'your hold is full' : '−4 fuel · into the hold', ok: () => G.fuel >= 4 && G.hold.length < holdMax(), go: () => fx({ fuel: -4, item: 'random' }, pick(['You snag it with the grabber arm on the third try.', 'It bonks off the hull and lands, by some miracle, in your hold.', 'You reel it in. It is heavier than it looks, and it is humming.'])) },
       { label: 'Leave it', note: '', go: () => fx({}, 'Someone else can have the mystery. You have deadlines, and the mystery has, statistically, teeth.') }] },
   adrift: { who: 'terry', title: 'Terry on the radio',
-    text: () => `"Hey buddy. You're drifting out past where the maps give up. Want a tow? ${towFee()} credits. I take cash, card, or tears."`,
+    text: () => `"Hey buddy. You're drifting out past where the maps give up. Want a tow? ${towFee()} credits. I take cash, card, or tears. Right hand only. Don't ask."` + ' Terry waves at you with four of his eight arms.',
     choices: () => [
       { label: 'Call the tow', note: `−${towFee()} cr · loses ${CONFIG.towTime}s`, go: () => { G.pendingTow = true; return fx({}, 'A tow cable clanks onto your bumper. Terry hums the whole way. The same four notes. The whole way.'); } },
       { label: 'Pay Terry in junk', note: 'he collects it', show: () => hasItem('junk'), go: () => { G.freeTow = true; G.pendingTow = true; return fx({ take: 'junk', rel: { terry: 1 } }, '"Is that... for me?" Terry tows you for free and sniffles a little.'); } },
@@ -1590,7 +1679,7 @@ const DOCK_ENC = {
     text: () => 'The jukebox (haunted) is playing, the lights are low, and Lou the fry cook is passing around the karaoke mic.',
     choices: () => [
       { label: 'Sing', note: 'could go either way', go: () => Math.random() < 0.55 ? fx({ respect: 2 }, 'You absolutely nail a ballad about a lonely trucker and a sun. Dot cries. Lou cries. The jukebox cries.', 'Brought the house down at karaoke night.') : fx({ respect: -1 }, 'You start too high and there is nowhere to go but up. The jukebox turns itself off out of mercy.') },
-      { label: 'Buy a round', note: '−20 cr', ok: () => G.money >= 20, go: () => fx({ money: -20, rel: { mabel: 1, dusty: 1 } }, 'Everyone raises a mug to you. Even Dusty, grudgingly, from the far end of the counter.') },
+      { label: 'Buy a round', note: '−20 cr · +1 respect', ok: () => G.money >= 20, go: () => fx({ money: -20, respect: 1, rel: { mabel: 1, dusty: 1 } }, 'Everyone raises a mug to you. Even Dusty, grudgingly, from the far end of the counter.') },
       { label: 'Head to bed', note: '', go: () => fx({}, 'You fall asleep in your cab to the sound of Lou singing very badly.') }] },
   hat_day: { at: 1, who: 'gov', weight: () => day() >= 3 && once('hat_day') ? 2.5 : 0, title: 'Hat Inspection Day',
     text: () => "Once a season, the Governor parades his hats past the dock workers. Today's is three feet tall and has a smaller hat on top of it.",
@@ -1883,8 +1972,10 @@ card.addEventListener('click', ev => {
   if (v === 'done') { hideModal(); afterEncounter(); return; }
   if (v === 'again') { newGame(); return; }
   if (v.startsWith('rl:')) { spinRoulette(v.slice(3)); return; }
-  if (v === 'rlDone') { const R = RL; hideModal(); RL = null; if (R) { G.money += R.delta; if (R.delta > 0) achieve('rl_win'); if (R.hit === 0) achieve('rl_zero'); G.greeting = R.say; } G.mode = 'docked'; renderPanel(); return; }
-  if (v === 'cards') { hideModal(); if (G.cardsDelta > 0) achieve('cards_win'); if (G.cardsDelta < 0) achieve('cards_lose'); G.money += G.cardsDelta; G.cardsDelta = 0; G.mode = 'docked'; renderPanel(); return; }
+  if (v === 'rlDone' || v === 'rlAgain') { const R = RL; RL = null; if (R) { G.money += R.delta; if (R.delta > 0) achieve('rl_win'); if (R.hit === 0) achieve('rl_zero'); G.greeting = R.say; }
+    if (v === 'rlAgain' && G.money >= 20) { renderHud(); openRoulette(); return; } hideModal(); G.mode = 'docked'; renderPanel(); return; }
+  if (v === 'cards' || v === 'cardsAgain') { if (G.cardsDelta > 0) achieve('cards_win'); if (G.cardsDelta < 0) achieve('cards_lose'); G.money += G.cardsDelta; G.cardsDelta = 0;
+    if (v === 'cardsAgain' && G.money >= 20) { renderHud(); openCards(); return; } hideModal(); G.mode = 'docked'; renderPanel(); return; }
   const res = G.choices[+v].go();
   card.querySelector('.in').innerHTML = `<div class="enc-head"><div class="por">${card.querySelector('.por').innerHTML}</div><div><div class="kicker">WHAT HAPPENED</div></div></div><p>${res.text}</p>${res.chips.length ? `<div class="chips">${res.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>` : ''}<button class="btn hot" data-choice="done">Carry on</button>`;
   if (window.gsap) gsap.from('.chip', { y: 10, opacity: 0, stagger: 0.1, duration: 0.3 });
@@ -2201,7 +2292,7 @@ const CREW = [
   { id: 'dusty', role: 'distraction', name: 'Dusty Valentine', face: 'dusty', at: 0, skill: 0.9, cut: 0.2, req: () => G.rel.dusty >= 2, pitch: 'Dusty looks at you for a very long time. "...Fine. But I\'m doing it for the drama, not for you. Mostly the drama."' },
   { id: 'hollis', role: 'inside', name: 'Captain Hollis', face: 'hollis', at: 5, skill: 0.85, cut: 0.1, req: () => G.found[5], pitch: '"I can walk through walls. It is the only perk of being dead. I have been waiting forty years to use it on a casino."' },
   { id: 'gizmo', role: 'inside', name: 'Gizmo', face: 'gizmo', at: 2, skill: 0.7, cut: 0.05, req: () => G.flags.loveDone, pitch: '"BEEP. SPROCKET SAYS YOU ARE TRUSTWORTHY. I FIT IN AIR VENTS. I FIT IN MOST THINGS. DO NOT ASK."' },
-  { id: 'bessie', role: 'inside', name: 'Bessie the space cow', face: 'earl', at: 6, skill: 0.6, cut: 0, req: () => G.missions.cow && G.missions.cow.status === 'done', pitch: 'Earl scratches his chin. "Bessie can float through ventilation like nobody\'s business. Don\'t ask how I know. Don\'t ask Bessie either."' },
+  { id: 'bessie', role: 'inside', name: 'Bessie the space cow', face: 'cow', at: 6, skill: 0.6, cut: 0, req: () => G.missions.cow && G.missions.cow.status === 'done', pitch: 'Earl scratches his chin. "Bessie can float through ventilation like nobody\'s business. Don\'t ask how I know. Don\'t ask Bessie either."' },
 ];
 const crewOf = role => CREW.find(c => c.id === (G.heist && G.heist.crew[role]));
 const heistReady = () => G.heist && ['brains', 'distraction', 'inside'].every(r => G.heist.crew[r]) && G.heist.cased >= 1;
@@ -2328,6 +2419,7 @@ function endSeason() {
   card.className = 'card wide'; modal.className = 'full';
   card.innerHTML = `<div class="band" style="--c:#f0b43a"></div><div class="in"><div class="kicker">THE GALACTIC HAUL-OFF · SEASON RESULTS</div><div class="winner">${won ? `${HANDLE()} IS TRUCKER OF THE YEAR` : 'DUSTY VALENTINE WINS. AGAIN. HE WILL NOT SHUT UP ABOUT IT.'}</div>
     <table class="vs"><tr><th></th><th>YOU</th><th>DUSTY</th></tr><tr><td>Credits</td><td>${Math.round(G.money)}</td><td>${G.dusty.money}</td></tr><tr><td>Respect</td><td>${G.respect}</td><td>${G.dusty.respect}</td></tr><tr><td>Score</td><td><b>${me}</b></td><td><b>${du}</b></td></tr></table>
+    <h3>MABEL'S TRUCKSTOP</h3><p class="fortune">${mabelFate(won)}</p>
     <h3>YOUR TITLES</h3><div class="badges">${titles.map(([t, c]) => `<span class="badge">${badgeSvg(c)}${t}</span>`).join('')}</div>
     <h3>YOUR FORTUNE</h3><p class="fortune">${fortune(me)}</p>
     <h3>YOUR SEASON, AS THE PAPERS TELL IT</h3><div class="story"><ol>${G.log.map(e => `<li><b>DAY ${e.d}</b>${e.t}</li>`).join('')}</ol></div>
@@ -2337,6 +2429,14 @@ function endSeason() {
   renderPanel();
 }
 
+// What happens to the diner. Heart first, then the kick.
+function mabelFate(won) {
+  if (won) return pick([
+    'You hand Mabel the purse. She reads the number twice, says "Oh, hon," and then stamps PAID on the foreclosure notice with a cherry pie. Velvet Vance sends a fruit basket. The card says "Next year."',
+    'Mabel pays off Velvet Vance in cash, in person, in front of GNN, and then charges him for the coffee he drank while she counted. Pie is on the house for a week. Lou cries into the fryer.']);
+  return G.rel.mabel >= 2 ? 'Dusty takes the purse, and Vance takes the deed. But the truckers you hauled with pass a hat for a week straight, and on the last night Dusty drops an envelope on the counter and leaves without a word. Mabel\'s stays open. Nobody mentions it. Everybody knows.'
+    : 'Velvet Vance takes the deed and hangs a sign: VELVET\'S. It falls off on day one. Mabel is still behind the counter, now technically an employee, and furious about it. The pie has never been better. Spite is an ingredient. Next season, you win it back.';
+}
 // A silly fortune, in the spirit of a board-game rulebook's "what happens to you next" page.
 function fortune(score) {
   const open = score < 700 ? 'The road was not kind this year, but the road is never kind. It is a road.'
@@ -2464,7 +2564,7 @@ function renderHud() {
       <div class="pred">Navigator knows <b id="lanesTxt">${LANE_ORDER.filter(laneOpen).length} of 4</b> lanes${burnErr() > 0.01 ? ' · <span class="neg">hull wobble</span>' : ''}</div></div></div>
     <div class="tbrow"><div class="tb tb-credits"><span class="hi">${HI.credits}</span><div><div class="tl">CREDITS</div><div class="big" id="money"></div></div></div>
     <div class="tb tb-respect" title="Season points = credits + 15 × respect"><span class="hi">${HI.respect}</span><div><div class="tl">RESPECT</div><div class="big"><span id="resp"></span> <small>${rk.name}</small></div>${rk.next ? `<div class="tv2">${rk.next[1]} at ${rk.next[0]}</div>` : ''}</div></div>
-    </div></div><div class="tb tb-cargo"><span class="hi">${HI.cargo}</span><div><div class="tl">CARGO</div>${c ? `<div class="tv1"><b>${c.name}</b>${c.shady || (c.double && c.double.shady) ? '<span class="tag shady">SHADY</span>' : ''}${c.double ? '<span class="tag far">OVERLOADED</span>' : ''}</div>${c.double ? `<div class="tv2">+ <b>${c.double.name}</b></div>` : ''}<div class="tv2">to ${STN[c.to].short} · ${c.pay + (c.double ? c.double.pay : 0)} cr · <span id="due"></span></div>` : '<div class="tv1">Empty</div><div class="tv2">Take a job at a dock</div>'}${p ? `<div class="tv2">+ ${p.name}${p.known ? ' <span class="neg">WANTED</span>' : ''}</div>` : ''}</div>
+    </div></div><div class="tb tb-cargo"><span class="hi">${HI.cargo}</span><div><div class="tl">CARGO${c && c.double ? ' <span class="loads">2 LOADS</span>' : ''}</div>${c ? (c.double ? [c, c.double].map((r, k) => `<div class="tv1 load"><i class="crate">${k + 1}</i><b>${r.name}</b><span class="lp">${r.pay} cr</span>${r.shady ? '<span class="tag shady">SHADY</span>' : ''}</div>`).join('') + '<div class="tv2 over">OVERLOADED · more likely to meet trouble</div>' : `<div class="tv1"><b>${c.name}</b>${c.shady ? '<span class="tag shady">SHADY</span>' : ''}</div>`) + `<div class="tv2">to ${STN[c.to].short} · ${c.pay + (c.double ? c.double.pay : 0)} cr · <span id="due"></span></div>` : '<div class="tv1">Empty</div><div class="tv2">Take a job at a dock</div>'}${aboard().length ? `<div class="aboard"><span class="ab-l">ABOARD</span>${aboard().map(m => `<span class="mini${m.hot ? ' hot' : ''}" title="${m.name} · ${m.tag}">${portrait(m.face)}</span>`).join('')}${aboard().length === 1 ? `<span class="ab-n">${aboard()[0].name}${p && p.known ? ' <span class="neg">WANTED</span>' : ''}</span>` : ''}</div>` : ''}</div>
       <div class="holdcol" data-act="tab" data-arg="hold"><div class="tl">HOLD ${G.hold.length}/${holdMax()}</div><span class="hicons">${G.hold.map(it => `<i title="${it.name}">${itemIcon(ITEMS[it.id].icon)}</i>`).join('')}${'<i class="empty"></i>'.repeat(Math.max(0, holdMax() - G.hold.length))}</span></div></div>
     <div class="tb tb-points"><span class="hi">${HI.points}</span><div><div class="tl">SEASON POINTS</div>
       <div class="race"><span class="nm">YOU</span><span class="tr"><i id="barMe" style="background:var(--tomato)"></i></span><b id="scMe"></b><span class="nm">DUSTY</span><span class="tr"><i id="barDu" style="background:var(--teal)"></i></span><b id="scDu"></b></div><div class="tv2">points = credits + 15 × respect</div></div></div>`;
@@ -2570,8 +2670,12 @@ function floater(text, good, anchorId) {
   const r = a.getBoundingClientRect(), el = document.createElement('div');
   el.className = 'floater ' + (good ? 'good' : 'bad'); el.textContent = text;
   el.style.left = r.left + 'px'; el.style.top = (r.top - 6) + 'px'; document.body.appendChild(el);
-  if (window.gsap) gsap.fromTo(el, { y: 0, opacity: 1, scale: 0.6 }, { y: -46, opacity: 0, scale: 1.15, duration: 1.6, ease: 'power2.out', onComplete: () => el.remove() });
-  else setTimeout(() => el.remove(), 1500);
+  if (window.gsap) {   // pop up, hang there long enough to read, then drift off
+    gsap.timeline({ onComplete: () => el.remove() })
+      .fromTo(el, { y: 0, opacity: 0, scale: 0.6 }, { y: -26, opacity: 1, scale: 1.1, duration: 0.3, ease: 'back.out(2.2)' })
+      .to(el, { y: -32, scale: 1, duration: 1.2, ease: 'none' })
+      .to(el, { y: -52, opacity: 0, duration: 0.5, ease: 'power2.in' });   // 2 seconds in all
+  } else setTimeout(() => el.remove(), 2000);
 }
 function updateLive() {
   const $ = id => document.getElementById(id);
@@ -3260,8 +3364,8 @@ function draw() {
   }
   const dp = dustyPos(); items.push({ y: proj(dp[0], dp[1])[1], draw: () => { rocket(dp[0], dp[1], dp[2], dp[3], '#2a8c83', '#f0b43a', true); const s = proj(dp[0], dp[1]); faded(lodIn(0.6, 0.85), () => label('DUSTY', s[0] + 12, s[1] + 16, '#a5dccb', 11, true)); } });
   if (G.ship) items.push({ y: proj(G.ship.x, G.ship.y)[1] + 0.5, draw: () => { const s = proj(G.ship.x, G.ship.y); label(RIG.name.toUpperCase(), s[0] + 12, s[1] + 18, 'rgba(246,236,214,0.7)', 10.5, true); } });
-  if (G.ship) items.push({ y: proj(G.ship.x, G.ship.y)[1], draw: () => rocket(G.ship.x, G.ship.y, G.ship.vx, G.ship.vy, 'ME', 0, G.mode === 'fly' && simSpeed > 0 && G.T - G.lastBurnT < 1.2) });
-  else if (G.at >= 0) { const p = stationPos(G.at, T), v = stationVel(G.at, T); items.push({ y: proj(p[0], p[1])[1] + 1, draw: () => rocket(p[0], p[1], v[0], v[1], 'ME', 0, G.mode === 'countdown') }); }
+  if (G.ship) items.push({ y: proj(G.ship.x, G.ship.y)[1], draw: () => { rocket(G.ship.x, G.ship.y, G.ship.vx, G.ship.vy, 'ME', 0, G.mode === 'fly' && simSpeed > 0 && G.T - G.lastBurnT < 1.2); drawAboard(G.ship.x, G.ship.y); } });
+  else if (G.at >= 0) { const p = stationPos(G.at, T), v = stationVel(G.at, T); items.push({ y: proj(p[0], p[1])[1] + 1, draw: () => { rocket(p[0], p[1], v[0], v[1], 'ME', 0, G.mode === 'countdown'); drawAboard(p[0], p[1]); } }); }
   items.sort((a, b) => a.y - b.y).forEach(it => it.draw());
   drawForeground();
   drawCountdown();
@@ -3280,6 +3384,67 @@ Object.assign(PORT2, {
   earl: () => `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#8cc63f"/><circle cx="50" cy="56" r="40" fill="${CREAM}" fill-opacity=".25" stroke="${CREAM}" stroke-width="3"/><circle cx="50" cy="60" r="22" fill="#f6d3b0" stroke="${INK}" stroke-width="3"/><path d="M18 42h64M32 42q2-18 18-18q16 0 18 18z" fill="#b8935a" stroke="${INK}" stroke-width="3"/><circle cx="43" cy="58" r="3" fill="${INK}"/><circle cx="57" cy="58" r="3" fill="${INK}"/><path d="M40 70q10 6 20 0" stroke="${INK}" stroke-width="3" fill="none"/><line x1="58" y1="70" x2="80" y2="80" stroke="#f0b43a" stroke-width="3"/></svg>`,
   monks: () => `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#13141d"/><path d="M16 92q4-36 34-36q30 0 34 36z" fill="#ef8a2a" stroke="${INK}" stroke-width="3"/><circle cx="50" cy="42" r="18" fill="#f6d3b0" stroke="${INK}" stroke-width="3"/><path d="M42 42q4 2 6 0M54 42q4 2 6 0" stroke="${INK}" stroke-width="2.5" fill="none"/><circle cx="50" cy="42" r="28" fill="none" stroke="#f0b43a" stroke-width="2" stroke-dasharray="3 4"/></svg>`,
 });
+// ---- The cast, recast: campy rubber-suit aliens, and humans who aren't all one shade. Grin stays Grin. ----
+const FACES = (() => {
+  const S = b => `<svg viewBox="0 0 100 100">${b}</svg>`, o = `stroke="${INK}" stroke-width="3"`, o2 = `stroke="${INK}" stroke-width="2"`, R = (bg, b) => S(`<rect width="100" height="100" fill="${bg}"/>${b}`);
+  const bowl = `<circle cx="50" cy="54" r="42" fill="${CREAM}" fill-opacity=".14" stroke="${CREAM}" stroke-width="3"/><path d="M22 36q8-14 22-17" fill="none" stroke="${CREAM}" stroke-width="4" stroke-linecap="round"/>`;
+  const eye = (x, y, r = 4.5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${CREAM}" ${o2}/><circle cx="${x + r * 0.2}" cy="${y + r * 0.15}" r="${r * 0.45}" fill="${INK}"/>`;
+  const tent = d => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#ef8a2a" stroke-width="6" stroke-linecap="round"/>`;
+  return {
+    // Mabel: the heart of the truckstop. Chef hat, gold hoops, the look of someone who has fed every trucker in the system.
+    mabel: () => R('#e46a9c', `<circle cx="28" cy="60" r="11" fill="${INK}"/><circle cx="72" cy="60" r="11" fill="${INK}"/><circle cx="50" cy="62" r="25" fill="#8d5524" ${o}/><path d="M28 42q-10-22 10-24q6-12 12-4q6-8 12 4q20 2 10 24z" fill="${CREAM}" ${o}/><rect x="29" y="37" width="42" height="8" fill="${CREAM}" ${o}/><path d="M38 61q5-5 10 0M52 61q5-5 10 0" fill="none" ${o}/><circle cx="36" cy="70" r="4.5" fill="#e4472d" opacity=".55"/><circle cx="64" cy="70" r="4.5" fill="#e4472d" opacity=".55"/><path d="M41 74q9 8 18 0" fill="none" ${o}/><circle cx="25" cy="72" r="3.5" fill="none" stroke="#f0b43a" stroke-width="2.5"/><circle cx="75" cy="72" r="3.5" fill="none" stroke="#f0b43a" stroke-width="2.5"/>`),
+    // Dusty: Racer X. Wraparound shades, a jaw like a cinder block, a scarf that serves no purpose in space.
+    dusty: () => R('#e4472d', `<path d="M56 84q18 4 36-10l-2 12q-16 10-34 8z" fill="#f0b43a" ${o}/><rect x="36" y="76" width="28" height="10" fill="#f0b43a" ${o}/><path d="M31 46q0-22 19-22q19 0 19 22v14q0 18-19 20q-19-2-19-20z" fill="#a0673a" ${o}/><path d="M28 46q-4-28 24-30q20 0 24 16q-10-8-22-6q-14 2-26 20z" fill="${INK}"/><path d="M26 45h48l-3 10h-15l-6-4-6 4h-15z" fill="${INK}"/><path d="M31 48h9M58 48h9" stroke="#a5dccb" stroke-width="2"/><path d="M42 68q9 2 15-4" fill="none" ${o}/>${bowl}`),
+    dusty_bare: () => R('#e4472d', `<path d="M56 84q18 4 36-10l-2 12q-16 10-34 8z" fill="#f0b43a" ${o}/><rect x="36" y="76" width="28" height="10" fill="#f0b43a" ${o}/><path d="M31 46q0-22 19-22q19 0 19 22v14q0 18-19 20q-19-2-19-20z" fill="#a0673a" ${o}/><path d="M28 46q-4-28 24-30q20 0 24 16q-10-8-22-6q-14 2-26 20z" fill="${INK}"/><path d="M36 44l9 2M55 46l9-3" ${o}/><circle cx="41" cy="51" r="3" fill="${INK}"/><path d="M55 51q4-3 8 0" fill="none" ${o}/><path d="M42 66q9 4 16-4" fill="none" ${o}/><rect x="47" y="65" width="5" height="3" fill="#fff"/>${bowl}`),
+    // Governor Pomp: three eyes, one monocle, and a brain so big he needs a taller hat.
+    gov: () => R('#f0b43a', `<path d="M20 100q2-22 30-22q28 0 30 22z" fill="#2d4fae" ${o}/><polygon points="${star(50, 90, 6, 2.5, 5)}" fill="#f0b43a"/><ellipse cx="50" cy="55" rx="26" ry="29" fill="#b48ad6" ${o}/><path d="M33 40q5-6 9 0q5-6 9 0q5-6 9 0q5-6 9 0" fill="none" stroke="#8a5fb0" stroke-width="2"/><rect x="38" y="4" width="24" height="22" fill="${INK}"/><rect x="31" y="24" width="38" height="5" fill="${INK}"/><rect x="38" y="18" width="24" height="4" fill="#e4472d"/>${eye(36, 58)}${eye(50, 54)}${eye(64, 58)}<circle cx="50" cy="54" r="8" fill="none" stroke="${CREAM}" stroke-width="2.5"/><path d="M58 56q8 8 4 20" fill="none" stroke="${CREAM}" stroke-width="1.5"/><path d="M41 73h18" ${o}/>`),
+    // Tow-Truck Terry: an octopus long-hauler. Never hand him anything with your left hand.
+    terry: () => R('#2d4fae', `${tent('M32 68q-14 10-8 26')}${tent('M42 72q-4 14 4 24')}${tent('M58 72q4 14-4 24')}${tent('M68 68q14 10 8 26')}${tent('M28 60q-18-2-20 14')}${tent('M72 58q16-8 20 4')}<rect x="84" y="56" width="12" height="5" rx="2" fill="#9a9a9a" ${o2} transform="rotate(-30 90 58)"/><ellipse cx="50" cy="50" rx="25" ry="23" fill="#ef8a2a" ${o}/><circle cx="36" cy="44" r="3" fill="#c96a1a"/><circle cx="64" cy="42" r="2.5" fill="#c96a1a"/><path d="M24 40q26-30 52 0z" fill="#e4472d" ${o}/><rect x="48" y="35" width="36" height="6" rx="3" fill="#f0b43a" ${o}/><circle cx="41" cy="52" r="4" fill="${INK}"/><circle cx="59" cy="52" r="4" fill="${INK}"/><path d="M44 62q6 5 12 0" fill="none" stroke="${INK}" stroke-width="2.5"/>`),
+    // Customs: Inspector Blink has one eye, and takes it out to look closer.
+    customs: () => R('#e46a9c', `<path d="M20 100q2-24 30-24q28 0 30 24z" fill="#2d4fae" ${o}/><polygon points="${star(40, 90, 5, 2, 5)}" fill="#f0b43a"/><ellipse cx="50" cy="54" rx="23" ry="25" fill="#8cc63f" ${o}/><path d="M26 37q24-22 48 0z" fill="#2d4fae" ${o}/><rect x="24" y="34" width="52" height="7" fill="${INK}"/><rect x="45" y="23" width="10" height="8" fill="#f0b43a"/><circle cx="50" cy="54" r="12" fill="${CREAM}" ${o}/><circle cx="52" cy="55" r="5.5" fill="${INK}"/><circle cx="54" cy="53" r="1.6" fill="${CREAM}"/><path d="M42 71h16" ${o}/><rect x="68" y="60" width="22" height="30" fill="${CREAM}" ${o}/><path d="M72 68h14M72 74h14M72 80h9" stroke="${INK}" stroke-width="2"/>`),
+    // Velvet Vance: blue-skinned lounge crooner. Gold tooth. Velvet everything.
+    vance: () => R('#2d1830', `<path d="M20 100q4-30 30-30q26 0 30 30z" fill="#7a2b5a" ${o}/><path d="M50 72l-9 28M50 72l9 28" stroke="${INK}" stroke-width="2"/><path d="M41 73l9 4l9-4v8l-9-4l-9 4z" fill="#f0b43a" ${o2}/><path d="M31 46l-9-7l2 15z" fill="#4f7fd6" ${o2}/><path d="M69 46l9-7l-2 15z" fill="#4f7fd6" ${o2}/><ellipse cx="50" cy="48" rx="20" ry="22" fill="#4f7fd6" ${o}/><path d="M29 42q4-24 25-22q16 2 16 18q-10-10-24-8q-11 2-17 12z" fill="${INK}"/><path d="M40 49h7M54 49h7" ${o}/><path d="M40 58q10 8 20 0z" fill="${CREAM}" ${o2}/><rect x="51" y="58" width="4" height="4" fill="#f0b43a"/><path d="M74 72l-5 14" stroke="${INK}" stroke-width="3"/><circle cx="76" cy="68" r="5" fill="#9a9a9a" ${o2}/><polygon points="${star(82, 22, 6, 2, 4)}" fill="#f0b43a"/><polygon points="${star(18, 80, 4, 1.5, 4)}" fill="#e46a9c"/>`),
+    // Cousin Earl: rancher, white beard, hat older than the system.
+    earl: () => R('#8cc63f', `<circle cx="50" cy="60" r="22" fill="#6b4226" ${o}/><path d="M30 62q2 22 20 22q18 0 20-22q-6 8-20 8q-14 0-20-8z" fill="#ece6d8" ${o2}/><path d="M44 68q6 4 12 0" fill="none" stroke="${INK}" stroke-width="2"/><path d="M38 52h8M54 52h8" stroke="#ece6d8" stroke-width="3"/><circle cx="43" cy="57" r="3" fill="${INK}"/><circle cx="57" cy="57" r="3" fill="${INK}"/><path d="M32 42q2-18 18-18q16 0 18 18z" fill="#b8935a" ${o}/><ellipse cx="50" cy="42" rx="32" ry="5" fill="#b8935a" ${o}/><line x1="58" y1="74" x2="76" y2="66" stroke="#f0b43a" stroke-width="2.5"/>${bowl}`),
+    // Professor Quill: three cardigans, a pencil in her bun, and glasses for looking at very small far things.
+    quill: () => R('#2d4fae', `<path d="M14 100q2-26 36-26q34 0 36 26z" fill="#e46a9c" ${o}/><path d="M24 100q2-20 26-20q24 0 26 20z" fill="#f0b43a" ${o}/><path d="M33 100q2-13 17-13q15 0 17 13z" fill="#a5dccb" ${o}/><circle cx="50" cy="55" r="22" fill="#c68642" ${o}/><path d="M28 52q0-26 22-26q22 0 22 26q-6-14-22-14q-16 0-22 14z" fill="#e8e4dc" ${o}/><circle cx="50" cy="23" r="9" fill="#e8e4dc" ${o}/><line x1="38" y1="16" x2="63" y2="30" stroke="#f0b43a" stroke-width="3"/><circle cx="42" cy="55" r="7" fill="${CREAM}" fill-opacity=".35" stroke="${INK}" stroke-width="2.5"/><circle cx="58" cy="55" r="7" fill="${CREAM}" fill-opacity=".35" stroke="${INK}" stroke-width="2.5"/><line x1="49" y1="55" x2="51" y2="55" stroke="${INK}" stroke-width="2.5"/><circle cx="42" cy="55" r="2.2" fill="${INK}"/><circle cx="58" cy="55" r="2.2" fill="${INK}"/><path d="M44 67q6 4 12 0" fill="none" stroke="${INK}" stroke-width="2.5"/>`),
+    // Flambé: a fire-salamander chef, three eyes, permanently on fire, permanently fine.
+    flambe: () => R('#e4472d', `<path d="M22 64q-8-22 6-32q0 12 8 14q-2-20 14-30q4 16 10 18q4-10 16-10q-6 14 2 40z" fill="#f0b43a"/><ellipse cx="50" cy="60" rx="25" ry="21" fill="#ef8a2a" ${o}/><circle cx="34" cy="68" r="2.5" fill="#c95a10"/><circle cx="66" cy="70" r="2" fill="#c95a10"/><path d="M34 36q-6-20 16-24q22 4 16 24z" fill="#fff" ${o}/><rect x="33" y="34" width="34" height="7" fill="#fff" ${o}/>${eye(39, 55, 4)}${eye(50, 50, 4)}${eye(61, 55, 4)}<path d="M37 67q6-6 13 0q7-6 13 0q-6 4-13 1q-7 3-13-1z" fill="${INK}"/><path d="M38 80l12 6l12-6" fill="#2d4fae" ${o2}/>`),
+    // The Comet Monks: jellyfish, in robes, saying nothing beautifully.
+    monks: () => R('#13141d', `<path d="M16 100q4-34 34-34q30 0 34 34z" fill="#ef8a2a" ${o}/><path d="M33 58q-2 10 2 18M43 58q2 10-2 20M57 58q-2 10 2 20M67 58q2 10-2 18" stroke="#c9a8ff" stroke-width="3" fill="none"/><path d="M24 58q0-36 26-36q26 0 26 36q-4-4-8 0q-4-4-9 0q-4-4-9 0q-4-4-9 0q-4-4-8 0z" fill="#c9a8ff" fill-opacity=".85" stroke="${CREAM}" stroke-width="3"/><ellipse cx="46" cy="36" rx="11" ry="6" fill="#fff" opacity=".35"/><path d="M39 47q4 3 8 0M53 47q4 3 8 0" fill="none" stroke="${INK}" stroke-width="2.5"/>${[0, 1, 2, 3, 4, 5, 6].map(k => `<circle cx="${34 + k * 5.3}" cy="${80 + Math.sin(k / 6 * Math.PI) * 6}" r="2.2" fill="#f0b43a"/>`).join('')}`),
+    // the regulars
+    lou: () => R('#e4472d', `<path d="M20 100q2-20 30-20q28 0 30 20z" fill="#fff" ${o}/><circle cx="50" cy="60" r="24" fill="#c68642" ${o}/><path d="M28 44l4-18h36l4 18z" fill="#fff" ${o}/><rect x="28" y="40" width="44" height="6" fill="#e4472d" ${o2}/><circle cx="41" cy="57" r="3" fill="${INK}"/><circle cx="59" cy="57" r="3" fill="${INK}"/><path d="M35 68q7-7 15 0q8-7 15 0q-7 5-15 2q-8 3-15-2z" fill="${INK}"/>`),
+    dot: () => R('#2a8c83', `${[30, 42, 58, 70].map(x => `<rect x="${x - 5}" y="20" width="10" height="12" rx="4" fill="#e46a9c" ${o2}/>`).join('')}<circle cx="50" cy="60" r="27" fill="#b48ad6" ${o}/>${[[40, 52], [60, 52], [40, 66], [60, 66]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="${INK}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2" fill="${INK}"/>`).join('')}<path d="M46 52h8M46 66h8" stroke="${INK}" stroke-width="2"/><path d="M42 79q8 5 16 0" fill="none" ${o2}/>`),
+    clerk: () => R('#f0b43a', `<path d="M16 64q-10-16 4-24q4 8 10 8q-2 9-9 16z" fill="#e4472d" ${o}/><path d="M84 64q10-16-4-24q-4 8-10 8q2 9 9 16z" fill="#e4472d" ${o}/><rect x="76" y="68" width="16" height="10" fill="${INK}"/><ellipse cx="50" cy="66" rx="28" ry="20" fill="#e4472d" ${o}/><line x1="42" y1="48" x2="38" y2="30" ${o}/><line x1="58" y1="48" x2="62" y2="30" ${o}/>${eye(38, 27, 5)}${eye(62, 27, 5)}<path d="M28 56h44" stroke="#2a8c83" stroke-width="5"/><path d="M42 74q8 4 16 0" fill="none" ${o2}/><path d="M50 78l-4 12h8z" fill="#2d4fae" ${o2}/>`),
+    ida: () => R('#e46a9c', `<circle cx="50" cy="56" r="28" fill="#8d5524" ${o}/><path d="M24 44q26-30 52 0" fill="${INK}"/><path d="M22 40q28-14 56 0" fill="none" stroke="#e4472d" stroke-width="5"/><circle cx="40" cy="56" r="8" fill="${INK}"/><line x1="22" y1="50" x2="78" y2="54" stroke="${INK}" stroke-width="3"/><circle cx="61" cy="57" r="3.5" fill="${INK}"/><path d="M40 72q10 6 20 0" fill="none" ${o}/><circle cx="78" cy="68" r="4" fill="#f0b43a" ${o}/>`),
+    cow: () => R('#a5dccb', `<path d="M30 40q-10-6-8-16q6 6 12 8M70 40q10-6 8-16q-6 6-12 8" fill="${CREAM}" ${o2}/><ellipse cx="26" cy="50" rx="9" ry="5" fill="${CREAM}" ${o2} transform="rotate(-20 26 50)"/><ellipse cx="74" cy="50" rx="9" ry="5" fill="${CREAM}" ${o2} transform="rotate(20 74 50)"/><ellipse cx="50" cy="56" rx="22" ry="22" fill="${CREAM}" ${o}/><path d="M34 44q8-4 10 6q-8 4-10-6zM60 60q8-2 8 8q-8 2-8-8z" fill="${INK}"/><circle cx="42" cy="54" r="3" fill="${INK}"/><circle cx="58" cy="54" r="3" fill="${INK}"/><ellipse cx="50" cy="70" rx="14" ry="9" fill="#e46a9c" ${o}/><circle cx="45" cy="70" r="2" fill="${INK}"/><circle cx="55" cy="70" r="2" fill="${INK}"/>${bowl}`),
+  };
+})();
+// Passengers get a face of their own, rolled from their name: humans of every shade, and whatever else is out there.
+function paxFace(seed) {
+  let h = 2166136261; for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  const r = n => { h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; h ^= h >>> 13; return (h >>> 0) % n; };
+  const o = `stroke="${INK}" stroke-width="3"`, skins = ['#f6d3b0', '#e0ac7e', '#c68642', '#8d5524', '#5c3a21', '#4f7fd6', '#8cc63f', '#b48ad6', '#9a9a9a', '#ef8a2a'];
+  const bg = ['#f0b43a', '#2a8c83', '#e46a9c', '#2d4fae', '#ef8a2a', '#a5dccb'][r(6)], si = r(skins.length), sk = skins[si], alien = si >= 5;
+  const eyes = alien ? [1, 2, 3][r(3)] : 2, ey = 54, xs = eyes === 1 ? [50] : eyes === 2 ? [41, 59] : [36, 50, 64];
+  let b = `<rect width="100" height="100" fill="${bg}"/><path d="M20 100q2-22 30-22q28 0 30 22z" fill="${['#2d4fae', '#e4472d', '#13141d', '#f6ecd6', '#7a2b5a'][r(5)]}" ${o}/>`;
+  if (alien && r(2)) b += `<path d="M40 36l-8-18M60 36l8-18" ${o}/><circle cx="32" cy="17" r="4" fill="#f0b43a" ${o}/><circle cx="68" cy="17" r="4" fill="#f0b43a" ${o}/>`;
+  b += `<ellipse cx="50" cy="56" rx="${alien ? 22 + r(6) : 22}" ry="${alien ? 20 + r(8) : 23}" fill="${sk}" ${o}/>`;
+  if (!alien) b += [`<path d="M28 52q0-26 22-26q22 0 22 26q-6-14-22-14q-16 0-22 14z" fill="${INK}"/>`, `<circle cx="34" cy="38" r="9" fill="${INK}"/><circle cx="50" cy="32" r="10" fill="${INK}"/><circle cx="66" cy="38" r="9" fill="${INK}"/>`, `<path d="M30 42q20-14 40 0" fill="none" stroke="#e8e4dc" stroke-width="6"/>`, ''][r(4)];
+  b += xs.map(x => `<circle cx="${x}" cy="${ey}" r="${eyes === 1 ? 8 : 4.5}" fill="${CREAM}" stroke="${INK}" stroke-width="2"/><circle cx="${x + 1}" cy="${ey + 1}" r="${eyes === 1 ? 3.5 : 2}" fill="${INK}"/>`).join('');
+  b += [`<path d="M42 68q8 6 16 0" fill="none" ${o}/>`, `<path d="M43 69h14" ${o}/>`, `<circle cx="50" cy="69" r="4" fill="${INK}"/>`][r(3)];
+  b += [`<rect x="34" y="20" width="32" height="14" fill="#e4472d" ${o}/><rect x="28" y="32" width="44" height="5" fill="${INK}"/>`, `<path d="M36 34l6-16h16l6 16z" fill="#e4472d" ${o}/>`, '', ''][r(4)];
+  return `<svg viewBox="0 0 100 100">${b}</svg>`;
+}
+const _portrait0 = portrait;
+portrait = function (k) { if (FACES[k]) return FACES[k](); if (typeof k === 'string' && k.startsWith('pax:')) return paxFace(k.slice(4)); return _portrait0(k); };
+Object.assign(CHAR.gov, { role: 'runs Port Bureaucratica · three eyes, one monocle' });
+Object.assign(CHAR.terry, { role: 'towing · eight arms, no questions' });
+Object.assign(CHAR.customs, { name: 'Inspector Blink', role: 'customs · one eye, removable' });
+Object.assign(CHAR.dusty, { role: '3x Trucker of the Year · never takes off the shades' });
+Object.assign(CHAR.flambe, { role: 'fire-salamander chef' });
+Object.assign(CHAR.monks, { name: 'The Jellyfish Monks', role: 'very calm, very squishy' });
+Object.assign(CHAR.vance, { role: 'crooner, owner of the Lucky Seven' });
 const _itemIcon0 = itemIcon;
 itemIcon = function (k) {
   const S = b => `<svg viewBox="0 0 40 40">${b}</svg>`, o = `stroke="${INK}" stroke-width="2"`;
@@ -3378,9 +3543,16 @@ function drawRaceAndQuests(T) {
 SCENES.race_finish = function (c, t, W, H) {
   c.fillStyle = '#13141d'; c.fillRect(0, 0, W, H);
   for (let i = 0; i < 30; i++) { const x = (i * 53 + t * 40 * (1 + i % 3)) % W, y = (i * 37 + t * 60) % H; c.fillStyle = ['#e4472d', '#f0b43a', '#a5dccb', '#e46a9c'][i % 4]; c.fillRect(x, y, 5, 3); }
-  const blocks = [[220, 70, '1'], [140, 100, '2'], [300, 120, '3']];
+  const blocks = [[220, 120, '1'], [140, 88, '2'], [300, 58, '3']], field = G.raceField || [{ name: 'YOU', me: true }];
+  const hue = n => n === 'Dusty Valentine' ? ['#2a8c83', '#f0b43a'] : [['#9a9a9a', '#e4472d'], ['#e46a9c', '#2d4fae'], ['#ef8a2a', '#13141d'], ['#a5dccb', '#e46a9c']][[...n].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 4];
   blocks.forEach(([x, h, n]) => { c.fillStyle = CREAM; c.strokeStyle = INK; c.lineWidth = 3; c.fillRect(x - 36, 190 - h, 72, h); c.strokeRect(x - 36, 190 - h, 72, h); c.fillStyle = INK; c.font = "700 24px 'Archivo Narrow', sans-serif"; c.fillText(n, x - 6, 190 - h + 30); });
-  tvRocket(c, 220, 105 + Math.sin(t * 3) * 3, 2.6, 'ME', 0, false, -0.3);
+  c.font = "700 10px 'Archivo Narrow', sans-serif"; c.textAlign = 'center';
+  blocks.forEach(([x, h], k) => { const f = field[k]; if (!f) return; const bob = Math.sin(t * 3 + k) * (k ? 1.5 : 3), y = 190 - h - 16 + bob;
+    if (f.me) tvRocket(c, x, y, k ? 2.1 : 2.6, 'ME', 0, false, -0.3); else { const [b, fn] = hue(f.name); tvRocket(c, x, y, k ? 2.1 : 2.6, b, fn, false, -0.3); }
+    c.fillStyle = f.me ? '#f0b43a' : CREAM; c.fillText((f.me ? 'YOU' : f.name.split(' ')[0]).toUpperCase(), x, 190 - h - 36 + bob); });
+  const mi = field.findIndex(f => f.me);
+  if (mi > 2) { tvRocket(c, 400, 176, 1.6, 'ME', 0, false, 0.5 + Math.sin(t) * 0.1); c.fillStyle = '#f0b43a'; c.fillText('YOU', 400, 158); }
+  c.textAlign = 'left';
   c.fillStyle = INK; for (let k = 0; k < 8; k++) for (let j = 0; j < 2; j++) if ((k + j) % 2) c.fillRect(150 + k * 18, 8 + j * 9, 18, 9);
   c.strokeStyle = CREAM; c.strokeRect(150, 8, 144, 18);
 };
@@ -3527,7 +3699,7 @@ function cardHtml(c) { return `<span class="pc ${c.s === '♥' || c.s === '♦' 
 function openCards() {
   const deal = () => Array.from({ length: 3 }, () => ({ v: 1 + rnd(10), s: pick(['♠', '♥', '♦', '♣']) })), sum = h => h.reduce((a, c) => a + c.v, 0);
   const me = deal(), him = deal(), d = sum(me) - sum(him);
-  G.cardsDelta = d > 0 ? 20 : d < 0 ? -20 : 0; relAdd('grin', 1);
+  G.cardsDelta = d > 0 ? 20 : d < 0 ? -20 : 0; if (!G.visit.cardsRel) { G.visit.cardsRel = 1; relAdd('grin', 1); }
   G.greeting = d > 0 ? pick(['You win. Grin stares at the cards, then at you, then at the cards. "Again. Double or nothing. I\'ll bet the eye."', '"WHAT." Grin flips the table. Then he sets it back up, very calmly. "Again."'])
     : d < 0 ? pick(['"Pay up, sucker." Grin rakes in the credits with both hands and, somehow, a foot.', '"Read \'em and weep. Actually, just weep. Reading\'s optional." Grin pockets your money.', '"Ha! You play cards like a toaster plays the violin. Pay up."'])
     : '"A tie? Disgusting. Nobody wins. My second favorite kind of loss."';
@@ -3536,7 +3708,7 @@ function openCards() {
     <p style="font-size:13px">Three cards each. Highest total takes 20 credits.</p>
     <div class="hand"><span class="hl">GRIN</span>${him.map(cardHtml).join('')}<b class="tot">${sum(him)}</b></div>
     <div class="hand"><span class="hl">YOU</span>${me.map(cardHtml).join('')}<b class="tot">${sum(me)}</b></div>
-    <p class="verdict">${G.greeting}</p><button class="btn hot" data-choice="cards">${d > 0 ? 'Take his money' : d < 0 ? 'Pay the cheat' : 'Shake his clammy hand'}</button></div>`;
+    <p class="verdict">${G.greeting}</p><div class="row"><button class="btn hot" data-choice="cards">${d > 0 ? 'Take his money' : d < 0 ? 'Pay the cheat' : 'Shake his clammy hand'}</button>${G.money + G.cardsDelta >= 20 ? '<button class="btn" data-choice="cardsAgain">Deal again<small>"Double or nothing." It is not.</small></button>' : ''}</div></div>`;
   if (window.gsap) {
     gsap.from('.pc', { rotationY: 90, y: -24, opacity: 0, duration: 0.35, stagger: 0.18, ease: 'back.out(1.6)', onStart: sfx.card });
     gsap.from('.tot, .verdict', { opacity: 0, duration: 0.3, delay: 1.3 });
@@ -3600,7 +3772,7 @@ function rlSettle() {
   RL.phase = 'done'; const c = rlColor(RL.hit);
   (RL.won ? sfx.deliver : () => tone(220, 0, 0.35, 'triangle', 0.05, 140))();
   document.getElementById('rlfoot').innerHTML = `<div class="rlres"><span class="pk" style="background:${RL_FILL[c]}">${RL.hit}</span><b>${RL.won ? 'YOU WIN ' + RL.delta + ' CR' : 'THE HOUSE TAKES 20 CR'}</b></div>
-    <p class="verdict">${RL.say}</p><button class="btn hot" data-choice="rlDone">${RL.won ? 'Cash out' : 'Pay the house'}</button>`;
+    <p class="verdict">${RL.say}</p><div class="row"><button class="btn hot" data-choice="rlDone">${RL.won ? 'Cash out' : 'Pay the house'}</button>${G.money + RL.delta >= 20 ? '<button class="btn" data-choice="rlAgain">Spin again<small>another 20 cr</small></button>' : ''}</div>`;
   if (window.gsap) gsap.from('.rlres .pk', { scale: 0.3, rotation: -90, duration: 0.45, ease: 'back.out(2)' });
 }
 function rlDraw(c, now) {
@@ -3721,8 +3893,118 @@ function startSeason(resume) {
   au(); if (SND.ctx && SND.ctx.state === 'suspended') SND.ctx.resume(); sfx.go();
   const s = document.getElementById('splash');
   if (window.gsap) gsap.to(s, { opacity: 0, duration: 0.6, onComplete: () => s.className = 'gone' }); else s.className = 'gone';
-  if (!resume && guideOn()) setTimeout(() => startCoach(false), 900);
+  if (!resume) coldOpen(() => { if (guideOn()) setTimeout(() => startCoach(false), 500); });
 }
+// ============================ COLD OPEN: GNN SETS THE STAKES ============================
+// Last year Dusty won. Again. Now there's a foreclosure notice on Mabel's door, and Velvet Vance holds the note.
+const CO = { on: false, i: 0, t0: 0, raf: 0, done: null, speed0: 1 };
+const CO_SHOTS = [
+  { dur: 5, tick: 'LAST SEASON · DUSTY VALENTINE WINS THIRD STRAIGHT TROPHY ◆ CROWD "MOSTLY FINE WITH IT" ◆ ',
+    cap: 'Last season, at the Galactic Haul-Off, the same trucker won for the third year running.',
+    draw(c, t, W, H) {
+      c.fillStyle = '#13141d'; c.fillRect(0, 0, W, H);
+      for (let i = 0; i < 44; i++) { const x = (i * 71 + t * 30 * (1 + i % 3)) % W, y = (i * 43 + t * 70) % H; c.fillStyle = ['#e4472d', '#f0b43a', '#a5dccb', '#e46a9c'][i % 4]; c.fillRect(x, y, 6, 3); }
+      c.fillStyle = '#f0b43a'; c.font = "400 20px 'Michroma', sans-serif"; c.textAlign = 'center'; c.fillText('THE GALACTIC HAUL-OFF', W / 2, 44); c.font = "700 12px 'Archivo Narrow', sans-serif"; c.fillStyle = CREAM; c.fillText('LAST SEASON', W / 2, 64);
+      [[320, 120, '1'], [210, 86, '2'], [430, 56, '3']].forEach(([x, h, n], k) => {
+        c.fillStyle = CREAM; c.strokeStyle = INK; c.lineWidth = 3; c.fillRect(x - 50, 270 - h, 100, h); c.strokeRect(x - 50, 270 - h, 100, h); c.fillStyle = INK; c.font = "700 28px 'Archivo Narrow', sans-serif"; c.fillText(n, x, 270 - h + 34);
+        const y = 270 - h - 20 + Math.sin(t * 3 + k) * 2;
+        if (k) tvRocket(c, x, y, 2.6, ['#9a9a9a', '#e46a9c'][k - 1], ['#e4472d', '#2d4fae'][k - 1], false, -0.3);
+        else { tvRocket(c, x, y, 3.2, '#2a8c83', '#f0b43a', false, -0.3); c.fillStyle = '#f0b43a'; c.font = "700 13px 'Archivo Narrow', sans-serif"; c.fillText('DUSTY VALENTINE', x, y - 30); }
+      });
+      if (t > 1.2) { const a = Math.min(1, (t - 1.2) * 2); c.globalAlpha = a; c.save(); c.translate(520, 112); c.rotate(0.12); c.fillStyle = '#e4472d'; c.fillRect(-90, -16, 180, 30); c.fillStyle = CREAM; c.font = "700 16px 'Archivo Narrow', sans-serif"; c.fillText('3 IN A ROW', 0, 6); c.restore(); c.globalAlpha = 1; }
+      c.textAlign = 'left';
+    } },
+  { dur: 4.6, tick: 'DUSTY VALENTINE: "I DIDN\'T EVEN TRY THAT HARD" ◆ SHADES STILL ON ◆ ',
+    cap: 'He takes off the shades for the cameras, smirks, and puts them right back on. "Same time next year, losers."',
+    draw(c, t, W, H) {
+      const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#e4472d'); g.addColorStop(1, '#7a2b5a'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.globalAlpha = 0.18; c.fillStyle = '#f0b43a'; for (let i = 0; i < 14; i++) { const a = i * TAU / 14 + t * 0.15; c.beginPath(); c.moveTo(320, 150); c.lineTo(320 + Math.cos(a) * 500, 150 + Math.sin(a) * 500); c.lineTo(320 + Math.cos(a + 0.12) * 500, 150 + Math.sin(a + 0.12) * 500); c.fill(); } c.globalAlpha = 1;
+      const r = 112, cx = 320, cy = 152, k = 2 * r / 100, img = portraitImg('dusty_bare');
+      c.save(); c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.clip(); if (img.complete) c.drawImage(img, cx - r, cy - r, 2 * r, 2 * r);
+      const off = t < 0.9 ? 0 : t < 1.4 ? (t - 0.9) / 0.5 : t < 2.9 ? 1 : t < 3.4 ? 1 - (t - 2.9) / 0.5 : 0, dy = off * 46;   // shades down, smirk, shades up
+      c.save(); c.translate(cx - r, cy - r + dy * k); c.scale(k, k); c.fillStyle = INK; c.beginPath(); c.moveTo(26, 45); c.lineTo(74, 45); c.lineTo(71, 55); c.lineTo(56, 55); c.lineTo(50, 51); c.lineTo(44, 55); c.lineTo(29, 55); c.closePath(); c.fill(); c.strokeStyle = '#a5dccb'; c.lineWidth = 2; c.beginPath(); c.moveTo(31, 48); c.lineTo(40, 48); c.moveTo(58, 48); c.lineTo(67, 48); c.stroke(); c.restore();
+      c.restore(); c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.stroke();
+      if (off > 0.95) { const s = 0.6 + 0.4 * Math.sin(t * 12); c.fillStyle = CREAM; c.beginPath(); for (let j = 0; j < 8; j++) { const a = j * Math.PI / 4, rr = j % 2 ? 4 : 12 * s; c.lineTo(cx + 30 + Math.cos(a) * rr, cy + 34 + Math.sin(a) * rr); } c.fill(); }
+      c.fillStyle = CREAM; c.fillRect(440, 210, 180, 26); c.fillStyle = '#2a8c83'; c.fillRect(440, 236, 180, 18);
+      c.fillStyle = INK; c.font = "700 14px 'Archivo Narrow', sans-serif"; c.fillText('DUSTY VALENTINE', 448, 228); c.fillStyle = CREAM; c.font = "700 10px 'Archivo Narrow', sans-serif"; c.fillText('3x TRUCKER OF THE YEAR', 448, 249);
+    } },
+  { dur: 5, tick: "MEANWHILE · MABEL'S TRUCKSTOP SERVED A FORECLOSURE NOTICE ◆ PIE OF THE DAY: STILL CHERRY ◆ ",
+    cap: "Meanwhile, at Mabel's Truckstop, someone has taped a notice to the door. The diner is behind on its loan.",
+    draw(c, t, W, H) {
+      c.fillStyle = '#13141d'; c.fillRect(0, 0, W, H);
+      for (let i = 0; i < 60; i++) { c.fillStyle = `rgba(246,236,214,${0.2 + (i % 5) * 0.12})`; c.fillRect((i * 97) % W, (i * 53) % 160, 2, 2); }
+      c.fillStyle = '#4a4840'; c.fillRect(0, 262, W, 38);
+      c.strokeStyle = INK; c.lineWidth = 4; c.fillStyle = '#f0b43a'; c.fillRect(150, 120, 340, 142); c.strokeRect(150, 120, 340, 142);
+      c.fillStyle = '#e46a9c'; c.fillRect(140, 104, 360, 22); c.strokeRect(140, 104, 360, 22);
+      const flick = Math.sin(t * 9) > -0.6 ? 1 : 0.35; c.globalAlpha = flick; c.fillStyle = '#e4472d'; c.fillRect(220, 56, 200, 42); c.globalAlpha = 1; c.strokeRect(220, 56, 200, 42);
+      c.fillStyle = flick > 0.5 ? CREAM : '#6f6b5f'; c.font = "400 20px 'Michroma', sans-serif"; c.textAlign = 'center'; c.fillText("MABEL'S", 320, 85);
+      c.fillStyle = '#2d4fae'; c.fillRect(170, 146, 110, 70); c.strokeRect(170, 146, 110, 70); c.fillRect(380, 146, 90, 70); c.strokeRect(380, 146, 90, 70);
+      const img = portraitImg('mabel'); if (img.complete) { c.save(); c.beginPath(); c.rect(172, 148, 106, 66); c.clip(); c.drawImage(img, 192, 150 + Math.sin(t * 1.5) * 2, 66, 66); c.restore(); }
+      c.fillStyle = '#b8935a'; c.fillRect(296, 160, 66, 102); c.strokeRect(296, 160, 66, 102);
+      if (t > 0.7) { const k = Math.max(1, 2.4 - (t - 0.7) * 8); c.save(); c.translate(329, 205); c.rotate(-0.08); c.scale(k, k); c.fillStyle = CREAM; c.fillRect(-28, -30, 56, 60); c.strokeStyle = '#e4472d'; c.lineWidth = 2; c.strokeRect(-28, -30, 56, 60);
+        c.fillStyle = '#e4472d'; c.font = "700 9px 'Archivo Narrow', sans-serif"; c.fillText('FORECLOSURE', 0, -16); c.fillStyle = INK; c.fillRect(-20, -8, 40, 2); c.fillRect(-20, -2, 40, 2); c.fillRect(-20, 4, 30, 2); c.fillStyle = '#7a2b5a'; c.font = "italic 8px Georgia, serif"; c.fillText('V. Vance', 6, 22); c.restore(); }
+      c.textAlign = 'left';
+    } },
+  { dur: 5, tick: 'LUCKY SEVEN OWNER VELVET VANCE "DELIGHTED" TO ACQUIRE DINER ◆ PLANS PARKING LOT ◆ ',
+    cap: '"Who holds the loan? Why, little old me." Unless it\'s paid by season\'s end, Velvet Vance gets Mabel\'s, and he wants a parking lot.',
+    draw(c, t, W, H) {
+      c.fillStyle = '#2d1830'; c.fillRect(0, 0, W, H);
+      for (let i = 0; i < 26; i++) { const on = Math.sin(t * 6 + i) > 0; c.fillStyle = on ? '#f0b43a' : '#7a2b5a'; c.beginPath(); c.arc(20 + i * 24, 16, 4, 0, TAU); c.fill(); c.beginPath(); c.arc(20 + i * 24, H - 16, 4, 0, TAU); c.fill(); }
+      const r = 96, cx = 230, cy = 150, img = portraitImg('vance');
+      c.save(); c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.clip(); if (img.complete) c.drawImage(img, cx - r, cy - r + Math.sin(t * 2) * 3, 2 * r, 2 * r); c.restore();
+      c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.stroke();
+      c.save(); c.translate(440, 150 + Math.sin(t * 2.4) * 6); c.rotate(0.12 + Math.sin(t * 2.4) * 0.06); c.fillStyle = CREAM; c.strokeStyle = INK; c.lineWidth = 3; c.fillRect(-70, -84, 140, 168); c.strokeRect(-70, -84, 140, 168);
+      c.fillStyle = INK; c.textAlign = 'center'; c.font = "700 16px 'Archivo Narrow', sans-serif"; c.fillText('DEED', 0, -54); c.font = "700 11px 'Archivo Narrow', sans-serif"; c.fillText("MABEL'S TRUCKSTOP", 0, -36);
+      for (let j = 0; j < 5; j++) c.fillRect(-50, -18 + j * 12, j === 4 ? 60 : 100, 2);
+      c.fillStyle = '#e4472d'; c.font = "700 11px 'Archivo Narrow', sans-serif"; c.fillText('DUE: END OF SEASON', 0, 60); c.restore(); c.textAlign = 'left';
+    } },
+  { dur: 6, tick: "THIS SEASON'S HAUL-OFF PURSE: 1,000 CR ◆ EXACTLY WHAT MABEL OWES ◆ COINCIDENCE? GNN INVESTIGATES ◆ ", last: true,
+    cap: "This season's Haul-Off purse is 1,000 credits, which is exactly what Mabel owes. Twelve days. Beat Dusty, take the purse, save the diner.",
+    draw(c, t, W, H) {
+      const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2d4fae'); g.addColorStop(1, '#13141d'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.textAlign = 'center'; c.fillStyle = CREAM; c.font = "700 13px 'Archivo Narrow', sans-serif"; c.fillText("THIS SEASON'S HAUL-OFF PURSE", W / 2, 70);
+      const n = Math.min(1000, Math.round(t * 600)); c.fillStyle = '#f0b43a'; c.font = "400 54px 'Michroma', sans-serif"; c.fillText(n.toLocaleString('en-US') + ' CR', W / 2, 136);
+      c.fillStyle = CREAM; c.font = "700 13px 'Archivo Narrow', sans-serif"; c.fillText('BEAT DUSTY · SAVE MABEL\'S', W / 2, 164);
+      const x = -60 + ((t * 170) % (W + 160)); tvRocket(c, x, 228 + Math.sin(t * 4) * 6, 3, 'ME', 0, true, -0.05);
+      c.textAlign = 'left';
+    } },
+];
+function coldOpen(done) {
+  CO.on = true; CO.i = -1; CO.done = done; CO.speed0 = simSpeed; simSpeed = 0;
+  let el = document.getElementById('coldopen'); if (!el) { el = document.createElement('div'); el.id = 'coldopen'; document.body.appendChild(el); }
+  el.innerHTML = `<div class="co-in"><div class="tv co-tv"><canvas id="coc" width="640" height="300"></canvas><div class="tvbug"><i></i>GNN · LIVE</div><div class="tvch">CH 4 · SEASON PREMIERE</div><div class="ticker"><span id="coTick"></span></div></div>
+    <p class="co-cap" id="coCap"></p><div class="co-f"><span class="co-dots" id="coDots"></span><button class="btn" data-co="skip">Skip</button><button class="btn hot" data-co="next" id="coNext">Next →</button></div></div>`;
+  el.className = 'on'; if (window.gsap) gsap.from(el, { opacity: 0, duration: 0.5 });
+  tone(523, 0, 0.14, 'square', 0.04); tone(659, 0.15, 0.14, 'square', 0.04); tone(784, 0.3, 0.32, 'square', 0.04);   // the GNN sting
+  coShot(0); cancelAnimationFrame(CO.raf); CO.raf = requestAnimationFrame(coFrame);
+}
+function coShot(i) {
+  if (i >= CO_SHOTS.length) return coEnd();
+  CO.i = i; CO.t0 = performance.now(); const S = CO_SHOTS[i];
+  document.getElementById('coCap').textContent = S.cap; document.getElementById('coTick').textContent = S.tick.repeat(4);
+  document.getElementById('coNext').innerHTML = S.last ? 'Hit the road →' : 'Next →';
+  document.getElementById('coDots').innerHTML = CO_SHOTS.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
+  if (window.gsap) gsap.from('#coCap', { opacity: 0, y: 6, duration: 0.4 });
+  noise(0, 0.12, 0.05, 1800);   // channel flip
+}
+function coFrame() {
+  if (!CO.on) return; const S = CO_SHOTS[CO.i], cv = document.getElementById('coc'); if (!cv || !S) return;
+  const t = (performance.now() - CO.t0) / 1000, c = cv.getContext('2d');
+  c.save(); S.draw(c, t, cv.width, cv.height); c.restore();
+  c.fillStyle = 'rgba(0,0,0,0.12)'; for (let y = 0; y < cv.height; y += 3) c.fillRect(0, y, cv.width, 1);   // scanlines
+  if (t < 0.15) { c.fillStyle = `rgba(246,236,214,${0.5 - t * 3})`; c.fillRect(0, 0, cv.width, cv.height); }
+  if (t > S.dur && !S.last) coShot(CO.i + 1);
+  CO.raf = requestAnimationFrame(coFrame);
+}
+function coEnd() {
+  if (!CO.on) return; CO.on = false; cancelAnimationFrame(CO.raf); simSpeed = CO.speed0 || 1;
+  story("GNN reports Mabel's Truckstop is facing foreclosure. Velvet Vance holds the loan. The Haul-Off purse would cover it.");
+  const el = document.getElementById('coldopen'), fin = () => { el.className = ''; el.innerHTML = ''; if (CO.done) CO.done(); };
+  if (window.gsap) gsap.to(el, { opacity: 0, duration: 0.4, onComplete: () => { gsap.set(el, { opacity: 1 }); fin(); } }); else fin();
+  try { renderHud(); } catch (e) { }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-co]'); if (!b || !CO.on) return; sfx.click(); if (b.dataset.co === 'skip') coEnd(); else coShot(CO.i + 1); });
+addEventListener('keydown', e => { if (!CO.on) return; if (e.key === 'Escape') coEnd(); else if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') coShot(CO.i + 1); e.preventDefault(); e.stopImmediatePropagation(); }, true);
 
 // Title-screen settings: the guide, sound, and panel theme.
 function drawSplashSettings() {
@@ -3745,7 +4027,7 @@ document.addEventListener('click', e => {
 // Skippable at any point; replay any time from the console's 'how to play' button.
 const COACH_STEPS = [
   { id: 'goal', at: () => document.querySelector('.tb-points'), next: 'Show me the ropes',
-    text: () => `Welcome to the outer orbits, hon. Here's the deal: you've got <b>12 days</b> to out-haul Dusty Valentine and win <b>Trucker of the Year</b>.<p>Your <b>season points</b> are up here. Credits and respect both count. Most points on day 12 takes the trophy.</p>` },
+    text: () => `Welcome to the outer orbits, hon. Here's the deal: you've got <b>12 days</b> to out-haul Dusty Valentine and win <b>Trucker of the Year</b>. That purse is the only way I keep this diner out of Velvet Vance's hands. No pressure.<p>Your <b>season points</b> are up here. Credits and respect both count. Most points on day 12 takes the trophy.</p>` },
   { id: 'job', at: () => coachFold('jobs'), done: () => !!G.cargo,
     text: () => `First, a job. Everything on the board pays <b>credits</b> and has a <b>deadline</b>. Pick one and hit <b>Take it</b>.`, wait: 'take a job to carry on' },
   { id: 'lanes', at: () => coachFold('nav'), done: () => !!G.sel && !G.search, next: 'Got it',
