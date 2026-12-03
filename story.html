@@ -49,7 +49,7 @@ section{padding:12px 18px;border-bottom:2px solid var(--ink)}
 .fill.fuel{background:repeating-linear-gradient(90deg,var(--mustard) 0 8px,var(--orange) 8px 10px)}
 .fill.hull{background:repeating-linear-gradient(90deg,var(--teal) 0 8px,#1f6d66 8px 10px)}
 .fill.hull.low{background:repeating-linear-gradient(90deg,var(--tomato) 0 8px,#b2321e 8px 10px)}
-.pred{font-size:12px;margin-top:6px}.pred b{font-weight:600}
+.pred{font-size:12px;margin-top:6px}.tb-status .pred{font-size:11px;margin-top:5px;padding-top:4px;border-top:1px solid var(--line)}.pred b{font-weight:600}
 h2{font:17px/1.2 'Major Mono Display',monospace;text-transform:lowercase;margin:0}
 h3{font:700 12.5px 'Archivo Narrow',sans-serif;letter-spacing:.16em;margin:14px 0 6px;color:var(--tomato)}
 .cargo{display:flex;gap:10px;align-items:center}
@@ -93,7 +93,7 @@ footer{padding:12px 18px;display:flex;gap:6px;align-items:center;font:600 12px '
 footer .btn{padding:3px 8px;font-size:12.5px}footer .btn.on{background:var(--ink);color:var(--cream)}
 footer .sp{flex:1}
 /* modal card = matchbox label */
-#modal{position:fixed;left:0;top:0;bottom:0;right:var(--P);display:flex;align-items:center;justify-content:center;background:#13141dcc}
+#modal{position:fixed;left:0;top:0;bottom:0;right:var(--P);z-index:35;display:flex;align-items:center;justify-content:center;background:#13141dcc}
 #modal.full{right:0}
 #modal.hidden{display:none}
 .card{width:min(470px,92%);max-height:92vh;overflow-y:auto;background:var(--paper);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--tomato)}
@@ -173,7 +173,7 @@ footer .sp{flex:1}
 .pc i{font-style:normal;font-size:16px}.pc.red{color:var(--tomato)}
 .hand .tot{margin-left:10px;font:500 20px 'IBM Plex Mono',monospace}
 .verdict{font-style:italic}
-.rlwrap{display:flex;justify-content:center;margin:6px 0 4px}#rlc{width:300px;height:300px;display:block}
+.rlwrap{display:flex;justify-content:center;margin:6px 0 4px}#rlc{width:min(300px,38vh);height:min(300px,38vh);display:block}
 .rlbets{display:flex;gap:8px;flex-wrap:wrap}.rlbets .btn{flex:1;min-width:120px}
 .rlbets .btn.r{background:var(--tomato);color:#f6ecd6}.rlbets .btn.k{background:#1d1b22;color:#f6ecd6}.rlbets .btn.z{background:#2f7d4a;color:#f6ecd6}
 .rlres{display:flex;align-items:center;gap:10px;margin:8px 0}.rlres .pk{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:2px solid var(--ink);border-radius:50%;font:700 22px 'Archivo Narrow',sans-serif;color:#f6ecd6;box-shadow:2px 2px 0 var(--shd)}
@@ -207,10 +207,24 @@ footer .sp{flex:1}
 .hicons i svg{width:100%;height:100%}.hicons i.empty{background:transparent;border-style:dashed;opacity:.5}
 .btn.unknown{border-style:dashed;background:#e9f6f1}.tag.far{color:#5f8f2a}
 .heistcard{border:2px solid var(--ink);background:#2d1830;color:var(--cream);padding:9px 11px;margin:12px 0 4px;box-shadow:3px 3px 0 var(--pink)}.heistcard h2{color:var(--pink)}.heistcard .kicker{color:var(--mustard)}.heistcard p{font-size:12.5px;margin:5px 0}.heistcard .dim{color:#c9b8c9}.heistcard .btn{margin-top:8px}.crewrow{display:flex;gap:8px;align-items:center;margin-top:4px}.crewrow .mini{width:30px;height:30px;border:2px solid var(--cream);border-radius:50%;overflow:hidden;display:inline-block}.crewrow .mini svg{width:100%;height:100%;display:block}
-.racecard,.favour{border:2px solid var(--ink);background:var(--cream);padding:8px 10px;margin:12px 0 4px;box-shadow:3px 3px 0 var(--tomato)}
+.racecard,.favor{border:2px solid var(--ink);background:var(--cream);padding:8px 10px;margin:12px 0 4px;box-shadow:3px 3px 0 var(--tomato)}
 .racecard.quiet{box-shadow:none;background:transparent;border-style:dashed;font-size:12px}
-.racecard h2{margin:2px 0 4px}.racecard .route{font:700 13px 'Archivo Narrow',sans-serif;margin:4px 0}.racecard .btn,.favour .btn{margin-top:8px}
-.favour{box-shadow:3px 3px 0 var(--teal)}.favour p{font-size:12.5px;margin:4px 0}
+.racecard h2{margin:2px 0 4px}.racecard .route{font:700 13px 'Archivo Narrow',sans-serif;margin:4px 0}.racecard .btn,.favor .btn{margin-top:8px}
+.favor{box-shadow:3px 3px 0 var(--teal)}
+.unloadcard{border:3px solid var(--ink);background:var(--mustard);color:#1d1b22;padding:8px 10px;margin:12px 0 4px;box-shadow:4px 4px 0 var(--tomato);animation:ulPulse 1.8s ease-in-out infinite}
+@keyframes ulPulse{0%,100%{box-shadow:4px 4px 0 var(--tomato)}50%{box-shadow:7px 7px 0 var(--tomato)}}
+.unloadcard .ul-row{display:flex;gap:10px;align-items:center;justify-content:space-between}.unloadcard .dim{color:#1d1b22b3}.unloadcard .neg{color:#9e2a17}
+.favor.handin .btn{margin-top:6px}
+.slip{position:relative;box-sizing:border-box;width:min(400px,80vw);background:#f3ead2;color:#1d1b22;border:2px dashed #1d1b2266;padding:14px 18px 14px;font:13px 'IBM Plex Mono',monospace}
+.slip-h{display:flex;justify-content:space-between;font:700 15px 'Archivo Narrow',sans-serif;letter-spacing:.14em;border-bottom:3px double #1d1b22;padding-bottom:6px}
+.slip-to{font:600 11px 'Archivo Narrow',sans-serif;letter-spacing:.16em;margin:6px 0 4px;color:#1d1b22aa}
+.slip table{width:100%;border-collapse:collapse;margin:4px 0 8px}.slip td{border-bottom:1px solid #1d1b2233;padding:6px 4px;vertical-align:top;font-size:12px}
+.slip td small{display:block;font-size:11px;color:#1d1b2299}.slip td small.neg{color:#b33a22;font-weight:700}.slip td.amt{text-align:right;font-weight:700;white-space:nowrap}
+.slip-sig{position:relative;margin:10px 0 2px;border-bottom:1.5px solid #1d1b22;height:46px}.slip-sig svg{position:absolute;left:8px;bottom:2px;width:240px;height:46px}
+.slip-sig path{fill:none;stroke:#2d4fae;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.slip-sig span{position:absolute;right:0;bottom:-16px;font:600 9.5px 'Archivo Narrow',sans-serif;letter-spacing:.14em;color:#1d1b2299}
+.slip .stamp{position:absolute;right:22px;top:58px;opacity:0;pointer-events:none;font:700 30px/1 'Archivo Narrow',sans-serif;letter-spacing:.12em;padding:6px 12px 4px;border:4px solid currentColor;border-radius:4px;transform:rotate(-9deg);mix-blend-mode:multiply}
+.slip .stamp.ok{color:#2a8c83}.slip .stamp.bad{color:#c4432e}
+.slip-f{display:flex;gap:12px;align-items:center;margin-top:24px;min-height:38px}.slip-f .dim{font-size:11px;color:#1d1b2299}.slip-f .paid{flex:1;font:700 20px 'Archivo Narrow',sans-serif}.favor p{font-size:12.5px;margin:4px 0}
 .quest{border:2px solid var(--ink);background:var(--cream);padding:7px 10px;margin:8px 0}.quest p{font-size:12.5px;margin:4px 0}.quest.done{opacity:.6}.quest.failed{opacity:.5;text-decoration:line-through}
 .st-race{background:var(--mustard);background-image:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 12px)}
 .podium{display:grid;gap:4px;font-size:14px}.podium span{display:flex;gap:8px;border-bottom:1px dashed var(--line);padding:2px 0}.podium span.me{font-weight:700;color:var(--tomato)}.podium i{margin-left:auto;font-style:normal;font-family:'IBM Plex Mono',monospace}
@@ -286,7 +300,7 @@ footer .sp{flex:1}
 .wb.ac{width:340px;max-width:340px}
 .wb .nm2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.wb .ln{margin-top:2px}.wb .moodl{font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:0;color:var(--dim);text-transform:none}
 .wb .acts{border-top:2px dashed var(--line);margin-top:9px;padding-top:4px}.wb .acts .svc{gap:7px;margin-top:6px}.wb .acts .btn{font-size:13px}
-.wb .acts .heistcard,.wb .acts .racecard,.wb .acts .favour{margin:9px 0 3px}.wb .acts h2{font-size:15px}
+.wb .acts .heistcard,.wb .acts .racecard,.wb .acts .favor{margin:9px 0 3px}.wb .acts h2{font-size:15px}
 .av.sm{position:relative}.av.sm .dot{width:7px;height:7px;right:-1px;top:-1px}
 .note.talk{background:var(--cream);border:2px dashed var(--ink);padding:6px 9px;margin:12px 0 0}
 /* bubble: a row of portrait tabs, always in the same order */
@@ -302,7 +316,7 @@ footer .sp{flex:1}
 #dlg{position:fixed;left:0;top:0;bottom:0;right:var(--P);z-index:60;display:none;align-items:center;justify-content:center;background:#13141daa}
 #dlg.on{display:flex}
 .dlg-in{position:relative;width:min(440px,92%);max-height:84vh;overflow-y:auto;background:var(--paper);border:3px solid var(--ink);box-shadow:9px 9px 0 var(--tomato);padding:10px 16px 16px}
-.dlg-in .favour,.dlg-in .racecard,.dlg-in .heistcard{margin:8px 0}
+.dlg-in .favor,.dlg-in .racecard,.dlg-in .heistcard{margin:8px 0}
 .dlg-x{position:absolute;right:8px;top:6px;width:26px;height:26px;border:2px solid var(--ink);background:var(--cream);font:700 16px/1 'IBM Plex Mono',monospace;cursor:pointer;z-index:2}.dlg-x:hover{background:var(--mustard)}
 /* playtest mode */
 #dev{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:90;width:330px;max-height:86vh;overflow-y:auto;display:none;background:var(--ink);color:var(--cream);border:2px solid var(--mint);box-shadow:5px 5px 0 var(--tomato);padding:10px 12px 12px;font-size:12px}
@@ -337,6 +351,7 @@ footer .sp{flex:1}
 #splash .tog{min-width:58px;padding:4px 8px;font:700 12px 'Archivo Narrow',sans-serif;letter-spacing:.08em;border:2px solid var(--ink);background:var(--cream);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--shd)}#splash .tog.on{background:var(--ink);color:var(--cream)}
 #splash .tag2{font-size:15px;line-height:1.6;margin-bottom:24px}#splash .tag2.small{font-size:12px;opacity:.7;margin:18px 0 0}
 #splash .go{font:700 24px/1 'Archivo Narrow',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:16px 30px 14px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--mustard);display:inline-flex;flex-direction:column;align-items:center;gap:6px;transition:transform .12s,box-shadow .12s;animation:goPulse 2.4s ease-in-out 1.6s infinite}
+#splash .newrun{display:block;margin:14px auto 0;font:600 13px 'Archivo Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:7px 16px;background:transparent;color:var(--cream);border:2px solid #f6ecd666;box-shadow:none}#splash .newrun:hover{border-color:var(--cream);background:#f6ecd614}
 #splash .go small{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:none;opacity:.85}
 #splash .go:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:9px 9px 0 var(--mustard);animation:none}
 #splash .go:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--mustard)}
@@ -359,7 +374,8 @@ html.dark .lt.ach .sq,html.dark .lrow.ach .sq{color:var(--mustard)}
   <div class="kick">A TRUCKING SEASON IN THE OUTER ORBITS</div>
   <div class="ttl"></div>
   <div class="tag2">Haul cargo, make friends, make enemies, and win a trophy that is mostly decorative.</div>
-  <button class="btn hot go" onclick="openRigEditor('start')">Fire up the rig →</button>
+  <div id="contWrap"></div>
+  <button class="btn hot go" id="newRun" onclick="openRigEditor('start')">Fire up the rig →</button>
   <div class="tag2 small">Sound on. Space launches. Scroll zooms. Drag pans.</div>
   <button class="sset-b" data-sset="toggle">⚙ Settings</button>
   <div class="sset" id="sset"></div>
@@ -521,6 +537,7 @@ const CHAR = {
   customs: { name: 'Customs', role: '', color: '#2d4fae' },
   pirates: { name: 'Little green pirates', role: '', color: '#a5dccb' },
   debris: { name: 'Space junk', role: '', color: '#e46a9c' },
+  cargo: { name: 'Your cargo', role: 'two jobs, one rig', color: '#ef8a2a' },
 };
 const INK = '#1d1b22', CREAM = '#f6ecd6';
 function star(cx, cy, ro, ri, n, rot = 0) { let p = []; for (let i = 0; i < n * 2; i++) { const a = rot + i * Math.PI / n, r = i % 2 ? ri : ro; p.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1)); } return p.join(' '); }
@@ -547,6 +564,7 @@ function portrait(k) {
     case 'sprocket': return R(INK, `<line x1="50" y1="12" x2="50" y2="26" stroke="#a5dccb" stroke-width="3"/><circle cx="50" cy="11" r="4" fill="#e4472d"/><rect x="24" y="26" width="52" height="50" rx="4" fill="#9a9a9a" stroke="${CREAM}" stroke-width="3"/><circle cx="38" cy="46" r="7" fill="#a5dccb"/><circle cx="62" cy="46" r="7" fill="#a5dccb"/><rect x="34" y="62" width="32" height="6" fill="${INK}"/>`);
     case 'ida': return R('#e46a9c', `<circle cx="50" cy="56" r="28" fill="#ef8a2a" ${o}/><path d="M24 44q26-30 52 0" fill="${INK}"/><circle cx="40" cy="56" r="8" fill="#2d4fae" ${o}/><line x1="22" y1="50" x2="78" y2="54" stroke="${INK}" stroke-width="3"/><circle cx="61" cy="57" r="3.5" fill="${INK}"/><path d="M40 72q10 6 20 0" fill="none" ${o}/><circle cx="78" cy="68" r="4" fill="#f0b43a" ${o}/>`);
   }
+  if (k === 'cargo') return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#ef8a2a"/><g transform="rotate(-8 50 60)"><rect x="22" y="52" width="56" height="34" fill="#b8935a" stroke="${INK}" stroke-width="3"/><path d="M22 52l56 34M78 52l-56 34" stroke="${INK}" stroke-width="2"/></g><g transform="rotate(14 50 30)"><rect x="28" y="14" width="44" height="30" fill="#d9b47a" stroke="${INK}" stroke-width="3"/><path d="M28 29h44" stroke="${INK}" stroke-width="2"/></g><path d="M14 40l-6-6M86 40l6-6M12 52h-8M88 52h8" stroke="${INK}" stroke-width="3"/></svg>`;
   return PORT2[k] ? PORT2[k]() : '';
 }
 function badgeSvg(c) { return `<svg viewBox="0 0 40 40"><polygon points="${star(20, 20, 19, 12, 12)}" fill="${c}" stroke="${INK}" stroke-width="2"/><circle cx="20" cy="20" r="7" fill="${CREAM}" stroke="${INK}" stroke-width="2"/></svg>`; }
@@ -621,9 +639,9 @@ Object.assign(CHAR, {
   monks: { name: 'The Comet Monks', role: 'very calm', color: '#f6ecd6' },
 });
 const POIS = {
-  8: { reward: 40, cargo: ['Loaded Dice (Very)', 'Crates of Poker Chips', 'Velvet Rope, 40 Metres'],
+  8: { reward: 40, cargo: ['Loaded Dice (Very)', 'Crates of Poker Chips', 'Velvet Rope, 40 Meters'],
     discover: 'A casino shaped like a giant slot machine, orbiting with its lights on full and its morals off. A man in a velvet suit croons over the docking bay speakers: "Welcome to the Lucky Seven, friend. Leave your luck at the door. We\'ll keep it safe."',
-    lines: ['"The house always wins. I am the house. Do the maths."', '"Lovely rig. Shame if it ended up as collateral."', '"I never forget a face. I do occasionally sell one."', '"Try the roulette. It is rigged, but warmly."'] },
+    lines: ['"The house always wins. I am the house. Do the math."', '"Lovely rig. Shame if it ended up as collateral."', '"I never forget a face. I do occasionally sell one."', '"Try the roulette. It is rigged, but warmly."'] },
   3: { reward: 30, cargo: ['Telescope Lenses', 'A Very Old Star Chart', 'Crate of Tea for Professor Quill'],
     discover: 'A tiny moon of Old Heavy, and on it a dome full of telescopes. A woman in three cardigans waves you in. "A visitor! Nobody visits. Come look at the stars. They are mostly fine."',
     lines: ['"The stars say you will have a medium day. They are rarely wrong about medium."', '"Old Heavy wobbles a little every Tuesday. I have written forty papers about it. Nobody reads them."', '"Tea? It is mostly moon dust. You get used to it."', '"I named a comet after my cat. The comet does not know."'] },
@@ -717,11 +735,11 @@ function finishRace() {
 }
 function raceDNF(why) { if (!G.race) return; story(`Did not finish ${G.race.def.name}: ${why}.`); toast(`Race over: ${why}.`); G.race = null; }
 
-// ============================ MISSIONS (favours) ============================
+// ============================ MISSIONS (favors) ============================
 const countItem = id => G.hold.filter(i => i.id === id).length;
 const MISSIONS = [
   { id: 'cream', giver: 0, title: 'The Great Cream Shortage', brief: "Mabel's out of cream, and the cherry pie isn't the same without it. Bring her two crates of Space Cream from Earl's ranch.", hint: "Earl's Space Ranch orbits Little Pickle, the green planet out past the Junkyard.",
-    targets: () => [6, 0], ready: () => countItem('cream') >= 2, turnIn: 0, take: ['cream', 'cream'], reward: { money: 120, respect: 1, rel: { mabel: 2 } }, thanks: '"Two whole crates! Hon, the pie is saved. Drinks are on me. Coffee. Coffee is on me."' },
+    targets: () => [6, 0], ready: m => given(m, 'cream') + countItem('cream') >= 2, turnIn: 0, take: ['cream', 'cream'], reward: { money: 120, respect: 1, rel: { mabel: 2 } }, thanks: '"Two whole crates! Hon, the pie is saved. Drinks are on me. Coffee. Coffee is on me."' },
   { id: 'hat', giver: 1, title: 'The Hat Inquiry', brief: "The Governor's other hat has been missing all season. Find it. Return it. Discreetly. Very discreetly.", hint: 'Hats drift. Try salvage pods, auctions, or digging through the Wreck of the Valiant.',
     targets: () => [5, 1], ready: () => hasItem('hat'), turnIn: 1, take: ['hat'], reward: { money: 100, rel: { gov: 2 } }, thanks: '"My hat. MY HAT. You have done the Port a great service. I shall wear both at once."' },
   { id: 'bet', giver: 2, title: "Grin's Bet", brief: 'Grin bet Dusty you could get from here to Comet Camp in under 30 seconds. "Don\'t make me a liar. Well. Don\'t make me a loser."', hint: 'Comet Camp orbits far out, the wrong way round. Take the fastest line.',
@@ -745,24 +763,48 @@ function missionOffer(i) {
 }
 function acceptMission(M) {
   const m = (G.missions[M.id] = { status: 'active', since: G.T }); if (M.start) M.start(m);
-  story(`Took on a favour for ${CHAR[STN[M.giver].who].name}: ${M.title}.`);
-  toast(`New favour: ${M.title}. See the QUESTS tab.`);
+  story(`Took on a favor for ${CHAR[STN[M.giver].who].name}: ${M.title}.`);
+  toast(`New favor: ${M.title}. See the QUESTS tab.`);
 }
+const given = (m, k) => (m.given && m.given[k]) || 0;
+function stillOwed(M, m) {   // what's left of the asking, after anything already handed over
+  const left = {}; for (const k of M.take || []) left[k] = (left[k] || 0) + 1;
+  for (const k in left) left[k] = Math.max(0, left[k] - given(m, k)); return left;
+}
+function finishMission(M, m) {
+  const left = stillOwed(M, m); for (const k in left) for (let n = 0; n < left[k]; n++) takeItem(k);
+  const r = M.reward; G.money += r.money || 0; G.respect += r.respect || 0; if (r.rel) for (const k in r.rel) relAdd(k, r.rel[k]); if (r.item) addItem(r.item);
+  if (M.after) M.after();
+  m.status = 'done';
+  story(`Favor done: ${M.title}. ${CHAR[STN[M.giver].who].name} won't forget it.`);
+}
+function handInCards(i) {   // a favor that asks for several of something: hand over what you've got now, the rest later
+  return activeMissions().filter(M => M.turnIn === i && !M.timed && (M.take || []).length > 1).map(M => {
+    const m = G.missions[M.id], left = stillOwed(M, m), k = Object.keys(left).find(x => left[x] > 0 && countItem(x) > 0); if (!k) return '';
+    const total = M.take.filter(x => x === k).length, n = Math.min(left[k], countItem(k));
+    return `<div class="favor handin"><div class="kicker">A FAVOR · ${CHAR[STN[M.giver].who].name.toUpperCase()}</div><b>${M.title}</b><div class="dim">${given(m, k)} of ${total} ${ITEMS[k].name} handed over so far</div>
+      <button class="btn hot" data-handin="${M.id}" ${!docked() ? 'disabled' : ''}>Hand over ${n} ${ITEMS[k].name}<small>${n >= left[k] ? 'that settles it' : `${left[k] - n} more after this`}</small></button></div>`;
+  }).join('');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-handin]'); if (!b || b.disabled) return;
+  const M = MISSIONS.find(x => x.id === b.dataset.handin), m = M && G.missions[M.id]; if (!m || m.status !== 'active') return;
+  const left = stillOwed(M, m), k = Object.keys(left).find(x => left[x] > 0 && countItem(x) > 0); if (!k) return;
+  const n = Math.min(left[k], countItem(k)); m.given = m.given || {};
+  for (let j = 0; j < n; j++) takeItem(k); m.given[k] = given(m, k) + n;
+  if (M.ready(m)) { finishMission(M, m); setTimeout(sfx.deliver, 150); toast(`Favor complete: ${M.title}!`); G.greeting = M.thanks; }
+  else { sfx.chaching(); toast(`Handed over ${n} ${ITEMS[k].name}. ${CHAR[STN[M.giver].who].name} is keeping count.`); }
+  renderPanel();
+});
 function missionsArrive(i) {   // progress, completion and failure checks, every time you dock
   const done = [];
   for (const M of activeMissions()) {
     const m = G.missions[M.id];
-    if (M.timed && m.by != null && G.T > m.by && !m.ok) { m.status = 'failed'; story(`Missed the clock on "${M.title}".`); toast(`Favour failed: ${M.title}. Too slow.`); continue; }
+    if (M.timed && m.by != null && G.T > m.by && !m.ok) { m.status = 'failed'; story(`Missed the clock on "${M.title}".`); toast(`Favor failed: ${M.title}. Too slow.`); continue; }
     if (M.arrive) M.arrive(m, i);
-    if (i === M.turnIn && M.ready(m)) {
-      (M.take || []).forEach(takeItem);
-      const r = M.reward; G.money += r.money || 0; G.respect += r.respect || 0; if (r.rel) for (const k in r.rel) relAdd(k, r.rel[k]); if (r.item) addItem(r.item);
-      if (M.after) M.after();
-      m.status = 'done'; done.push(M);
-      story(`Favour done: ${M.title}. ${CHAR[STN[M.giver].who].name} won't forget it.`);
-    }
+    if (i === M.turnIn && M.ready(m)) { finishMission(M, m); done.push(M); }
   }
-  if (done.length) { setTimeout(sfx.deliver, 250); toast(`Favour complete: ${done.map(M => M.title).join(', ')}!`); return done[done.length - 1]; }
+  if (done.length) { setTimeout(sfx.deliver, 250); toast(`Favor complete: ${done.map(M => M.title).join(', ')}!`); return done[done.length - 1]; }
   return null;
 }
 function questTargets() { const t = {}; for (const M of activeMissions()) for (const x of M.targets(G.missions[M.id])) t[x] = M.title; const H = G.heist; if (H && H.stage === 'recruit') { t[CASINO] = 'The Big Score'; for (const c of CREW) if (!H.crew[c.role] && c.req()) t[c.at] = 'The Big Score'; } if (H && H.stage === 'getaway') t[2] = 'Getaway'; return t; }
@@ -850,7 +892,7 @@ function arriveAt(i, opt = {}) {
 function completeArrival(i, opt = {}) {
   G.mode = 'docked'; G.pendingArrival = null;
   const msgs = [];
-  if (!opt.quiet && G.cargo && G.cargo.to === i) msgs.push(deliver());
+  if (!opt.quiet && G.cargo && G.cargo.to === i) { G.unload = { t: G.T }; setTimeout(sfx.beep, 450); }   // waits for you to sign for it (see openReceipt)
   const px = G.passenger;
   if (!opt.quiet && px && px.to === i) {
     G.passenger = null;
@@ -861,11 +903,11 @@ function completeArrival(i, opt = {}) {
   if (!opt.quiet && px && px.to === i && Math.random() < 0.3) { const it = addItem(pick(['dice', 'photo', 'egg', 'bottle'])); if (it) msgs.push(`They left behind: ${it.name}.`); }
   if (!opt.quiet && G.flags.loveLetter && i === 2) { G.flags.loveLetter = 0; G.flags.loveDone = 1; G.money += 30; G.respect += 1; story("Delivered Gizmo's love letter to Sprocket. Sprocket beeped for eleven straight minutes. There will be a wedding."); msgs.push('Sprocket read the letter and beeped for eleven minutes. +30 cr.'); }
   if (!opt.quiet && G.heist && G.heist.stage === 'getaway' && i === 2) finishHeist(G.T <= G.heist.by);
-  const raced = raceArrive(i), favour = missionsArrive(i);
-  G.offers = makeOffers(i); G.greeting = favour && favour.turnIn === i ? favour.thanks : greet(i);
+  const raced = raceArrive(i), favor = missionsArrive(i);
+  G.offers = makeOffers(i); G.greeting = favor && favor.turnIn === i ? favor.thanks : greet(i);
   if (msgs.length) toast(msgs.join(' '));
   renderPanel();
-  if (G.T >= seasonEnd()) { endSeason(); return; }
+  if (G.T >= seasonEnd()) { if (G.unload) deliver(G.unload.t); endSeason(); return; }
   if (!opt.quiet && isPoi(i) && !G.found[i]) { discover(i); renderPanel(); return; }
   if (!opt.quiet && !raced) navSay('arrive', true);
   if (!opt.quiet && !COACH.on && !isPoi(i) && !raced && !G.race && Math.random() < 0.4) { const ev = dockEvent(i); if (ev) setTimeout(() => { if (G.mode === 'docked' && G.at === i) openEncounter(ev); }, 900); }
@@ -927,9 +969,67 @@ function fuelShown() {   // the gauge drains over the trip instead of all at onc
   const d = G.drain; if (!d) return G.fuel;
   const u = clamp((G.T - d.t0) / d.dur, 0, 1); return Math.max(G.fuel, d.from + (d.to - d.from) * u);
 }
-function deliver() {
-  const c = G.cargo, onTime = G.T <= c.due, who = STN[c.to].who;
-  G.cargo = null; G.deliveries++;
+// Doubling up: a second job bound for the same dock can ride along. The rig is overloaded, though:
+// you're a bigger target out there, and the load can shift mid-flight (see ENC.load_shift).
+const canStack = o => !!G.cargo && !G.cargo.double && !o.taken && o.to === G.cargo.to;
+const overloaded = () => !!(G.cargo && G.cargo.double);
+// ---- Unloading: cargo doesn't hop off by itself. Sign the slip, get the stamp, get paid. ----
+const unloadPending = () => !!(G.unload && G.cargo && G.cargo.to === G.at && G.mode === 'docked');
+function flashUnload() { const el = document.querySelector('.unloadcard'); if (el && window.gsap) gsap.fromTo(el, { x: -6 }, { x: 0, duration: 0.4, ease: 'elastic.out(1,0.3)' }); }
+function unloadCard() {
+  if (!unloadPending()) return '';
+  const c = G.cargo, rows = [c].concat(c.double ? [c.double] : []), t = G.unload.t, pay = rows.reduce((a, r) => a + r.pay, 0), late = rows.some(r => t > r.due);
+  return `<div class="unloadcard"><div class="kicker">CARGO FOR THIS DOCK</div><div class="ul-row"><div><b>${rows.map(r => r.name).join('</b> + <b>')}</b><div class="dim">${pay} cr on signature · ${c.dinged ? '<b class="neg">dented</b>' : late ? '<b class="neg">late</b>' : 'on time'}</div></div>
+    <button class="btn hot" data-unload="open">Unload →</button></div></div>`;
+}
+function openReceipt() {
+  if (!unloadPending()) return;
+  const c = G.cargo, t = G.unload.t, rows = [c].concat(c.double ? [c.double] : []), who = CHAR[STN[c.to].who];
+  const fmt = x => `day ${Math.min(CONFIG.seasonDays, Math.floor(x / CONFIG.dayLength) + 1)} · ${Math.round(x % CONFIG.dayLength)}s`;
+  const verdict = c.dinged ? ['DENTED', 'bad'] : rows.every(r => t <= r.due) ? ['DELIVERED', 'ok'] : rows.some(r => t <= r.due) ? ['PART LATE', 'bad'] : ['LATE', 'bad'];
+  G.slip = { verdict };
+  openDlgHtml(`<div class="slip"><div class="slip-h"><span>BILL OF LADING</span><span>No. ${4100 + G.deliveries * 7 + rnd(7)}</span></div>
+    <div class="slip-to">${STN[c.to].name.toUpperCase()} · RECEIVING</div>
+    <table>${rows.map(r => `<tr><td><b>${r.name}</b><small>from ${r.from >= 0 ? STN[r.from].short : 'parts unknown'}</small></td><td>due ${fmt(r.due)}<small class="${t > r.due ? 'neg' : ''}">in ${fmt(t)}</small></td><td class="amt">${r.pay} cr</td></tr>`).join('')}</table>
+    <div class="slip-sig"><svg viewBox="0 0 240 46"><path id="scrawl" d="M6 30 C 20 6, 30 6, 28 26 S 40 40, 52 18 C 58 8, 66 34, 74 22 C 82 10, 88 30, 98 24 C 110 16, 112 36, 124 20 L 132 30 C 140 12, 150 12, 156 26 C 162 38, 176 8, 186 22 C 196 34, 210 18, 234 20"/></svg><span>RECEIVED BY ${who.name.toUpperCase()}</span></div>
+    <div class="stamp ${verdict[1]}">${verdict[0]}</div>
+    <div class="slip-f" id="slipF"><button class="btn hot" data-unload="sign">Sign for it</button><span class="dim">They won't read it. Nobody ever reads it.</span></div></div>`);
+  const path = document.getElementById('scrawl'), L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
+}
+function signReceipt() {
+  if (!unloadPending() || !G.slip || G.slip.signed) return; G.slip.signed = 1;
+  const m0 = G.money, r0 = G.respect, path = document.getElementById('scrawl'), stamp = document.querySelector('#dlg .stamp'), slip = document.querySelector('#dlg .slip');
+  const msg = deliver(G.unload ? G.unload.t : G.T), dm = G.money - m0, dr = G.respect - r0;
+  document.getElementById('slipF').innerHTML = '';
+  const land = () => {
+    noise(0, 0.08, 0.2, 260); tone(90, 0, 0.12, 'sine', 0.12, 40);   // the stamp hits the desk
+    if (window.gsap) gsap.fromTo(slip, { x: -5, y: 3 }, { x: 0, y: 0, duration: 0.35, ease: 'elastic.out(1,0.3)' });
+    document.getElementById('slipF').innerHTML = `<div class="paid"><b>${dm >= 0 ? '+' : ''}${dm} cr</b>${dr ? ` · ${dr > 0 ? '+' : ''}${dr} respect` : ''}</div><button class="btn" data-unload="done">Done</button>`;
+    if (dm > 0) setTimeout(sfx.chaching, 120);
+    renderPanel(); toast(msg);
+  };
+  tone(500, 0, 0.05, 'triangle', 0.02); noise(0, 0.45, 0.03, 3000);   // pen scratch
+  if (window.gsap) {
+    gsap.to(path, { strokeDashoffset: 0, duration: 0.55, ease: 'power1.inOut' });
+    gsap.fromTo(stamp, { opacity: 0, scale: 2.8, rotation: -24 }, { opacity: 1, scale: 1, rotation: -9, duration: 0.2, delay: 0.62, ease: 'power4.in', onComplete: land });
+  } else { path.style.strokeDashoffset = 0; stamp.style.opacity = 1; land(); }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-unload]'); if (!b) return;
+  const v = b.dataset.unload;
+  if (v === 'open') { sfx.click(); openReceipt(); } else if (v === 'sign') signReceipt(); else if (v === 'done') { sfx.click(); closeDlg(); G.slip = null; renderPanel(); }
+});
+function deliver(t = G.T) {
+  const c = G.cargo; G.cargo = null; G.unload = null;
+  const msgs = [deliverOne(c, t)]; if (c.double) msgs.push(deliverOne(Object.assign(c.double, { dinged: c.dinged }), t));
+  return msgs.join(' ');
+}
+function deliverOne(c, t = G.T) {
+  const onTime = t <= c.due, who = STN[c.to].who;
+  G.deliveries++;
+  if (c.dinged) { const pay = Math.round(c.pay / 2); G.money += pay; G.late++; relAdd(who, -1); setTimeout(sfx.late, 300);
+    story(`Delivered a dented ${c.name} to ${STN[c.to].short}. ${CHAR[who].name} took photos.`);
+    return `${c.name}: dented. Half pay, +${pay} cr. They took photos for the insurance people.`; }
   if (c.shady && c.to === 2) relAdd('grin', 1);
   setTimeout(onTime ? sfx.deliver : sfx.late, 300);
   if (onTime) { G.money += c.pay; G.respect += 1; relAdd(who, 1);
@@ -953,7 +1053,7 @@ function act(a, arg) {
   if (a === 'honk') { honk(); return; }
   if (a === 'mute') { SND.on = !SND.on; renderHud(); updateLive(); return; }
   if (a === 'menu') { MENU.open = !MENU.open; renderHud(); updateLive(); return; }
-  if (a === 'mainmenu') { MENU.open = false; renderHud(); updateLive(); if (!confirm('Leave this season and go back to the main menu? Your progress this season will be lost.')) return; COACH.on = false; drawCoach(); setSpeed(1); const sp = document.getElementById('splash'); sp.style.opacity = ''; showSplash(); return; }
+  if (a === 'mainmenu') { MENU.open = false; renderHud(); updateLive(); if (!confirm('Head back to the main menu? Your season is saved, and you can pick it up from there.')) return; COACH.on = false; drawCoach(); setSpeed(1); const sp = document.getElementById('splash'); sp.style.opacity = ''; showSplash(); return; }
   if (a === 'guide') { MENU.open = false; renderHud(); updateLive(); startCoach(true); return; }
   if (a === 'theme') { setTheme(isDark() ? 'light' : 'dark'); renderPanel(); renderHud(); updateLive(); return; }
   if (a === 'speed') { setSpeed(+arg); return; }
@@ -972,7 +1072,9 @@ function act(a, arg) {
   if (a === 'heist') { heistAct(arg); renderPanel(); return; }
   if (a === 'race') { const r = raceToday(G.at); if (r && !raceBlocked(r)) enterRace(r); renderPanel(); return; }
   if (a === 'mission') { const M = missionOffer(G.at); if (M) acceptMission(M); renderPanel(); return; }
-  if (a === 'accept') { const o = G.offers[+arg]; if (!G.cargo && !o.taken) { G.cargo = o; o.taken = true; toast(`Loaded: ${o.name}. Due in ${Math.round(o.due - G.T)}s.`); navSay('loaded'); setDest(o.to); return; } }
+  if (a === 'accept') { const o = G.offers[+arg];
+    if (canStack(o)) { G.cargo.double = o; o.taken = true; toast(`Doubled up: ${o.name} too. The rig is overloaded. Fly gentle.`); story(`Doubled up on jobs to ${STN[o.to].short}: ${G.cargo.name} and ${o.name}.`); setDest(o.to); renderPanel(); return; }
+    if (!G.cargo && !o.taken) { G.cargo = o; o.taken = true; toast(`Loaded: ${o.name}. Due in ${Math.round(o.due - G.T)}s.`); navSay('loaded'); setDest(o.to); return; } }
   else if (a === 'dest') { setDest(+arg); return; }
   else if (a === 'lane') { const r = G.routes && G.routes[arg]; if (r && laneOpen(arg) && r.dv <= G.fuel) { G.sel = arg; G.burn = [0, 0]; } }
   else if (a === 'refuel') { const p = fuelPrice(); if (p <= 0) return; const units = Math.min(tankMax() - G.fuel, Math.floor(G.money / p)); if (units > 0) { sfx.refuel(units / tankMax()); G.fuel += units; G.money -= Math.ceil(units * p); } }
@@ -1028,6 +1130,7 @@ function finishSearch(hits) {
 const navTarget = () => G.target != null ? G.target : G.cargo ? G.cargo.to : null;
 function launch() {
   if (G.mode !== 'docked') return;
+  if (unloadPending()) { toast('Unload your cargo first. Somebody has to sign for it.'); flashUnload(); return; }
   closeDlg();
   if (G.sel && G.routes) {
     const r = G.routes[G.sel]; if (r.dv > G.fuel) { toast('Not enough fuel for that route. The navigator suggests walking. It is joking. You would die.'); return; }
@@ -1048,7 +1151,7 @@ function launchRoute() {
   pulse(G.at, '#e4472d');
   G.fuel -= r.dv; G.T = r.tL;
   G.ship = launchState(G.at, r.tL, bx, by, r.target); G.trail = [[G.ship.x, G.ship.y]]; G.at = -1;
-  G.enc = G.heist && G.heist.stage === 'getaway' ? { t: G.T + 1.2 } : Math.random() < LANES[G.lane].chance ? { t: G.T + 1.2 + Math.random() * 2.5 } : null;
+  G.enc = G.heist && G.heist.stage === 'getaway' ? { t: G.T + 1.2 } : Math.random() < Math.min(0.95, LANES[G.lane].chance * (overloaded() ? 1.6 : 1)) ? { t: G.T + 1.2 + Math.random() * 2.5 } : null;
   G.fixAt = simState(G.ship, r.target).hit ? 0 : G.T + 0.8;   // knocked off course? the navigator speaks up shortly
   sfx.launch(); if (coughed) { toast('The engine coughed and the burn went wide. The navigator is pretending not to have noticed.'); sfx.wobble(); }
   clearRoutes(); G.mode = 'fly'; G.lastBurnT = G.T; renderPanel();
@@ -1081,7 +1184,7 @@ function commitBurn() {
   G.fuel -= dv;
   if (G.mode === 'docked') {
     G.ship = launchState(G.at, G.T, bx, by); G.trail = [[G.ship.x, G.ship.y]]; G.at = -1; clearRoutes();
-    G.enc = Math.random() < CONFIG.encounterChance ? { t: G.T + 1.2 + Math.random() * 2.5 } : null;
+    G.enc = Math.random() < Math.min(0.95, CONFIG.encounterChance * (overloaded() ? 1.6 : 1)) ? { t: G.T + 1.2 + Math.random() * 2.5 } : null;
   } else { G.ship.vx += bx; G.ship.vy += by; }
   if (e > 0.03 && Math.abs(a) > e * 0.5) toast('The engine coughed and the burn went wide. The navigator is pretending not to have noticed.');
   G.burn = [0, 0]; G.mode = 'fly'; G.lastBurnT = G.T; renderPanel();
@@ -1151,7 +1254,7 @@ function dustyPos() {
 // Mostly junk, sometimes trouble. Sell it, gift it to someone who'll love it, use it, or bargain with it out in the lanes.
 const HOLD_MAX = 6;
 const ITEMS = {
-  luggage: { name: 'Lost Luggage', icon: 'bag', prices: [25, 20, 30], likes: {}, note: () => 'Inside: ' + pick(['a love letter and one roller skate.', 'forty identical socks.', 'a tuxedo sized for a much larger trucker.', 'a jar labelled DO NOT.', 'postcards from a moon you have never heard of.']) },
+  luggage: { name: 'Lost Luggage', icon: 'bag', prices: [25, 20, 30], likes: {}, note: () => 'Inside: ' + pick(['a love letter and one roller skate.', 'forty identical socks.', 'a tuxedo sized for a much larger trucker.', 'a jar labeled DO NOT.', 'postcards from a moon you have never heard of.']) },
   tiara: { name: "The Duchess's Tiara", icon: 'tiara', prices: [0, 60, 150], likes: { gov: 2, grin: 2 }, note: () => 'Stolen from the Duchess of Old Heavy. Everyone wants it. The Port wants it back.' },
   hat: { name: "The Governor's Other Hat", icon: 'hat', prices: [10, 40, 25], likes: { gov: 3 }, note: () => 'Tall, purple, slightly singed. Smells of importance.' },
   doubloons: { name: 'Pirate Doubloons', icon: 'coin', prices: [15, 0, 30], likes: { grin: 1 }, note: () => 'Pirates take these as tolls. Chocolate on the inside, probably.' },
@@ -1293,6 +1396,12 @@ const ENC = {
     choices: () => [
       { label: 'Pick them up', note: 'a passenger, for better or worse', go: () => { G.passenger = { name: pick(PAX_NAMES), to: rnd(3), wanted: Math.random() < 0.45, known: false }; return fx({}, `"Call me ${G.passenger.name}," they say, climbing in smelling faintly of oranges. They want to go to ${STN[G.passenger.to].short}.`); } },
       { label: 'Keep driving', note: '', go: () => fx({}, 'The sign gets smaller in the mirror. It says SORRY on the back.') }] },
+  load_shift: { who: 'cargo', weight: () => overloaded() && !G.cargo.shifted ? 6 : 0, title: 'The load shifts',
+    text: () => `Something in the hold goes THUNK. Then CREAK. Your ${G.cargo.double.name} has climbed on top of your ${G.cargo.name}, and the rig is steering like a shopping cart full of bowling balls.`,
+    choices: () => { const c = G.cargo; c.shifted = 1; return [
+      { label: 'Cut the extra crate loose', note: `lose ${c.double.name}`, go: () => { const d = c.double; c.double = null; relAdd(STN[d.to].who, -1); return fx({}, `The ${d.name} drifts off behind you, spinning gently. Somebody at ${STN[d.to].short} is going to be waiting a long time.`, `Cut a doubled-up load loose: ${d.name} is somewhere out there now.`); } },
+      { label: 'Spacewalk and strap it down', note: '−15 hull · −6 fuel', ok: () => G.fuel >= 6, go: () => fx({ hull: -15, fuel: -6 }, 'Twenty minutes in a vacuum with a ratchet strap and your own heavy breathing. It holds. The rig has new dents shaped like your boots.') },
+      { label: 'Floor it and hope', note: 'a coin flip, give or take', go: () => Math.random() < 0.55 ? fx({ respect: 1 }, 'The crates slam back into place on the next turn. You did that on purpose. You will tell everyone you did that on purpose.', 'Floored it with an overloaded rig and somehow got away with it.') : (c.dinged = 1, fx({ hull: -8 }, 'BANG. Both crates meet in the middle of the hold. Whatever was in them is now more of a shape than a product. Half pay, both jobs.', 'Floored it overloaded. Both crates arrived as modern art.')) }]; } },
   debris: { who: 'debris', weight: () => 1.5, title: 'A whole laundromat, tumbling',
     text: () => "Dozens of washing machines spin across the lane. Nobody knows why. Nobody ever knows why.",
     choices: () => [
@@ -1368,7 +1477,7 @@ const MORE_ENC = {
       { label: 'Honk', note: RIG.horn === 'foghorn' ? 'your foghorn, though…' : 'rude', go: () => (hornSound(RIG.horn), RIG.horn === 'foghorn') ? fx({ respect: 1, item: Math.random() < 0.6 ? pick(['ice', 'bottle', 'mapfrag']) : null }, 'Your foghorn rolls out across the dark. The whale answers, low and delighted, and circles you twice. Something drifts loose from its barnacles.', 'Sang a duet with a space whale on the foghorn.') : Math.random() < 0.5 ? fx({ hull: -12 }, 'The whale is offended. It flicks you with a fin the size of a parking lot.', 'Honked at a space whale. Got slapped by a space whale.') : fx({}, 'The whale honks back. It is much, much louder than you.') },
       { label: 'Ride in its wake', note: 'free fuel, maybe a find', go: () => fx({ fuel: 6, item: Math.random() < 0.5 ? pick(['ice', 'bottle']) : null }, 'You tuck in behind it like a pilot fish. Ice and old messages drift out of its wake.') }] },
   stranded_family: { who: 'family', weight: () => 1.3, title: 'A minivan rocket, out of gas',
-    text: () => 'A family of five waves from a wood-panelled minivan rocket. The kids have drawn HELP on the window in ketchup.',
+    text: () => 'A family of five waves from a wood-paneled minivan rocket. The kids have drawn HELP on the window in ketchup.',
     choices: () => [
       { label: 'Give them 10 fuel', note: '−10 fuel · good karma', ok: () => G.fuel >= 10, go: () => fx({ fuel: -10, respect: 2, rel: { mabel: 1 }, item: Math.random() < 0.5 ? 'dice' : null }, 'The kids cheer. Dad presses something into your hand as a thank-you. Word reaches Mabel by lunch.', 'Gave a stranded family 10 fuel. The kids made you a ketchup portrait.') },
       { label: 'Sell them 10 fuel', note: '+25 cr · −10 fuel', ok: () => G.fuel >= 10, go: () => fx({ fuel: -10, money: 25, respect: -1 }, 'Dad pays in exact change, very slowly, while looking you in the eye.') },
@@ -1460,7 +1569,7 @@ const MORE_ENC = {
 Object.assign(ENC, MORE_ENC);
 const taxDue = () => Math.max(15, Math.round(G.money * 0.1));
 ENC.royal_guard = { who: 'envoy', weight: () => paintIs('purple') && (hasItem('jewel') || hasItem('tiara')) && once('royal_guard') ? 4 : 0, title: 'A royal escort pulls alongside',
-  text: () => 'Two gilded patrol ships flank your purple rig. Their captain squints at the jewel humming in your hold, then at your paint, then bows deeply. "Your Grace. We did not know you were travelling incognito."',
+  text: () => 'Two gilded patrol ships flank your purple rig. Their captain squints at the jewel humming in your hold, then at your paint, then bows deeply. "Your Grace. We did not know you were traveling incognito."',
   choices: () => [
     { label: 'Wave regally', note: '+50 cr "travel stipend" · +2 respect', go: () => { G.flags.did_royal_guard = 1; return fx({ money: 50, respect: 2 }, 'You wave the way you imagine royalty waves. They escort you halfway across the system and press a purse of credits on you "for refreshments."', 'Was mistaken for royalty by the Duchess\'s escort. Did not correct them.'); } },
     { label: 'Admit you drive a truck', note: '+respect', go: () => { G.flags.did_royal_guard = 1; return fx({ respect: 1, rel: { gov: 1 } }, 'The captain blushes to the tips of his ears. "An honest trucker! Rarer than royalty." He salutes you anyway.'); } }] };
@@ -1532,6 +1641,7 @@ function dockEvent(i) {
 // ============================ THE ENCOUNTER TV ============================
 // Every encounter is "broadcast" on a little news set next to your ship: a close-up of the scene, with a ticker.
 const HEADLINES = {
+  load_shift: 'OVERLOADED RIG WEAVING ACROSS LANES · WITNESSES "CONCERNED, ENTERTAINED"',
   grin_rescue: 'PIRATE CAPTAIN FOUND IN BOOT · CREW DENIES EVERYTHING', pirates: 'TOLL BOOTH SIGHTED IN THE LANES · TEACUP REGISTERED AS WARSHIP',
   dusty_race: 'DUSTY VALENTINE CHALLENGES LOCAL TRUCKER · CROWD GOES MILD', customs: 'CUSTOMS CRACKDOWN CONTINUES · CLIPBOARDS REACH RECORD SIZE',
   hitch: 'HITCHHIKER SPOTTED ON ROCK · SIGN DESCRIBED AS "DESPERATE"', debris: 'LAUNDROMAT ADRIFT · OWNER "NOT SURPRISED"',
@@ -1641,7 +1751,7 @@ const SCENES = {
     [[110, 0], [330, 1]].forEach(([x, ph]) => { c.save(); c.translate(x, 138 + Math.sin(t * 2 + ph) * 2); c.fillStyle = '#2d4fae'; c.strokeStyle = INK; c.lineWidth = 3; c.fillRect(-16, -30, 32, 56); c.strokeRect(-16, -30, 32, 56); c.fillStyle = '#f0b43a'; c.fillRect(-16, -20, 32, 9); c.restore(); });
   },
 };
-const SCENE_OF = { adrift: ['tow'], breakdown: ['tow'], crash_planet: ['tow'], crash_pickle: ['tow'], crash_sun: ['tow', true] };
+const SCENE_OF = { load_shift: ['debris'], adrift: ['tow'], breakdown: ['tow'], crash_planet: ['tow'], crash_pickle: ['tow'], crash_sun: ['tow', true] };
 // ---- portraits for the new cast ----
 const PORT2 = (() => {
   const S = b => `<svg viewBox="0 0 100 100">${b}</svg>`, o = `stroke="${INK}" stroke-width="3"`, R = (bg, b) => S(`<rect width="100" height="100" fill="${bg}"/>${b}`);
@@ -1925,7 +2035,7 @@ function rigGoCommit() {
 document.addEventListener('click', rigClick);
 document.addEventListener('input', e => { if (RIG_VIEW && (e.target.id === 'rigName' || e.target.id === 'rigHandle')) { RIG_VIEW[e.target.id === 'rigName' ? 'name' : 'handle'] = e.target.value; } });
 function drawRigPreview() {
-  const cv2 = document.getElementById('rigPreview'); if (!cv2 || !RIG_VIEW) return;
+  const cv2 = (rigMode === 'start' ? document.querySelector('#splash') : card).querySelector('#rigPreview'); if (!cv2 || !RIG_VIEW) return;   // the splash keeps its own copy of the editor; draw into the one on show
   const c = cv2.getContext('2d'), W = 440, H = 170, t = nowS();
   c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#101320'; c.fillRect(0, 0, W, H);
   for (const s of TVSTARS) { tvDisc(c, (((s.x - t * 0.03 * s.v) % 1) + 1) % 1 * W, s.y * H, s.s, CREAM); }
@@ -1997,7 +2107,7 @@ const ACH = {
   dusty_friend: ['Frenemies', 'Dusty Valentine likes you now. Do not tell anyone. He will deny it under oath.', 'Reward: a nod. Sometimes two.'],
   dusty_enemy: ['Arch-Nemesis', 'Dusty Valentine hates you, over a trucking competition. Well done.', 'Reward: purpose.'],
   wobble: ['Dented and Proud', 'Your hull is so worn your burns wobble. The navigator would like it on record that it warned you. It did not, but it would like that on record.', 'Reward: a strong suggestion to visit a mechanic.'],
-  quest3: ['Errand Runner', 'Three favours done. People have started calling you when they need things moved. Mostly sofas.', 'Reward: more errands.'],
+  quest3: ['Errand Runner', 'Three favors done. People have started calling you when they need things moved. Mostly sofas.', 'Reward: more errands.'],
   royalty: ['Your Grace', 'Mistaken for royalty, and you did not correct anyone. The navigator respects the hustle.', 'Reward: a bow, received.'],
   sunlap: ['Scenic Route', 'You went all the way around the sun. Twice. In one trip. The cargo has asked if you are lost. You have told the cargo to mind its own business.', 'Reward: a tan on both sides, and a navigator who has stopped making eye contact.'],
   spin: ['Spin Move', 'A full loop-de-loop in under six seconds. You shouted the name of the move out loud, didn\'t you. The cabin mic heard you.', 'Reward: mild nausea, and the respect of anyone who names their own moves.'],
@@ -2045,7 +2155,7 @@ const ALMANAC = [
 
 // ---- the navigator's running commentary: rate-limited, never repeats until a pool runs dry ----
 const NAV_LINES = {
-  launch: ['Engines lit. Try not to hit anything famous.', "And we're off. Statistically, most of you comes back.", 'Burn complete. The navigator accepts no responsibility for what happens next.', 'Launching. Please keep your arms inside the vacuum.', 'Off we go. The navigator has done the maths. The maths are nervous.'],
+  launch: ['Engines lit. Try not to hit anything famous.', "And we're off. Statistically, most of you comes back.", 'Burn complete. The navigator accepts no responsibility for what happens next.', 'Launching. Please keep your arms inside the vacuum.', 'Off we go. The navigator has done the math. The math are nervous.'],
   arrive: ['Docked. Nobody died. The navigator is as surprised as you.', 'Arrived. You may now unclench.', 'Docking complete. That was the easy part. The people are the hard part.', 'We have arrived. The navigator will be accepting compliments in the usual manner.', 'Docked. Do try to make friends. Or at least fewer enemies.'],
   lowfuel: ['Fuel is low. The navigator recommends not running out, as a general strategy.', 'Fuel warning. You are now driving on vibes.', 'The tank is mostly air. Expensive air. Find a pump.'],
   lowhull: ["Hull integrity is now best described as 'decorative.' Find a mechanic.", 'Your hull is held together by optimism. Optimism is not structural.', 'The hull is making a noise. The navigator would describe the noise as "final."'],
@@ -2087,7 +2197,7 @@ const CREW = [
   { id: 'quill', role: 'brains', name: 'Professor Quill', face: 'quill', at: 3, skill: 0.85, cut: 0.15, req: () => G.found[3], pitch: '"Orbital mechanics, applied to a vault door? Finally, somebody asks me an interesting question."' },
   { id: 'sprocket', role: 'brains', name: 'Sprocket', face: 'sprocket', at: 2, skill: 0.7, cut: 0.1, req: () => true, pitch: '"BEEP. I HAVE ALWAYS WANTED TO OPEN SOMETHING I WAS NOT SUPPOSED TO. BEEP BEEP. THAT WAS EXCITEMENT."' },
   { id: 'mabel', role: 'distraction', name: 'Mabel', face: 'mabel', at: 0, skill: 0.8, cut: 0.15, req: () => G.rel.mabel >= 1, pitch: '"A pie cart in the lobby? Hon. Nobody walks past my pie. Nobody has ever walked past my pie."' },
-  { id: 'flambe', role: 'distraction', name: 'Flambé', face: 'flambe', at: 4, skill: 0.75, cut: 0.1, req: () => G.found[4], pitch: '"A distraction? I will set the dessert trolley on fire. Beautifully. They will weep, and then evacuate."' },
+  { id: 'flambe', role: 'distraction', name: 'Flambé', face: 'flambe', at: 4, skill: 0.75, cut: 0.1, req: () => G.found[4], pitch: '"A distraction? I will set the dessert cart on fire. Beautifully. They will weep, and then evacuate."' },
   { id: 'dusty', role: 'distraction', name: 'Dusty Valentine', face: 'dusty', at: 0, skill: 0.9, cut: 0.2, req: () => G.rel.dusty >= 2, pitch: 'Dusty looks at you for a very long time. "...Fine. But I\'m doing it for the drama, not for you. Mostly the drama."' },
   { id: 'hollis', role: 'inside', name: 'Captain Hollis', face: 'hollis', at: 5, skill: 0.85, cut: 0.1, req: () => G.found[5], pitch: '"I can walk through walls. It is the only perk of being dead. I have been waiting forty years to use it on a casino."' },
   { id: 'gizmo', role: 'inside', name: 'Gizmo', face: 'gizmo', at: 2, skill: 0.7, cut: 0.05, req: () => G.flags.loveDone, pitch: '"BEEP. SPROCKET SAYS YOU ARE TRUSTWORTHY. I FIT IN AIR VENTS. I FIT IN MOST THINGS. DO NOT ASK."' },
@@ -2127,13 +2237,13 @@ const HEIST_ENC = {
     choices: () => { const c = crewOf('inside'); return [
       { label: `Go with ${c.name.split(' ')[0]}'s way in`, note: `skill ${Math.round(c.skill * 100)}`, go: () => { G.heistNext = 'heist_distraction'; return heistRoll(c) ? fx({}, `${c.name} is inside. The service door clicks open from the wrong side. Nobody saw a thing, which is the point.`) : (G.heist.alarm++, fx({}, `${c.name} gets in, mostly. A guard looks up, frowns, and decides he imagined it. He writes it down anyway. Alarm level rising.`)); } },
       { label: 'Walk in the front door', note: 'confidence is a disguise', go: () => { G.heistNext = 'heist_distraction'; return Math.random() < 0.4 ? fx({ respect: 1 }, 'You walk in like you own the place. A doorman bows. You will think about that bow for the rest of your life.') : (G.heist.alarm++, fx({}, 'The doorman asks for your name. You give him Dusty\'s. He does not believe you. Alarm level rising.')); } }]; } },
-  heist_distraction: { who: 'cam', title: 'The distraction', text: () => { const c = crewOf('distraction'); return `Showtime. ${{ mabel: 'Mabel wheels a pie cart into the lobby. The smell alone stops three security guards in their tracks.', flambe: 'Flambé rolls the dessert trolley to the middle of the casino floor and produces a lighter.', dusty: 'Dusty Valentine strolls onto the casino floor, climbs onto a roulette table, and clears his throat.' }[c.id]}`; },
+  heist_distraction: { who: 'cam', title: 'The distraction', text: () => { const c = crewOf('distraction'); return `Showtime. ${{ mabel: 'Mabel wheels a pie cart into the lobby. The smell alone stops three security guards in their tracks.', flambe: 'Flambé rolls the dessert cart to the middle of the casino floor and produces a lighter.', dusty: 'Dusty Valentine strolls onto the casino floor, climbs onto a roulette table, and clears his throat.' }[c.id]}`; },
     choices: () => { const c = crewOf('distraction'); return [
-      { label: `Let ${c.name.split(' ')[0]} work`, note: `skill ${Math.round(c.skill * 100)}`, go: () => { G.heistNext = 'heist_vault'; return heistRoll(c) ? fx({}, { mabel: 'Every guard in the building is now holding a slice of cherry pie and weeping. The vault corridor is empty.', flambe: 'WHOOMPH. The trolley goes up like a sunrise. The sprinklers go off. Everybody runs. Flambé bows to the empty room.', dusty: 'Dusty sings. Badly. Loudly. With choreography. Security is so embarrassed for him that nobody watches the vault.' }[c.id]) : (G.heist.alarm++, fx({}, 'The distraction works, but not for long enough. Somebody glances at the vault corridor. Alarm level rising.')); } },
+      { label: `Let ${c.name.split(' ')[0]} work`, note: `skill ${Math.round(c.skill * 100)}`, go: () => { G.heistNext = 'heist_vault'; return heistRoll(c) ? fx({}, { mabel: 'Every guard in the building is now holding a slice of cherry pie and weeping. The vault corridor is empty.', flambe: 'WHOOMPH. The cart goes up like a sunrise. The sprinklers go off. Everybody runs. Flambé bows to the empty room.', dusty: 'Dusty sings. Badly. Loudly. With choreography. Security is so embarrassed for him that nobody watches the vault.' }[c.id]) : (G.heist.alarm++, fx({}, 'The distraction works, but not for long enough. Somebody glances at the vault corridor. Alarm level rising.')); } },
       { label: 'Add a second distraction: honk', note: 'chaos, but loud', go: () => { honk(); G.heistNext = 'heist_vault'; return Math.random() < 0.5 ? fx({}, 'Your horn echoes through the docking bay. Everyone turns to look at the docking bay. Nobody looks at the vault.') : (G.heist.alarm++, fx({}, 'Your horn echoes through the docking bay. Everyone turns to look at the docking bay, and at you. Alarm level rising.')); } }]; } },
   heist_vault: { who: 'cam', title: 'The vault', text: () => { const c = crewOf('brains'); return `The vault door is the size of a small moon and twice as smug. ${c.id === 'quill' ? 'Professor Quill pulls out a pencil and starts calculating the lock\'s orbital period.' : 'Sprocket plugs a finger into the keypad and begins to beep, very quietly, at it.'}`; },
     choices: () => { const c = crewOf('brains'); return [
-      { label: c.id === 'quill' ? 'Trust the maths' : 'Trust the beeping', note: `skill ${Math.round(c.skill * 100)}`, go: () => { G.heistNext = 'heist_twist'; return heistRoll(c) ? fx({}, c.id === 'quill' ? '"Seven, carry the Old Heavy, divide by cherry pie..." CLUNK. The vault swings open. It is full of chips, cash and one confused goldfish.' : '"BEEP. BEEP. BOOP. I HAVE SEDUCED THE LOCK." The vault swings open. Inside: money, and a goldfish.') : (G.heist.alarm += 2, fx({}, 'The vault opens. So does every alarm in the building. Alarm level very high.')); } },
+      { label: c.id === 'quill' ? 'Trust the math' : 'Trust the beeping', note: `skill ${Math.round(c.skill * 100)}`, go: () => { G.heistNext = 'heist_twist'; return heistRoll(c) ? fx({}, c.id === 'quill' ? '"Seven, carry the Old Heavy, divide by cherry pie..." CLUNK. The vault swings open. It is full of chips, cash and one confused goldfish.' : '"BEEP. BEEP. BOOP. I HAVE SEDUCED THE LOCK." The vault swings open. Inside: money, and a goldfish.') : (G.heist.alarm += 2, fx({}, 'The vault opens. So does every alarm in the building. Alarm level very high.')); } },
       { label: 'Kick it', note: 'it has worked before', go: () => { G.heistNext = 'heist_twist'; return Math.random() < 0.25 ? fx({ respect: 1 }, 'You kick the vault door. It opens. Nobody, including you, understands why.') : (G.heist.alarm += 2, fx({ hull: -5 }, 'You kick the vault door. You hurt your foot. The alarm hurts everyone. Alarm level very high.')); } }]; } },
   heist_twist: { who: 'vance', title: 'Velvet Vance was expecting you', text: () => `The lights snap on. Velvet Vance is leaning in the vault doorway in a velvet suit, holding a microphone. "Truckers," he purrs. "I had a feeling. I always have a feeling. It is the only thing I am good at, apart from singing and fraud."`,
     choices: () => { const d = crewOf('distraction'); const out = [];
@@ -2143,7 +2253,7 @@ const HEIST_ENC = {
       out.push({ label: 'Grab the bags and RUN', note: 'all the alarms', go: () => { G.heist.alarm++; G.heistNext = 'getaway'; return fx({}, 'You grab everything you can carry and sprint for the dock. Behind you, Vance starts singing. It is somehow worse than the alarms.'); } });
       return out; } },
   heist_patrol: { who: 'patrol', weight: () => G.heist && G.heist.stage === 'getaway' ? 6 : 0, title: 'Casino security on your tail',
-    text: () => 'Three pink security skiffs with LUCKY SEVEN stencilled on their noses come screaming out of the dark.',
+    text: () => 'Three pink security skiffs with LUCKY SEVEN stenciled on their noses come screaming out of the dark.',
     choices: () => [
       { label: 'Dump some loot to slow them', note: 'smaller take', go: () => { G.heist.alarm = Math.max(0, G.heist.alarm - 1); G.heist.dumped = (G.heist.dumped || 0) + 1; return fx({}, 'You open the hatch and fling a bag of chips at them. They stop to collect it. Security is paid by the hour.'); } },
       { label: 'Floor it', note: 'hull damage', go: () => fx({ hull: -12 }, 'You redline the engine. Something rattles loose. The skiffs fall behind, honking furiously.') },
@@ -2197,7 +2307,7 @@ ACH.caught = ['Caught Red-Handed', 'You robbed a casino and then drove too slowl
 // ============================ SEASON END ============================
 function endSeason() {
   if (G.mode === 'over') return;
-  G.mode = 'over';
+  G.mode = 'over'; clearSave();
   const me = myScore(), du = dustyScore(), won = me > du, r = G.rel, titles = [];
   titles.push(won ? ['Trucker of the Year', '#f0b43a'] : ['Runner-up, Trucker of the Year', '#a5dccb']);
   if (G.money > G.dusty.money) titles.push(['Richest Rig', '#f0b43a']);
@@ -2275,7 +2385,7 @@ function navHtml() {
   const dests = known.map(j => `<button class="btn ${G.dest === j ? 'on' : ''} ${G.cargo && G.cargo.to === j ? 'drop' : ''}" data-act="dest" data-arg="${j}" title="${STN[j].name}${G.cargo && G.cargo.to === j ? ' · drop-off' : isPoi(j) ? ' · outpost' : ''}">${STN[j].short}${G.cargo && G.cargo.to === j ? ' ↓' : ''}</button>`).join('');
   const sigs = unknown.length ? `<div class="sigs">${unknown.map(j => `<button class="btn sig ${G.dest === j ? 'on' : ''}" data-act="dest" data-arg="${j}">? signal</button>`).join('')}</div>` : '';
   let body = '';
-  if (G.dest == null) body = '<p class="note">Pick a destination. The navigator will do the maths and judge you silently.</p>';
+  if (G.dest == null) body = '<p class="note">Pick a destination. The navigator will do the math and judge you silently.</p>';
   else if (G.search) body = `<div class="prog"><i id="progFill"></i></div><p class="note">Plotting every way to ${placeShort(G.dest)}. Several of them are stupid. The navigator will hide those.</p>`;
   else if (G.routes) {
     const cards = laneOrder().map(k => {
@@ -2328,7 +2438,7 @@ const HI = (() => {
     respect: S(`<polygon points="12,2 14.6,8.6 21.5,9 16.2,13.5 18,20.5 12,16.6 6,20.5 7.8,13.5 2.5,9 9.4,8.6" fill="#e46a9c" ${o}/>`),
   };
 })();
-// The top bar: everything about you and your rig, each in its own labelled slot.
+// The top bar: everything about you and your rig, each in its own labeled slot.
 // The bottom-left console keeps the season clock, speed, sound and camera.
 // Refuel and repair right from the ship slot while docked.
 function hudSvc(kind) {
@@ -2350,10 +2460,11 @@ function renderHud() {
   document.getElementById('hudTop').innerHTML = `
     <div class="tbcol"><div class="tb tb-status"><span class="hi">${HI.status}</span><div><div class="tl">YOUR SHIP: <b class="shipnm">${RIG.name.toUpperCase()}</b></div><div class="status" id="status">${statusHtml()}</div>
       <div class="gauge"><span>FUEL</span><div class="track"><div class="fill fuel" id="fuelFill"></div></div><span id="fuelTxt"></span>${hudSvc('fuel')}</div>
-      <div class="gauge"><span>HULL</span><div class="track"><div class="fill hull" id="hullFill"></div></div><span id="hullTxt"></span>${hudSvc('hull')}</div></div></div>
+      <div class="gauge"><span>HULL</span><div class="track"><div class="fill hull" id="hullFill"></div></div><span id="hullTxt"></span>${hudSvc('hull')}</div>
+      <div class="pred">Navigator knows <b id="lanesTxt">${LANE_ORDER.filter(laneOpen).length} of 4</b> lanes${burnErr() > 0.01 ? ' · <span class="neg">hull wobble</span>' : ''}</div></div></div>
     <div class="tbrow"><div class="tb tb-credits"><span class="hi">${HI.credits}</span><div><div class="tl">CREDITS</div><div class="big" id="money"></div></div></div>
     <div class="tb tb-respect" title="Season points = credits + 15 × respect"><span class="hi">${HI.respect}</span><div><div class="tl">RESPECT</div><div class="big"><span id="resp"></span> <small>${rk.name}</small></div>${rk.next ? `<div class="tv2">${rk.next[1]} at ${rk.next[0]}</div>` : ''}</div></div>
-    </div></div><div class="tb tb-cargo"><span class="hi">${HI.cargo}</span><div><div class="tl">CARGO</div>${c ? `<div class="tv1"><b>${c.name}</b>${c.shady ? '<span class="tag shady">SHADY</span>' : ''}</div><div class="tv2">to ${STN[c.to].short} · ${c.pay} cr · <span id="due"></span></div>` : '<div class="tv1">Empty</div><div class="tv2">Take a job at a dock</div>'}${p ? `<div class="tv2">+ ${p.name}${p.known ? ' <span class="neg">WANTED</span>' : ''}</div>` : ''}</div>
+    </div></div><div class="tb tb-cargo"><span class="hi">${HI.cargo}</span><div><div class="tl">CARGO</div>${c ? `<div class="tv1"><b>${c.name}</b>${c.shady || (c.double && c.double.shady) ? '<span class="tag shady">SHADY</span>' : ''}${c.double ? '<span class="tag far">OVERLOADED</span>' : ''}</div>${c.double ? `<div class="tv2">+ <b>${c.double.name}</b></div>` : ''}<div class="tv2">to ${STN[c.to].short} · ${c.pay + (c.double ? c.double.pay : 0)} cr · <span id="due"></span></div>` : '<div class="tv1">Empty</div><div class="tv2">Take a job at a dock</div>'}${p ? `<div class="tv2">+ ${p.name}${p.known ? ' <span class="neg">WANTED</span>' : ''}</div>` : ''}</div>
       <div class="holdcol" data-act="tab" data-arg="hold"><div class="tl">HOLD ${G.hold.length}/${holdMax()}</div><span class="hicons">${G.hold.map(it => `<i title="${it.name}">${itemIcon(ITEMS[it.id].icon)}</i>`).join('')}${'<i class="empty"></i>'.repeat(Math.max(0, holdMax() - G.hold.length))}</span></div></div>
     <div class="tb tb-points"><span class="hi">${HI.points}</span><div><div class="tl">SEASON POINTS</div>
       <div class="race"><span class="nm">YOU</span><span class="tr"><i id="barMe" style="background:var(--tomato)"></i></span><b id="scMe"></b><span class="nm">DUSTY</span><span class="tr"><i id="barDu" style="background:var(--teal)"></i></span><b id="scDu"></b></div><div class="tv2">points = credits + 15 × respect</div></div></div>`;
@@ -2361,8 +2472,7 @@ function renderHud() {
   document.getElementById('hudBL').innerHTML = `
     <div class="con-top"><div><div class="lbl">SEASON ONE</div><div class="dayrow"><span class="disp" id="dayTxt"></span><small>OF ${CONFIG.seasonDays}</small><span class="clock" id="clock"></span></div></div></div>
     <div id="seasonBar">${'<i></i>'.repeat(CONFIG.seasonDays)}</div>
-    <div class="ctl">${[[0, '❚❚'], [1, '1x'], [2, '2x'], [4, '4x']].map(([s, l]) => `<button class="btn ${s === simSpeed ? 'on' : ''}" data-act="speed" data-arg="${s}" title="${s ? 'Key ' + s : 'Key P'}">${l}</button>`).join('')}<span class="sp"></span><button class="btn" data-act="honk" title="Key H">honk</button><span class="mwrap"><button class="btn ${MENU.open ? 'on' : ''}" data-act="menu" title="Sound, theme and help">menu</button>${MENU.open ? `<div class="cmenu"><button class="btn" data-act="mute">${SND.on ? 'Sound: on' : 'Sound: off'}</button><button class="btn" data-act="theme">${isDark() ? 'Light panels' : 'Dark panels'}</button><button class="btn" data-act="guide">How to play</button><button class="btn" data-act="mainmenu">Main menu</button></div>` : ''}</span></div>
-    <div class="pred">Navigator knows <b id="lanesTxt">${LANE_ORDER.filter(laneOpen).length} of 4</b> lanes${burnErr() > 0.01 ? ' · <span class="neg">hull wobble</span>' : ''}</div>`;
+    <div class="ctl">${[[0, '❚❚'], [1, '1x'], [2, '2x'], [4, '4x']].map(([s, l]) => `<button class="btn ${s === simSpeed ? 'on' : ''}" data-act="speed" data-arg="${s}" title="${s ? 'Key ' + s : 'Key P'}">${l}</button>`).join('')}<span class="sp"></span><button class="btn" data-act="honk" title="Key H">honk</button><span class="mwrap"><button class="btn ${MENU.open ? 'on' : ''}" data-act="menu" title="Sound, theme and help">menu</button>${MENU.open ? `<div class="cmenu"><button class="btn" data-act="mute">${SND.on ? 'Sound: on' : 'Sound: off'}</button><button class="btn" data-act="theme">${isDark() ? 'Light panels' : 'Dark panels'}</button><button class="btn" data-act="guide">How to play</button><button class="btn" data-act="mainmenu">Main menu</button></div>` : ''}</span></div>`;
   document.getElementById('hudCam').innerHTML = `<div class="lbl">CAMERA</div>
     <div class="camctl">${[['ship', 'Ship', 'F'], ['system', 'Sun', 'C']].map(([m, l, k]) => `<button class="btn ${cam.mode === m ? 'on' : ''}" data-cam="${m}" title="Key ${k}">${l}</button>`).join('')}<button class="btn" data-cam="rotL" title="Key Q">⟲</button><button class="btn" data-cam="rotR" title="Key E">⟳</button><button class="btn" data-cam="out" title="Key −">−</button><button class="btn" data-cam="in" title="Key +">+</button></div>
     <div class="camctl">${MAIN.map(i => `<button class="btn ${cam.mode === 'dock' && cam.dock === i ? 'on' : ''}" data-cam="dock" data-arg="${i}">${STN[i].short.replace('the ', '')}</button>`).join('')}</div>`;
@@ -2376,12 +2486,17 @@ function holdHtml() {
   }).join('')}</section>`;
 }
 function offerRows(lock) {
-  return G.offers.map((o, i) => `<div class="offer ${o.taken ? 'taken' : ''}"><div><b class="nm">${o.name}</b>${o.shady ? '<span class="tag shady">SHADY</span>' : ''}${o.far ? '<span class="tag far">OUTER RUN</span>' : ''}<div class="meta">to ${STN[o.to].short} · <b>${o.pay} cr</b> · due in ${Math.max(0, Math.round(o.due - G.T))}s</div></div><button class="btn" data-act="accept" data-arg="${i}" ${G.cargo || o.taken || lock ? 'disabled' : ''}>Take it</button></div>`).join('');
+  return G.offers.map((o, i) => `<div class="offer ${o.taken ? 'taken' : ''}"><div><b class="nm">${o.name}</b>${o.shady ? '<span class="tag shady">SHADY</span>' : ''}${o.far ? '<span class="tag far">OUTER RUN</span>' : ''}<div class="meta">to ${STN[o.to].short} · <b>${o.pay} cr</b> · due in ${Math.max(0, Math.round(o.due - G.T))}s</div></div>${jobBtn(o, i, lock)}</div>`).join('');
+}
+function jobBtn(o, i, lock) {
+  if (canStack(o) && !lock) return `<button class="btn hot" data-act="accept" data-arg="${i}" title="Same drop-off as your load. Two jobs, one trip, but the rig will be overloaded: more trouble on the road, and the load can shift.">Double up</button>`;
+  return `<button class="btn" data-act="accept" data-arg="${i}" ${G.cargo || o.taken || lock ? 'disabled' : ''}>Take it</button>`;
 }
 function poiPanel() {
   const i = G.at, st = STN[i], who = st.who, lock = !docked() ? 'disabled' : '', fp = fuelPrice(), acts = POI_ACTS[i] || [];
-  const fuelCost = Math.ceil((tankMax() - G.fuel) * fp), fixCost = Math.ceil((100 - G.hull) * st.fix), extras = (typeof heistCard === 'function' ? heistCard(i) : '') + raceCard(i) + favourCard(i);
+  const fuelCost = Math.ceil((tankMax() - G.fuel) * fp), fixCost = Math.ceil((100 - G.hull) * st.fix), extras = (typeof heistCard === 'function' ? heistCard(i) : '') + raceCard(i) + favorCard(i);
   return `<section class="dockp"><div class="dock-card"><div class="por">${portrait(who)}</div><div><div class="kicker">OUTPOST · ON YOUR MAP</div><h2>${st.name}</h2><div class="who">${CHAR[who].name} · ${CHAR[who].role}</div></div></div>
+    ${unloadCard()}${handInCards(i)}
     ${fold('almanac', "TRUCKER'S ALMANAC", '', `<div class="almanac">${ALMANAC[i]}</div>`, false)}
     ${G.offers.length ? fold('jobs', 'JOB BOARD', `${G.offers.filter(o => !o.taken).length} open`, offerRows(lock), true) : ''}
     ${fold('nav', 'NAVIGATOR', navSummary(), navHtml(), true)}
@@ -2397,17 +2512,18 @@ function renderPanel() {
   } else if ((G.mode === 'docked' || G.mode === 'countdown' || (G.mode === 'encounter' && !G.ship)) && G.at >= 0) {
     const st = STN[G.at], who = st.who, u = UPG[G.at], s = SOCIAL[G.at], fp = fuelPrice(), lock = !docked() ? 'disabled' : '';
     const fuelCost = Math.ceil((tankMax() - G.fuel) * fp), fixCost = Math.ceil((100 - G.hull) * st.fix), p = G.passenger;
-    const extras = (typeof heistCard === 'function' ? heistCard(G.at) : '') + raceCard(G.at) + favourCard(G.at);
+    const extras = (typeof heistCard === 'function' ? heistCard(G.at) : '') + raceCard(G.at) + favorCard(G.at);
     const counter = REGULARS[G.at].map(r => `<div class="reg"><span class="mini">${portrait(r.face)}</span><div><b>${r.name}</b><br>${(G.visit.lines = G.visit.lines || {})[r.id] || (G.visit.lines[r.id] = regularLine(r))}</div></div>`).join('')
       + (p && G.at === 1 ? `<div class="row" style="margin-top:8px"><button class="btn" data-act="turnin" ${lock}>Turn in ${p.name}<small>${p.known ? '60 cr bounty, if the rumors are true' : 'on a hunch'}</small></button></div>` : '');
-    const jobs = G.offers.map((o, i) => `<div class="offer ${o.taken ? 'taken' : ''}"><div><b class="nm">${o.name}</b>${o.shady ? '<span class="tag shady">SHADY</span>' : ''}${o.official ? '<span class="tag off">OFFICIAL</span>' : ''}${o.far ? '<span class="tag far">OUTER RUN</span>' : ''}${o.taken && G.rel.dusty <= -2 && i === 0 ? '<span class="tag dusty">DUSTY TOOK IT</span>' : ''}<div class="meta">to ${STN[o.to].short} · <b>${o.pay} cr</b> · due in ${Math.max(0, Math.round(o.due - G.T))}s</div></div><button class="btn" data-act="accept" data-arg="${i}" ${G.cargo || o.taken || lock ? 'disabled' : ''}>Take it</button></div>`).join('');
+    const jobs = G.offers.map((o, i) => `<div class="offer ${o.taken ? 'taken' : ''}"><div><b class="nm">${o.name}</b>${o.shady ? '<span class="tag shady">SHADY</span>' : ''}${o.official ? '<span class="tag off">OFFICIAL</span>' : ''}${o.far ? '<span class="tag far">OUTER RUN</span>' : ''}${o.taken && G.rel.dusty <= -2 && i === 0 ? '<span class="tag dusty">DUSTY TOOK IT</span>' : ''}<div class="meta">to ${STN[o.to].short} · <b>${o.pay} cr</b> · due in ${Math.max(0, Math.round(o.due - G.T))}s</div></div>${jobBtn(o, i, lock)}</div>`).join('');
     const services = `<div class="svc">
         <button class="btn" data-act="refuel" ${G.fuel >= tankMax() || G.money < fp || lock ? 'disabled' : ''}>Fill the tank<small>${fuelCost} cr · ${fp} cr/unit</small></button>
         <button class="btn" data-act="repair" ${G.hull >= 100 || G.money < st.fix || lock ? 'disabled' : ''}>Patch the hull<small>${fixCost} cr to 100%</small></button>
         <button class="btn" data-act="rest" ${lock}>Kill time<small>wait 3s for the planets</small></button></div>`;
     ctxHtml = `<section class="dockp"><div class="dock-card"><div class="por">${portrait(who)}</div><div><div class="kicker">DOCKED AT</div><h2>${st.name}</h2><div class="who">${CHAR[who].name} · ${mood(G.rel[who])} ${meter(G.rel[who])}</div></div></div>
+      ${unloadCard()}${handInCards(G.at)}
       ${fold('almanac', "TRUCKER'S ALMANAC", '', `<div class="almanac">${ALMANAC[G.at]}</div>`, false)}
-      ${fold('jobs', 'JOB BOARD', G.cargo ? 'hold is full' : `${G.offers.filter(o => !o.taken).length} open`, jobs, true)}
+      ${fold('jobs', 'JOB BOARD', G.cargo ? (G.offers.some(canStack) ? 'one can double up' : 'hold is full') : `${G.offers.filter(o => !o.taken).length} open`, jobs, true)}
       ${fold('nav', 'NAVIGATOR', navSummary(), navHtml(), true)}
       ${fold('services', 'SERVICES', `fuel ${fuelCost} cr · hull ${fixCost} cr`, services, false)}
       </section>`;
@@ -2473,7 +2589,7 @@ function updateLive() {
   const fs = fuelShown();
   $('fuelFill').style.width = (fs / tankMax() * 100) + '%'; $('fuelTxt').textContent = Math.round(fs);
   $('hullFill').style.width = G.hull + '%'; $('hullFill').className = 'fill hull' + (G.hull < 40 ? ' low' : ''); $('hullTxt').textContent = Math.round(G.hull) + '%';
-  if (G.cargo && $('due')) { const left = G.cargo.due - G.T; $('due').innerHTML = left >= 0 ? `due in ${Math.ceil(left)}s` : '<b class="neg">LATE</b>'; }
+  if (G.cargo && $('due')) { const left = Math.min(G.cargo.due, G.cargo.double ? G.cargo.double.due : Infinity) - G.T; $('due').innerHTML = left >= 0 ? `due in ${Math.ceil(left)}s` : '<b class="neg">LATE</b>'; }
   if ($('progFill')) $('progFill').style.width = (G.progress * 100) + '%';
   if (G.route) for (const id of ['waitT', 'waitT2']) if ($(id)) $(id).textContent = Math.max(0, G.route.tL - G.T).toFixed(1) + 's';
   if ($('cdT')) $('cdT').textContent = cdNum();
@@ -2616,7 +2732,7 @@ let dpr = 1, mapW = 0, mapH = 0, cx = 0, cy = 0, cy0 = 0, roomy = true;
 function resize() {
   dpr = devicePixelRatio || 1; mapW = innerWidth - 390; mapH = innerHeight;
   cv.width = mapW * dpr; cv.height = mapH * dpr; cv.style.width = mapW + 'px'; cv.style.height = mapH + 'px';
-  roomy = mapW - 360 >= 640; cx = roomy ? 180 + mapW / 2 : mapW / 2; cy0 = mapH / 2 + 24; cy = cy0 + cam.off;   // centred right of the console when there is room
+  roomy = mapW - 360 >= 640; cx = roomy ? 180 + mapW / 2 : mapW / 2; cy0 = mapH / 2 + 24; cy = cy0 + cam.off;   // centered right of the console when there is room
 }
 addEventListener('resize', resize); resize();
 function fitZoom(R) { return Math.min((roomy ? mapW - 360 : mapW) * 0.95 / (2 * R), mapH * 0.82 / (2 * R * cam.tilt)); }
@@ -2660,7 +2776,7 @@ const BS = () => clamp(cam.zoom / cam.zFit, 0.8, 2.6);
 // LOD.z is 1 at the usual whole-system view, ~3 when following the ship or a dock.
 const LOD = { z: 1, lab: 1 };   // lab: how much of the map's lettering shows (all of it fades out at full zoom-out)
 function lodIn(a, b) { return clamp((LOD.z - a) / (b - a), 0, 1); }   // 0 below a, 1 above b
-const FAR = () => lodIn(0.55, 0.8), NEAR = () => lodIn(1.4, 2);
+const FAR = () => lodIn(0.55, 0.8), NEAR = () => lodIn(1.4, 2), DEEP = () => lodIn(6, 8.5);   // DEEP: only near the closest zoom (max is ~12.8)
 function faded(a, fn) { if (a <= 0.01) return; const g = ctx.globalAlpha; ctx.globalAlpha = g * a; fn(); ctx.globalAlpha = g; }
 
 // ============================ ATMOSPHERE ============================
@@ -2689,7 +2805,7 @@ function drawForeground() {
   ctx.globalAlpha = 1;
 }
 const SPARK = Array.from({ length: 18 }, () => ({ x: Math.random(), y: Math.random(), r: 3 + Math.random() * 5, c: Math.random() < 0.5 ? CREAM : '#f0b43a', ph: Math.random() * TAU, sp: 0.4 + Math.random() }));
-const JUNK = Array.from({ length: 16 }, (_, i) => ({ r: 170 + Math.random() * 380, ph: Math.random() * TAU, w: (0.04 + Math.random() * 0.06) * (Math.random() < 0.8 ? 1 : -1), kind: i % 4, spin: (Math.random() - 0.5) * 2, h: Math.random() * 16 }));
+const JUNK = Array.from({ length: 30 }, (_, i) => ({ r: i === 19 ? 322 : 170 + Math.random() * 380, ph: Math.random() * TAU, w: (0.04 + Math.random() * 0.06) * (Math.random() < 0.8 ? 1 : -1), kind: i < 21 ? i : rnd(4), spin: (Math.random() - 0.5) * 2, h: Math.random() * 16 }));
 // The belt: a wide band of pale pebbles between the Junkyard Ring and the wreck of the Valiant (which explains the wreck).
 // Each rock keeps its own slow Kepler orbit, so the inner edge drifts a touch faster than the outer.
 const BELT = { r0: 410, r1: 448, rocks: Array.from({ length: 620 }, () => { const u = (Math.random() * 2 - 1) * 0.8 + (Math.random() + Math.random() - 1) * 0.35; return { r: 430 + u * 40, ph: Math.random() * TAU, a: 0.8 + Math.random() ** 1.8 * 1.7, e: 0.45 + Math.random() * 0.5, rot: Math.random() * Math.PI, h: (Math.random() - 0.5) * 5, lit: Math.random() < 0.15 }; }) };
@@ -2831,22 +2947,50 @@ function drawPlane(T) {
   for (const f of FX) { const u = (t - f.t0) / f.dur, q = stationPos(f.i, T); ctx.globalAlpha = 1 - u; pRing(q[0], q[1], CONFIG.captureRadius * (1 + u * 2.2), f.color, 2.5); }
   ctx.globalAlpha = 1; screenT();
 }
-const JUNK_NAMES = ['ROCK', 'SATELLITE (DEAD)', 'WASHING MACHINE', 'SPACE POTATO'];
+// Space junk: mostly rocks and dead hardware, plus whatever the last few decades of movie nights left in orbit.
+// Zoom in close and each piece gets a little museum label.
+const JK = (name, draw) => ({ name, draw });
+const JUNK_KINDS = [
+  JK('ROCK', () => { ctx.fillStyle = '#6f6b5f'; poly([[-4, -3], [3, -4], [5, 1], [1, 4], [-4, 2]]); ctx.fill(); }),
+  JK('SATELLITE (DEAD)', () => { ctx.fillStyle = '#2d4fae'; ctx.fillRect(-9, -2, 6, 4); ctx.fillRect(3, -2, 6, 4); ctx.fillStyle = CREAM; ctx.fillRect(-3, -3, 6, 6); }),
+  JK('WASHING MACHINE', () => { ctx.fillStyle = CREAM; ctx.fillRect(-4, -5, 8, 10); disc(0, 1, 2.6, '#2a8c83'); }),
+  JK('SPACE POTATO', () => { ctx.fillStyle = '#b8935a'; ctx.beginPath(); ctx.arc(0, 0, 2.5, 0, TAU); ctx.fill(); }),
+  JK('THEATER SEATS, ROW 1 · THREE SILHOUETTES, HECKLING', () => { ctx.fillStyle = '#9e2a17'; ctx.fillRect(-8, 1, 16, 3); for (const x of [-5, 0, 5]) { ctx.fillStyle = '#0a0a0f'; ctx.fillRect(x - 1.6, -3, 3.2, 4); disc(x, -4.5, 1.7, '#0a0a0f'); } }),
+  JK('BONE-SHAPED SATELLITE · STILL SHOWING BAD MOVIES', () => { ctx.fillStyle = '#d8d0bc'; ctx.fillRect(-6, -1.5, 12, 3); for (const x of [-6, 6]) for (const y of [-1.6, 1.6]) disc(x, y, 1.9, '#d8d0bc'); }),
+  JK('FILM CANISTER · LABEL READS "PLEASE DON\'T"', () => { disc(0, 0, 4.5, '#9a9a9a'); for (let k = 0; k < 5; k++) disc(Math.cos(k * TAU / 5) * 2.4, Math.sin(k * TAU / 5) * 2.4, 0.9, '#3b3a36'); disc(0, 0, 0.8, '#3b3a36'); }),
+  JK('TOWEL · SOMEBODY WILL BE BACK FOR THIS', () => { ctx.fillStyle = '#2a8c83'; ctx.fillRect(-4, -5, 8, 10); ctx.fillStyle = CREAM; ctx.fillRect(-4, 2, 8, 1.2); ctx.fillRect(-4, -3.5, 8, 1.2); }),
+  JK('RED SHIRT · UNOCCUPIED · DO NOT ASK', () => { ctx.fillStyle = '#e4472d'; poly([[-2, -4], [-6, -2], [-5, 0], [-3, -1], [-3, 4], [3, 4], [3, -1], [5, 0], [6, -2], [2, -4], [0, -3]]); ctx.fill(); }),
+  JK('TRIBBLE · THERE ARE ALWAYS MORE', () => { ctx.fillStyle = '#a87a4f'; ctx.beginPath(); for (let k = 0; k < 18; k++) { const a = k * TAU / 18, r = k % 2 ? 3 : 4.2; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); ctx.fill(); }),
+  JK('SPICE CRATE · DO NOT LICK', () => { ctx.fillStyle = '#ef8a2a'; ctx.fillRect(-4, -3.5, 8, 7); ctx.fillStyle = '#9e2a17'; ctx.fillRect(-4, -0.5, 8, 1); }),
+  JK('GARDEN GNOME · ESCAPED, NOT SORRY', () => { ctx.fillStyle = '#2d4fae'; ctx.fillRect(-2.5, 0, 5, 4); disc(0, -1, 2, '#f6d3b0'); ctx.fillStyle = '#e4472d'; poly([[-2.6, -1.8], [0, -7], [2.6, -1.8]]); ctx.fill(); ctx.fillStyle = CREAM; poly([[-2, 0], [0, 3], [2, 0]]); ctx.fill(); }),
+  JK('BICYCLE · STILL LOCKED TO NOTHING', () => { ctx.lineWidth *= 1.6; ctx.strokeStyle = '#f0b43a'; ctx.beginPath(); ctx.arc(-4, 2, 2.6, 0, TAU); ctx.moveTo(6.6, 2); ctx.arc(4, 2, 2.6, 0, TAU); ctx.moveTo(-4, 2); ctx.lineTo(-1, -2); ctx.lineTo(3, -2); ctx.lineTo(4, 2); ctx.moveTo(-1, -2); ctx.lineTo(0.5, 2); ctx.stroke(); }),
+  JK('CHILE RELLENO · FREE-FLOATING · STILL WARM', () => { ctx.fillStyle = '#d99a3a'; ctx.beginPath(); ctx.ellipse(0, 0, 6, 2.8, 0.2, 0, TAU); ctx.fill(); ctx.strokeStyle = '#5f8f2a'; ctx.lineWidth *= 1.8; ctx.beginPath(); ctx.moveTo(5.5, -1); ctx.quadraticCurveTo(8, -3, 7, -5); ctx.stroke(); }),
+  JK('BUMPER STICKER · "SO SAY WE ALL"', () => { ctx.fillStyle = CREAM; ctx.fillRect(-6, -2, 12, 4); ctx.fillStyle = '#2d4fae'; ctx.fillRect(-5, -0.6, 10, 1.2); }),
+  JK('POTATO FARM · ONE GUY, VERY GOOD AT MATH', () => { ctx.fillStyle = CREAM; ctx.beginPath(); ctx.arc(0, 1, 4.5, Math.PI, 0); ctx.closePath(); ctx.fill(); for (const x of [-2, 0.4, 2.6]) disc(x, -0.3, 0.8, '#8cc63f'); }),
+  JK('LINT · DEFINITELY NOT A MYSTERIOUS ALIEN GOO', () => { disc(0, 0, 4, 'rgba(90,140,255,0.25)'); ctx.fillStyle = '#6a8cff'; ctx.beginPath(); for (let k = 0; k < 9; k++) { const a = k * TAU / 9, r = 2 + (k * 7 % 3) * 0.5; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); ctx.fill(); }),
+  JK('DENTURES · PROPERTY OF A 75-YEAR-OLD SOLDIER', () => { ctx.fillStyle = '#e46a9c'; ctx.beginPath(); ctx.arc(0, 0, 4.5, 0.15, Math.PI - 0.15); ctx.lineTo(0, 1); ctx.closePath(); ctx.fill(); ctx.fillStyle = CREAM; for (let k = -3; k <= 3; k += 1.5) ctx.fillRect(k - 0.6, 1, 1.2, 1.8); }),
+  JK('GUMBALL-MACHINE ROBOT HEAD · BEEPS SARCASTICALLY', () => { disc(0, 1, 4, '#e4472d'); ctx.fillStyle = 'rgba(165,220,203,0.8)'; ctx.beginPath(); ctx.arc(0, -0.5, 3, Math.PI, 0); ctx.fill(); disc(-1.2, 2.2, 0.7, '#f0b43a'); disc(1.2, 2.2, 0.7, '#f0b43a'); }),
+  JK("SWEATY BILLIONAIRE'S QUARTERLY SHAREHOLDER CIRCLEJERK", () => {   // a cherry-red roadster with a dummy at the wheel, going nowhere at great expense
+    ctx.fillStyle = '#e4472d'; ctx.beginPath(); ctx.moveTo(-11, 1.5); ctx.lineTo(-10, -1.5); ctx.quadraticCurveTo(-6, -2.5, -3, -2.2); ctx.lineTo(1, -4.4); ctx.lineTo(4, -2.4); ctx.quadraticCurveTo(9, -2.2, 11, 0); ctx.lineTo(11, 1.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(165,220,203,0.7)'; poly([[1.2, -4.1], [3.4, -2.5], [1, -2.5]]); ctx.fill();
+    disc(-1.4, -4.6, 1.5, CREAM); ctx.fillStyle = CREAM; ctx.fillRect(-2.4, -3.4, 2, 2); disc(-1.4, -4.6, 0.8, '#13141d');   // the dummy in a spacesuit
+    for (const x of [-7, 7]) { disc(x, 1.8, 2.1, '#1d1b22'); disc(x, 1.8, 0.8, '#9a9a9a'); }
+  }),
+  JK("KNEE BRACE · HE'LL BE BACK FOR IT, MASTER WILL INSIST", () => { ctx.lineWidth *= 2; ctx.strokeStyle = '#9a9a9a'; ctx.beginPath(); ctx.moveTo(-1, -5); ctx.lineTo(-1, 5); ctx.moveTo(1.6, -5); ctx.lineTo(1.6, 5); ctx.stroke(); ctx.fillStyle = '#6f6b5f'; ctx.fillRect(-2.5, -1.5, 5.5, 3); }),
+];
 function drawJunk() {   // drifting satellites, rocks and the odd washing machine: just for atmosphere
-  const t = worldT(), far = FAR(), near = NEAR(); if (far <= 0.01) return;
+  const t = worldT(), far = FAR(), deep = DEEP(); if (far <= 0.01) return;
   for (const j of JUNK) {
-    const a = j.ph + j.w * t, x = Math.cos(a) * j.r, y = Math.sin(a) * j.r, p = proj(x, y, j.h), s = BS() * 0.8;
-    ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(t * j.spin); ctx.scale(s, s); ctx.globalAlpha = 0.75 * far; ctx.lineWidth = 1 / s; ctx.strokeStyle = INK;
-    if (j.kind === 0) { ctx.fillStyle = '#6f6b5f'; poly([[-4, -3], [3, -4], [5, 1], [1, 4], [-4, 2]]); ctx.fill(); }
-    else if (j.kind === 1) { ctx.fillStyle = '#2d4fae'; ctx.fillRect(-9, -2, 6, 4); ctx.fillRect(3, -2, 6, 4); ctx.fillStyle = CREAM; ctx.fillRect(-3, -3, 6, 6); }
-    else if (j.kind === 2) { ctx.fillStyle = CREAM; ctx.fillRect(-4, -5, 8, 10); disc(0, 1, 2.6, '#2a8c83'); }
-    else { ctx.fillStyle = '#b8935a'; ctx.beginPath(); ctx.arc(0, 0, 2.5, 0, TAU); ctx.fill(); }
+    const joke = j.kind >= 4, vis = joke ? deep : far; if (vis <= 0.01) continue;   // the movie-night junk only turns up when you're right up close
+    const a = j.ph + j.w * t, x = Math.cos(a) * j.r, y = Math.sin(a) * j.r, p = proj(x, y, j.h), s = BS() * (j.kind === 19 ? 1.5 : 0.8);
+    ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(t * j.spin); ctx.scale(s, s); ctx.globalAlpha = 0.75 * vis; ctx.lineWidth = 1 / s; ctx.strokeStyle = INK;
+    JUNK_KINDS[j.kind].draw();
     ctx.restore();
-    faded(near * 0.7, () => label(JUNK_NAMES[j.kind], p[0] + 9 * s, p[1] + 3, CREAM, 9, false));
+    faded(deep * (j.kind === 19 ? 1 : 0.7), () => label(JUNK_KINDS[j.kind].name, p[0] + (j.kind === 19 ? 15 : 9) * s, p[1] + 3, j.kind === 19 ? '#f0b43a' : CREAM, j.kind === 19 ? 10 : 9, false));   // the roadster gets gold lettering, naturally
   }
   ctx.globalAlpha = 1;
 }
-// Print texture: halftone dots shade the side facing away from the sun, like cheap two-colour printing.
+// Print texture: halftone dots shade the side facing away from the sun, like cheap two-color printing.
 function halftone(cx, cy, R, toSun, ink, soft) {
   const st = Math.max(2.4, R / 8), ux = Math.cos(toSun), uy = Math.sin(toSun);
   ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.clip(); ctx.fillStyle = ink;
@@ -3073,7 +3217,7 @@ function drawFix() {
   dots(f.path, 6, 2, '#a5dccb');
 }
 function drawRoutes() {
-  if ((G.mode === 'docked' || G.mode === 'countdown') && G.routes) {   // every lane you know, like a map app; the chosen one in colour
+  if ((G.mode === 'docked' || G.mode === 'countdown') && G.routes) {   // every lane you know, like a map app; the chosen one in color
     if (laneAnim.routes !== G.routes) laneAnim = { routes: G.routes, t0: nowS() };
     const cur = G.sel ? G.routes[G.sel] : null;
     if (cur !== laneAnim.sel) { if (laneAnim.sel) laneAnim.out = { r: laneAnim.sel, t0: nowS() }; laneAnim.sel = cur; }
@@ -3081,7 +3225,7 @@ function drawRoutes() {
     if (o) { const u = clamp((nowS() - o.t0) / 0.22, 0, 1); if (u >= 1) laneAnim.out = null; else { const path = routePath(o.r), m = Math.floor(path.length * (1 - u * u)); if (m > 1) dots(path.slice(0, m), 6, 2.2, '#f0b43a'); } }
     if (cur) drawRoute(cur, 0.95);   // the picked lane sits underneath the others
     let n = 0;
-    for (const k of laneOrder()) if (G.routes[k] && laneOpen(k) && k !== G.sel) {   // the other lanes follow on a beat later, in grey, one after another
+    for (const k of laneOrder()) if (G.routes[k] && laneOpen(k) && k !== G.sel) {   // the other lanes follow on a beat later, in gray, one after another
       const path = routePath(G.routes[k]), u = clamp((nowS() - laneAnim.t0 - 0.45 - n++ * 0.14) / 0.6, 0, 1); if (u <= 0) continue;
       const m = Math.max(2, Math.floor(path.length * (1 - Math.pow(1 - u, 3))));
       dots(u < 1 ? path.slice(0, m) : path, 7, 1.5, 'rgba(246,236,214,0.4)');
@@ -3180,7 +3324,7 @@ function drawPOI(i, q, T) {
   LOD.lab = lab0;
 }
 
-// ---- race and favour cards in the drawer ----
+// ---- race and favor cards in the drawer ----
 function raceCard(i) {
   if (G.race) {
     const R = G.race, me = raceElapsed();
@@ -3196,20 +3340,20 @@ function raceCard(i) {
     <div class="dim">Entry ${r.fee} cr · purse ${r.purse.join(' / ')} cr · vs Dusty Valentine, Rocket Rhonda, Slow Pete</div>
     <button class="btn hot" data-act="race" ${why || G.mode !== 'docked' ? 'disabled' : ''}>Enter the race<small>${why || 'fly the checkpoints in order, fastest total time wins'}</small></button></div>`;
 }
-function favourCard(i) {
+function favorCard(i) {
   const M = missionOffer(i); if (!M) return '';
-  return `<div class="favour"><div class="kicker">A FAVOUR · ${CHAR[STN[M.giver].who].name.toUpperCase()}</div><b>${M.title}</b><p>${M.brief}</p>
+  return `<div class="favor"><div class="kicker">A FAVOR · ${CHAR[STN[M.giver].who].name.toUpperCase()}</div><b>${M.title}</b><p>${M.brief}</p>
     <button class="btn" data-act="mission" ${G.mode !== 'docked' ? 'disabled' : ''}>Take it on<small>${rewardText(M.reward)}${M.timed ? ' · on the clock' : ''}</small></button></div>`;
 }
 function rewardText(r) { const b = []; if (r.money) b.push(`+${r.money} cr`); if (r.respect) b.push(`+${r.respect} respect`); if (r.item) b.push(ITEMS[r.item].name); if (r.rel) for (const k in r.rel) if (r.rel[k] > 0) b.push(`${CHAR[k].name} likes it`); return b.join(' · '); }
 function questsHtml() {
   const act = activeMissions(), past = MISSIONS.filter(M => G.missions[M.id] && G.missions[M.id].status !== 'active');
   const row = M => { const m = G.missions[M.id], left = m.by != null ? Math.max(0, m.by - G.T) : null;
-    const prog = M.id === 'survey' ? ` · readings ${Object.keys(m.visited).length}/3` : M.id === 'still' ? ` · days ${Object.keys(m.days).length}/3` : M.id === 'cream' ? ` · cream ${countItem('cream')}/2` : M.id === 'cow' ? (m.cow ? ' · Bessie aboard' : ' · find Bessie') : '';
+    const prog = M.id === 'survey' ? ` · readings ${Object.keys(m.visited).length}/3` : M.id === 'still' ? ` · days ${Object.keys(m.days).length}/3` : M.id === 'cream' ? ` · cream ${given(m, 'cream')}/2 handed over, ${countItem('cream')} in the hold` : M.id === 'cow' ? (m.cow ? ' · Bessie aboard' : ' · find Bessie') : '';
     return `<div class="quest ${m.status}"><div class="kicker">${CHAR[STN[M.giver].who].name.toUpperCase()} · ${m.status === 'active' ? 'IN PROGRESS' : m.status === 'done' ? 'DONE' : 'FAILED'}</div><b>${M.title}</b>${m.status === 'active' ? `<p>${M.brief}</p><div class="dim">${M.hint}${prog}${left != null ? ` · <b class="neg">${left.toFixed(0)}s left</b>` : ''}</div>` : ''}</div>`; };
   const races = RACES.map(r => `<div class="dim">${r.name}: days ${r.days.join(', ')} at ${STN[r.host].short}</div>`).join('');
   const H = G.heist, heist = !H ? (day() >= 4 ? '<p class="dim">Grin has a proposition for you at the Junkyard.</p>' : '') : `<div class="quest ${H.stage === 'done' ? 'done' : H.stage === 'failed' ? 'failed' : 'active'}"><div class="kicker">THE BIG SCORE · ${H.stage === 'recruit' ? 'PLANNING' : H.stage.toUpperCase()}</div>${['brains', 'distraction', 'inside'].map(r => `<div class="dim">${ROLES[r]}: <b>${crewOf(r) ? crewOf(r).name : 'needed'}</b></div>`).join('')}<div class="dim">Cased the joint: ${H.cased}/2 (once is enough; twice is clever)</div><p>${H.stage === 'recruit' ? (heistReady() ? 'Ready. Go to the Lucky Seven and run the job.' : 'Recruit a crew from your friends, then case the casino.') : H.stage === 'getaway' ? 'Get to the Junkyard before casino security catches up.' : H.stage === 'done' ? `Done. You kept ${H.take} credits.` : 'Caught. Fined, famous, and free.'}</p></div>`;
-  return `<section class="quests">${heist ? `<h3 style="margin-top:0">THE BIG SCORE</h3>${heist}` : ''}<h3 ${heist ? '' : 'style="margin-top:0"'}>FAVOURS (${act.length}/${MAX_MISSIONS})</h3>${act.length ? act.map(row).join('') : '<p>No favours on the go. Characters will ask when they know you; outposts have their own.</p>'}
+  return `<section class="quests">${heist ? `<h3 style="margin-top:0">THE BIG SCORE</h3>${heist}` : ''}<h3 ${heist ? '' : 'style="margin-top:0"'}>FAVORS (${act.length}/${MAX_MISSIONS})</h3>${act.length ? act.map(row).join('') : '<p>No favors on the go. Characters will ask when they know you; outposts have their own.</p>'}
     ${past.length ? `<h3>FINISHED</h3>${past.map(row).join('')}` : ''}<h3>RACE CALENDAR</h3>${races}</section>`;
 }
 // ---- the map: checkpoints, rival ghosts, quest stars ----
@@ -3271,14 +3415,14 @@ function actionsFor(x, i) {   // what you can do with this person, right here in
     const rows = [], H = G.heist, F = missionOffer(i), R = raceToday(i);
     if (heistCard(i)) rows.push(['heist', 'THE BIG SCORE', !H ? 'A proposition' : H.stage === 'recruit' && heistReady() && i === CASINO ? 'Run the job' : 'Recruit for the crew']);
     if (G.race) rows.push(['race', 'RACING', G.race.def.name]); else if (R) rows.push(['race', 'RACE DAY', R.name]);
-    if (F) rows.push(['favour', 'A FAVOUR', F.title]);
+    if (F) rows.push(['favor', 'A FAVOR', F.title]);
     if (rows.length) h += `<div class="arows">${rows.map(([k, kick, title]) => `<button class="arow" data-dlg="${k}"><span>${kick}</span><b>${title}</b><i>details ›</i></button>`).join('')}</div>`;
     else { const q = raceCard(i); if (q) h += q; }   // just the race calendar line
   }
   if (x.key === 'sprocket') h += garageHtml().replace(/<h3>[^<]*<\/h3>/, '');
   return h;
 }
-const hasBusiness = (x, i) => x.key === 'owner' ? !!(favourCard(i) || heistCard(i) || raceToday(i)) : x.key === 'sprocket';
+const hasBusiness = (x, i) => x.key === 'owner' ? !!(favorCard(i) || heistCard(i) || raceToday(i)) : x.key === 'sprocket';
 // ---- playtest mode: press ` (or open with ?dev) ----
 function toggleDev(on) { const el = document.getElementById('dev'); on = on == null ? el.className !== 'on' : on; el.className = on ? 'on' : ''; if (on) drawDev(); }
 function drawDev() {
@@ -3293,7 +3437,7 @@ function drawDev() {
   <div class="dg"><b>THE BIG SCORE</b>${B('heist', 'Start it')}${B('crew', 'Full crew, cased')}${B('tp', 'Go to casino', CASINO)}</div>
   <div class="dg"><b>WHERE THINGS ARE</b><ul>
     ${RACES.map(r => `<li>${r.name}: ${STN[r.host].short}, days ${r.days.join(', ')}</li>`).join('')}
-    ${MISSIONS.map(M => `<li>Favour "${M.title}": ${STN[M.giver].short} <i>${G.missions[M.id] ? G.missions[M.id].status : ''}</i></li>`).join('')}
+    ${MISSIONS.map(M => `<li>Favor "${M.title}": ${STN[M.giver].short} <i>${G.missions[M.id] ? G.missions[M.id].status : ''}</i></li>`).join('')}
     ${UPG.map(u => `<li>${u.name}: ${STN[u.at].short}, ${u.cost} cr <i>${G.up[u.id] ? 'owned' : u.why}</i></li>`).join('')}
     <li>The Big Score: Grin pitches it at the Junkyard from day 4 <i>${G.heist ? G.heist.stage : ''}</i></li>
     <li>Outposts found: ${POI_IDS.filter(i => G.found[i]).length} of ${POI_IDS.length}</li></ul></div>`;
@@ -3319,10 +3463,10 @@ function devAct(k, arg) {
 document.addEventListener('click', e => { const b = e.target.closest('[data-dev]'); if (b) { sfx.click(); devAct(b.dataset.dev, b.dataset.arg); } });
 if (typeof location !== 'undefined' && /[?&]dev\b/.test(location.search || '')) setTimeout(() => toggleDev(true), 300);
 
-// ---- detail dialog: favours, races and the heist, in full ----
+// ---- detail dialog: favors, races and the heist, in full ----
 
 function openDlg(kind) {
-  const body = kind === 'favour' ? favourCard(G.at) : kind === 'race' ? raceCard(G.at) : heistCard(G.at);
+  const body = kind === 'favor' ? favorCard(G.at) : kind === 'race' ? raceCard(G.at) : heistCard(G.at);
   if (body) openDlgHtml(body);
 }
 function closeDlg() { const el = document.getElementById('dlg'); if (el) { el.className = ''; el.innerHTML = ''; } }
@@ -3363,7 +3507,12 @@ function updateBubbles() {
   el.style.left = left + 'px'; el.style.top = top + 'px';
   if (el.style.setProperty) el.style.setProperty('--tx', clamp(c[0] - left - 9, 12, w - 30) + 'px');
   const sy0 = top - cam.off;   // where the bubble would start with no nudge; slide the view so all of it fits
-  cam.offT = clamp(sy0, hudBottom() + 60, innerHeight - 16 - h) - sy0;
+  // Only when the camera is on the dock or the whole system, and only a little: while you pan or follow the ship,
+  // the view stays where you put it, and a bubble whose dock is off-screen just hides.
+  const follow = cam.mode === 'dock' || cam.mode === 'system';
+  cam.offT = follow ? clamp(clamp(sy0, hudBottom() + 60, innerHeight - 16 - h) - sy0, -mapH * 0.3, mapH * 0.3) : 0;
+  const onScreen = c[0] > -40 && c[0] < mapW + 40 && c[1] > -40 && c[1] < mapH + 40;
+  el.style.visibility = onScreen ? '' : 'hidden';
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-bub]'); if (!b) return;
@@ -3381,7 +3530,7 @@ function openCards() {
   G.cardsDelta = d > 0 ? 20 : d < 0 ? -20 : 0; relAdd('grin', 1);
   G.greeting = d > 0 ? pick(['You win. Grin stares at the cards, then at you, then at the cards. "Again. Double or nothing. I\'ll bet the eye."', '"WHAT." Grin flips the table. Then he sets it back up, very calmly. "Again."'])
     : d < 0 ? pick(['"Pay up, sucker." Grin rakes in the credits with both hands and, somehow, a foot.', '"Read \'em and weep. Actually, just weep. Reading\'s optional." Grin pockets your money.', '"Ha! You play cards like a toaster plays the violin. Pay up."'])
-    : '"A tie? Disgusting. Nobody wins. My second favourite kind of loss."';
+    : '"A tie? Disgusting. Nobody wins. My second favorite kind of loss."';
   G.mode = 'encounter'; card.className = 'card'; modal.className = '';
   card.innerHTML = `<div class="band" style="--c:#e4472d"></div><div class="in"><div class="enc-head"><div class="por big">${portrait('grin')}</div><div><div class="kicker">THE JUNKYARD · BACK ROOM</div><h2>cards with captain grin</h2></div></div>
     <p style="font-size:13px">Three cards each. Highest total takes 20 credits.</p>
@@ -3524,8 +3673,16 @@ function rlDraw(c, now) {
 }
 
 // ============================ SPLASH ============================
+let SPLASH_HTML = null;   // the title screen as written; the rig editor draws over it, so put it back each time
 function showSplash() {
-  const s = document.getElementById('splash'); s.className = '';
+  const s = document.getElementById('splash'), si = s.querySelector('.splash-in'); s.className = '';
+  if (SPLASH_HTML == null) SPLASH_HTML = si.innerHTML; else si.innerHTML = SPLASH_HTML;
+  rigMode = null; RIG_VIEW = null; drawSplashSettings();
+  const d = SAVE.live ? { day: day(), money: G.money } : readSave(), nb = document.getElementById('newRun'), cw = document.getElementById('contWrap');
+  if (cw && nb) {
+    cw.innerHTML = d ? `<button class="btn hot go" onclick="continueSeason()">Continue season →<small>Day ${d.day} of ${CONFIG.seasonDays} · ${d.money} cr</small></button>` : '';
+    nb.className = d ? 'btn newrun' : 'btn hot go'; nb.textContent = d ? 'Start a new season' : 'Fire up the rig →';
+  }
   s.querySelector('.ttl').innerHTML = 'haul stars'.split('').map(ch => `<span>${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
   if (window.gsap) {
     gsap.from('#splash .ttl span', { y: 60, opacity: 0, duration: 0.7, stagger: 0.06, ease: 'back.out(1.7)' });
@@ -3533,11 +3690,38 @@ function showSplash() {
     gsap.to('#splash .burst', { rotation: 360, duration: 60, repeat: -1, ease: 'none' });
   }
 }
-function startSeason() {
+// ============================ SAVING ============================
+// The season saves itself whenever you're sat at a dock (and when you close the tab while docked).
+// Leave mid-flight and you pick up at the last dock you were at, with the fuel you had there.
+const SAVE_KEY = 'haulstars.save', SAVE = { live: false };   // live: a season is running in this tab
+function saveGame() {
+  if (!SAVE.live || !G || G.mode !== 'docked' || DW || G.ship) return;
+  const g = { ...G, routes: null, sel: null, route: null, search: null, progress: 0, dest: null, trail: [], enc: null, drain: null, dragging: false };
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 1, day: day(), money: G.money, at: G.at, world, rig: RIG, G: g })); } catch (e) { }
+}
+function readSave() { try { const d = JSON.parse(localStorage.getItem(SAVE_KEY)); return d && d.v === 1 && d.G ? d : null; } catch (e) { return null; } }
+function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } }
+function loadGame() {
+  const d = readSave(); if (!d) return false;
+  world = d.world; G = d.G; if (d.rig) RIG = d.rig;
+  G.mode = 'docked'; G.ship = null; G.countdown = 0;
+  lastDay = day(); lastMoney = lastResp = lastLanes = null;
+  hideModal(); renderPanel(); renderHud(); updateLive();
+  return true;
+}
+setInterval(saveGame, 2500);
+addEventListener('pagehide', saveGame);
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(); });
+function continueSeason() {
+  if (!SAVE.live && !loadGame()) return;
+  startSeason(true); toast(`Back on the road. Day ${day()}, ${STN[G.at] ? STN[G.at].short : 'somewhere'}.`);
+}
+function startSeason(resume) {
+  SAVE.live = true;
   au(); if (SND.ctx && SND.ctx.state === 'suspended') SND.ctx.resume(); sfx.go();
   const s = document.getElementById('splash');
   if (window.gsap) gsap.to(s, { opacity: 0, duration: 0.6, onComplete: () => s.className = 'gone' }); else s.className = 'gone';
-  if (guideOn()) setTimeout(() => startCoach(false), 900);
+  if (!resume && guideOn()) setTimeout(() => startCoach(false), 900);
 }
 
 // Title-screen settings: the guide, sound, and panel theme.
@@ -3565,11 +3749,13 @@ const COACH_STEPS = [
   { id: 'job', at: () => coachFold('jobs'), done: () => !!G.cargo,
     text: () => `First, a job. Everything on the board pays <b>credits</b> and has a <b>deadline</b>. Pick one and hit <b>Take it</b>.`, wait: 'take a job to carry on' },
   { id: 'lanes', at: () => coachFold('nav'), done: () => !!G.sel && !G.search, next: 'Got it',
-    text: () => `The navigator plots a few <b>lanes</b> to the drop-off. The <b>yellow</b> one on the map is picked; the grey ones are other ways there. Click a lane to compare: some are quicker, some save fuel.`, wait: 'the navigator is plotting…' },
+    text: () => `The navigator plots a few <b>lanes</b> to the drop-off. The <b>yellow</b> one on the map is picked; the gray ones are other ways there. Click a lane to compare: some are quicker, some save fuel.`, wait: 'the navigator is plotting…' },
   { id: 'launch', at: () => document.querySelector('.launch'), done: () => ['countdown', 'wait', 'fly', 'correct'].includes(G.mode),
     text: () => `Happy with it? Hit <b>Launch</b>, or press <b>space</b>. Your ship burns once, then coasts on gravity the rest of the way.`, wait: 'launch to carry on' },
   { id: 'fly', at: () => document.getElementById('hudBL'), done: () => G.mode === 'docked' && !G.ship,
     text: () => `You're coasting now. Use these to <b>speed up time</b> if it's slow going. If you drift off course, the navigator will offer a correction burn. It costs a little fuel.`, wait: 'enjoy the drive' },
+  { id: 'unload', at: () => document.querySelector('.unloadcard'), done: () => !unloadPending() && !G.slip,
+    text: () => `You made it. Cargo doesn't unload itself, though: hit <b>Unload</b> and sign the slip. No signature, no pay.`, wait: 'unload to carry on' },
   { id: 'home', at: () => document.querySelector('#hudTop .tbcol'), next: "Let's haul",
     text: () => `There you go, trucker. Deliveries pay <b>credits</b> and earn <b>respect</b>. Keep an eye on <b>fuel</b> and <b>hull</b> up here and top them up at docks.<p>And those <b>?</b> signals on the map? Fly out and see what's there. Some of the best stuff in the system is off the job board.</p>` },
 ];
