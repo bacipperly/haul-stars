@@ -2634,13 +2634,14 @@ function updateCamera(real) {
   cam.off += (cam.offT - cam.off) * k; cy = cy0 + cam.off;   // room for the action bubble under the dock
   ca = Math.cos(cam.ang); sa = Math.sin(cam.ang);
 }
+const zMulMax = () => cam.mode === 'free' ? 12.8 : 4;   // free pan counts zoom from the whole-system view, so it needs more headroom
 function camAct(m, arg) {
   if (m === 'ship' || m === 'system') { cam.mode = m; cam.zoomMul = 1; }
   else if (m === 'dock') { cam.mode = 'dock'; cam.dock = +arg; cam.zoomMul = 1; }
   else if (m === 'rotL') cam.angT -= Math.PI / 4;
   else if (m === 'rotR') cam.angT += Math.PI / 4;
-  else if (m === 'in') cam.zoomMul = clamp(cam.zoomMul * 1.25, 0.35, 4);
-  else if (m === 'out') cam.zoomMul = clamp(cam.zoomMul / 1.25, 0.35, 4);
+  else if (m === 'in') cam.zoomMul = clamp(cam.zoomMul * 1.25, 0.35, zMulMax());
+  else if (m === 'out') cam.zoomMul = clamp(cam.zoomMul / 1.25, 0.35, zMulMax());
   renderHud(); updateLive();
 }
 function focusUV() { return [ca * cam.fx - sa * cam.fy, sa * cam.fx + ca * cam.fy]; }
@@ -2655,6 +2656,12 @@ function unproj(sx, sy) {
 function planeT() { const z = cam.zoom, t = cam.tilt, [fu, fv] = focusUV(); ctx.setTransform(dpr * z * ca, dpr * z * t * sa, -dpr * z * sa, dpr * z * t * ca, dpr * (cx - z * fu), dpr * (cy - z * t * fv)); }
 function screenT() { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
 const BS = () => clamp(cam.zoom / cam.zFit, 0.8, 2.6);
+// Level of detail, like a road map: zoom out and the small print drops away; zoom in and finer print shows up.
+// LOD.z is 1 at the usual whole-system view, ~3 when following the ship or a dock.
+const LOD = { z: 1, lab: 1 };   // lab: how much of the map's lettering shows (all of it fades out at full zoom-out)
+function lodIn(a, b) { return clamp((LOD.z - a) / (b - a), 0, 1); }   // 0 below a, 1 above b
+const FAR = () => lodIn(0.55, 0.8), NEAR = () => lodIn(1.4, 2);
+function faded(a, fn) { if (a <= 0.01) return; const g = ctx.globalAlpha; ctx.globalAlpha = g * a; fn(); ctx.globalAlpha = g; }
 
 // ============================ ATMOSPHERE ============================
 const STARS = Array.from({ length: 340 }, () => ({ x: Math.random(), y: Math.random(), r: 0.4 + Math.random() * 1.3, c: Math.random() < 0.72 ? CREAM : Math.random() < 0.6 ? '#f0b43a' : '#e46a9c', ph: Math.random() * TAU, sp: 0.6 + Math.random() * 2.2 }));
@@ -2683,6 +2690,18 @@ function drawForeground() {
 }
 const SPARK = Array.from({ length: 18 }, () => ({ x: Math.random(), y: Math.random(), r: 3 + Math.random() * 5, c: Math.random() < 0.5 ? CREAM : '#f0b43a', ph: Math.random() * TAU, sp: 0.4 + Math.random() }));
 const JUNK = Array.from({ length: 16 }, (_, i) => ({ r: 170 + Math.random() * 380, ph: Math.random() * TAU, w: (0.04 + Math.random() * 0.06) * (Math.random() < 0.8 ? 1 : -1), kind: i % 4, spin: (Math.random() - 0.5) * 2, h: Math.random() * 16 }));
+// The belt: a wide band of pale pebbles between the Junkyard Ring and the wreck of the Valiant (which explains the wreck).
+// Each rock keeps its own slow Kepler orbit, so the inner edge drifts a touch faster than the outer.
+const BELT = { r0: 410, r1: 448, rocks: Array.from({ length: 620 }, () => { const u = (Math.random() * 2 - 1) * 0.8 + (Math.random() + Math.random() - 1) * 0.35; return { r: 430 + u * 40, ph: Math.random() * TAU, a: 0.8 + Math.random() ** 1.8 * 1.7, e: 0.45 + Math.random() * 0.5, rot: Math.random() * Math.PI, h: (Math.random() - 0.5) * 5, lit: Math.random() < 0.15 }; }) };
+function drawBelt() {
+  const t = worldT(), s = clamp(cam.zoom / cam.zFit, 0.45, 3.2), P = [new Path2D(), new Path2D()];
+  for (const k of BELT.rocks) {
+    const a = k.ph + kepler(k.r) * t, q = proj(Math.cos(a) * k.r, Math.sin(a) * k.r, k.h), rx = k.a * s, ry = rx * k.e;
+    if (q[0] < -10 || q[1] < -10 || q[0] > mapW + 10 || q[1] > mapH + 10) continue;
+    const Pk = P[k.lit ? 1 : 0]; Pk.moveTo(q[0] + rx * Math.cos(k.rot), q[1] + rx * Math.sin(k.rot)); Pk.ellipse(q[0], q[1], rx, ry, k.rot, 0, TAU);
+  }
+  screenT(); ctx.fillStyle = 'rgba(176,170,152,0.45)'; ctx.fill(P[0]); ctx.fillStyle = 'rgba(214,206,186,0.65)'; ctx.fill(P[1]);
+}
 const TRAFFIC = Array.from({ length: 3 }, (_, i) => ({ from: i % 3, to: (i + 1) % 3, t0: Math.random() * -20, dur: 14 + Math.random() * 10, col: ['#e46a9c', '#a5dccb', '#f0b43a'][i] }));
 const SUNP = [], COMETS = [], FX = [];
 const COMET_ORBITS = [{ a: 520, e: 0.78, w: 0.6, ph: 0.1 }, { a: 690, e: 0.83, w: 2.7, ph: 0.55 }, { a: 430, e: 0.7, w: 4.4, ph: 0.8 }];
@@ -2710,7 +2729,7 @@ function pulse(i, color) { FX.push({ i, t0: nowS(), dur: 1.4, color }); }
 function poly(pts) { ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); }
 function starPath(x, y, ro, ri, n, rot = 0) { const p = []; for (let i = 0; i < n * 2; i++) { const a = rot + i * Math.PI / n, r = i % 2 ? ri : ro; p.push([x + r * Math.cos(a), y + r * Math.sin(a)]); } poly(p); }
 function disc(x, y, r, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
-function label(t, x, y, c, size, narrow) { ctx.fillStyle = c; ctx.font = narrow ? `600 ${size}px 'Archivo Narrow', sans-serif` : `${size}px 'IBM Plex Mono', monospace`; ctx.fillText(t, x, y); }
+function label(t, x, y, c, size, narrow) { if (LOD.lab < 0.01) return; const ga = ctx.globalAlpha; ctx.globalAlpha = ga * LOD.lab; ctx.fillStyle = c; ctx.font = narrow ? `600 ${size}px 'Archivo Narrow', sans-serif` : `${size}px 'IBM Plex Mono', monospace`; ctx.fillText(t, x, y); ctx.globalAlpha = ga; }
 function pRing(x, y, r, c, w, dash) { ctx.strokeStyle = c; ctx.lineWidth = w / cam.zoom; ctx.setLineDash(dash ? dash.map(v => v / cam.zoom) : []); ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); ctx.setLineDash([]); }
 function pShadow(x, y, r) { planeT(); ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); screenT(); }
 function stem(a, b) { ctx.strokeStyle = 'rgba(246,236,214,0.35)'; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]); }
@@ -2733,21 +2752,41 @@ const WELL = { R0: 420, R1: 1750, sp: 40, bands: 9, pull: 4.4, w: 48 };
 function drawWells(t, style, lw) {
   const p = planetPos(t), k = picklePos(t), tw = nowS(), { R0, R1, sp, bands } = WELL, ext = Math.ceil(R1 / sp) * sp;
   const paths = Array.from({ length: bands + 1 }, () => new Path2D()), one = style ? paths[0] : null;
-  const run = (fx) => {   // one grid line, cut into pieces that each land in the band their distance puts them in
+  const run = (fx, lo = -ext, hi = ext, per = 1) => {   // one grid line, cut into pieces that each land in the band their distance puts them in
     let prev = null, pb = -1;
-    for (let u = -ext; u <= ext;) {
+    for (let u = lo; u <= hi + 1e-6;) {
       const [x, y] = fx(u), d = Math.hypot(x, y), q = d < R1 + sp ? proj(x, y, -wellDepth(x, y, p, k) - (d < 170 ? 3.2 * (1 - d / 170) ** 2 * Math.sin(d * 0.09 - tw * 2.6) : 0)) : null;   // heat shimmer close to the sun
       if (q && prev) { const b = one ? 0 : d < 230 ? bands : Math.min(bands - 1, Math.floor(clamp((d - R0) / (R1 - R0), 0, 0.999) * bands)), P = paths[b];
         if (b !== pb) P.moveTo(prev[0], prev[1]); P.lineTo(q[0], q[1]); pb = b; } else pb = -1;
-      prev = q; u += Math.hypot(x, y) < 760 ? sp / 4 : sp / 2;
+      prev = q; u += (Math.hypot(x, y) < 760 ? sp / 4 : sp / 2) / per;
     }
   };
-  for (let a = -ext; a <= ext; a += sp) { run(u => [a, u]); run(u => [u, a]); }
+  // A polar chart, like an old star atlas: rings round the sun every sp, spokes every 10° (every 30° run all the way in).
+  for (let r = sp; r <= R1; r += sp) run(a => [r * Math.cos(a), r * Math.sin(a)], 0, TAU, r);
+  for (let k = 0; k < 36; k++) { const a = k * TAU / 36; run(r => [r * Math.cos(a), r * Math.sin(a)], k % 3 ? 160 : CONFIG.sunRadius + 6, R1); }
   screenT(); ctx.lineWidth = lw || 1;
   if (one) { ctx.strokeStyle = style; ctx.stroke(one); return; }
   WELL.paths = paths;   // the cursor spotlight re-strokes these instead of rebuilding the grid
   for (let b = 0; b < bands; b++) { const f = 1 - b / bands; ctx.strokeStyle = `rgba(42,140,131,${(0.3 * f * f).toFixed(3)})`; ctx.stroke(paths[b]); }
   ctx.strokeStyle = 'rgba(60,175,162,0.5)'; ctx.stroke(paths[bands]);   // the throat of the sun's well, picked out so the weight reads
+  chartMarks(p, k);
+}
+// Atlas lettering on the chart: bearings round the outside, and highway mile markers out along one spoke.
+function chartMarks(p, k) {
+  const at = (r, a) => { const x = r * Math.cos(a), y = r * Math.sin(a); return proj(x, y, -wellDepth(x, y, p, k)); };
+  ctx.textAlign = 'center';
+  for (let d = 0; d < 360; d += 30) { const q = at(640, d * TAU / 360); label(d + '°', q[0], q[1] + 3, 'rgba(120,200,188,0.5)', 10, false); }
+  for (const r of [200, 400, 600]) { const q = at(r, TAU * 0.25); label('MILE ' + r, q[0] + 4, q[1] - 4, 'rgba(120,200,188,0.42)', 9, false); }
+  ctx.textAlign = 'left';
+}
+// Zoomed in close, the grid fills in between its lines: finer squares around whatever you're looking at.
+function drawFineGrid(T) {
+  const a = NEAR(); if (a <= 0.01) return;
+  const p = planetPos(T), k = picklePos(T), sp = WELL.sp, P = new Path2D(), lim = WELL.R0 + 120;
+  const line = (fx, lo, hi, st) => { let on = false; for (let u = lo; u <= hi + 1e-6; u += st) { const [x, y] = fx(u), q = proj(x, y, -wellDepth(x, y, p, k)); const vis = q[0] > -40 && q[1] > -40 && q[0] < mapW + 40 && q[1] < mapH + 40; if (!vis) { on = false; continue; } on ? P.lineTo(q[0], q[1]) : P.moveTo(q[0], q[1]); on = true; } };
+  for (let r = sp * 1.5; r <= lim; r += sp) line(u => [r * Math.cos(u), r * Math.sin(u)], 0, TAU, sp / 4 / r);   // half-rings
+  for (let j = 0; j < 72; j++) if (j % 2) { const u = j * TAU / 72; line(r => [r * Math.cos(u), r * Math.sin(u)], 160, lim, sp / 4); }   // 5° spokes
+  screenT(); ctx.lineWidth = 0.7; ctx.strokeStyle = `rgba(42,140,131,${(0.16 * a).toFixed(3)})`; ctx.stroke(P);
 }
 // A soft torch under the cursor: the grid and orbit lines near it glow brighter. Only the lines; the dark stays dark.
 const SPOT = { x: 0, y: 0, on: false, a: 0 };
@@ -2792,16 +2831,18 @@ function drawPlane(T) {
   for (const f of FX) { const u = (t - f.t0) / f.dur, q = stationPos(f.i, T); ctx.globalAlpha = 1 - u; pRing(q[0], q[1], CONFIG.captureRadius * (1 + u * 2.2), f.color, 2.5); }
   ctx.globalAlpha = 1; screenT();
 }
+const JUNK_NAMES = ['ROCK', 'SATELLITE (DEAD)', 'WASHING MACHINE', 'SPACE POTATO'];
 function drawJunk() {   // drifting satellites, rocks and the odd washing machine: just for atmosphere
-  const t = worldT();
+  const t = worldT(), far = FAR(), near = NEAR(); if (far <= 0.01) return;
   for (const j of JUNK) {
     const a = j.ph + j.w * t, x = Math.cos(a) * j.r, y = Math.sin(a) * j.r, p = proj(x, y, j.h), s = BS() * 0.8;
-    ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(t * j.spin); ctx.scale(s, s); ctx.globalAlpha = 0.75; ctx.lineWidth = 1 / s; ctx.strokeStyle = INK;
+    ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(t * j.spin); ctx.scale(s, s); ctx.globalAlpha = 0.75 * far; ctx.lineWidth = 1 / s; ctx.strokeStyle = INK;
     if (j.kind === 0) { ctx.fillStyle = '#6f6b5f'; poly([[-4, -3], [3, -4], [5, 1], [1, 4], [-4, 2]]); ctx.fill(); }
     else if (j.kind === 1) { ctx.fillStyle = '#2d4fae'; ctx.fillRect(-9, -2, 6, 4); ctx.fillRect(3, -2, 6, 4); ctx.fillStyle = CREAM; ctx.fillRect(-3, -3, 6, 6); }
     else if (j.kind === 2) { ctx.fillStyle = CREAM; ctx.fillRect(-4, -5, 8, 10); disc(0, 1, 2.6, '#2a8c83'); }
     else { ctx.fillStyle = '#b8935a'; ctx.beginPath(); ctx.arc(0, 0, 2.5, 0, TAU); ctx.fill(); }
     ctx.restore();
+    faded(near * 0.7, () => label(JUNK_NAMES[j.kind], p[0] + 9 * s, p[1] + 3, CREAM, 9, false));
   }
   ctx.globalAlpha = 1;
 }
@@ -2868,10 +2909,12 @@ function drawPlanet(p) {
   ctx.restore();
   halftone(c[0], c[1], R, Math.atan2(sun[1] - c[1], sun[0] - c[0]), 'rgba(19,20,29,0.8)');
   ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(c[0], c[1], R, 0, TAU); ctx.stroke();
-  label('OLD HEAVY', c[0] + R + 8, c[1] + 4, 'rgba(246,236,214,0.6)', 11, true);
+  faded(lodIn(0.5, 0.7), () => label('OLD HEAVY', c[0] + R + 8, c[1] + 4, 'rgba(246,236,214,0.6)', 11, true));
+  faded(NEAR() * 0.9, () => label('GAS GIANT · 1 MOON · DO NOT LAND', c[0] + R + 8, c[1] + 17, 'rgba(246,236,214,0.6)', 9, false));
 }
 // While the navigator works on a destination, say so right under that place's name.
 function calcLabel(i, x, y) {
+  if (LOD.lab < 0.01) return;
   if (DW && i === G.at) {   // killing time: a little mustard progress bar under the dock you're sat at
     const u = clamp((nowS() - DW.t0) / DW.dur, 0, 1); label(`KILLING TIME  +${(G.T - DW.from).toFixed(1)}s`, x, y, '#f0b43a', 11.5, true);
     ctx.fillStyle = 'rgba(240,180,58,0.25)'; ctx.fillRect(x, y + 4, 90, 3); ctx.fillStyle = '#f0b43a'; ctx.fillRect(x, y + 4, 90 * u, 3); return;
@@ -2907,7 +2950,7 @@ function drawSignal(i, c, bs, k) {   // an unknown signal: a halftone smudge you
   ctx.font = `600 ${15 * bs * k}px 'Archivo Narrow', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.lineWidth = 3; ctx.strokeStyle = '#13141d'; ctx.strokeText('?', c[0], c[1] + bs); ctx.fillStyle = '#e8fff8'; ctx.fillText('?', c[0], c[1] + bs);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  label('UNKNOWN SIGNAL', c[0] + 18 * bs * k, c[1] - 4, 'rgba(165,220,203,0.85)', 11.5, true);
+  faded(TGT.sel[i] || dockHover(i) ? 1 : lodIn(0.6, 0.85), () => label('UNKNOWN SIGNAL', c[0] + 18 * bs * k, c[1] - 4, 'rgba(165,220,203,0.85)', 11.5, true));
 }
 // Docks are busy places: the icon floats a little on its stem, a ripple goes out now and then like a radio
 // call, and a couple of tiny shuttles loop around it (behind it on the far side, in front on the near side).
@@ -2917,12 +2960,12 @@ function dockCall(i, q, col) {
   planeT(); ctx.globalAlpha = (1 - u) * 0.45; pRing(q[0], q[1], CONFIG.captureRadius * (1 + u * 1.4), col, 1.4); ctx.globalAlpha = 1; screenT();
 }
 function dockTraffic(i, c, bs, front, n) {
-  const t = nowS();
+  const t = nowS(), f = FAR(); if (f <= 0.01) return;
   for (let k = 0; k < n; k++) {
     const sp = (0.9 + k * 0.45) * (k % 2 ? -1 : 1), rx = (24 + k * 7) * bs, ry = (8 + k * 3) * bs;
     for (let j = 3; j >= 0; j--) {
       const a = t * sp + i * 2.3 + k * 2.6 - j * 0.1 * Math.sign(sp), isFront = Math.sin(a) > 0; if (isFront !== front) continue;
-      ctx.globalAlpha = j ? 0.35 - j * 0.08 : 0.95; disc(c[0] + Math.cos(a) * rx, c[1] + Math.sin(a) * ry, j ? 1.2 : 1.7, j ? '#f6ecd6' : k ? '#a5dccb' : '#f0b43a');
+      ctx.globalAlpha = (j ? 0.35 - j * 0.08 : 0.95) * f; disc(c[0] + Math.cos(a) * rx, c[1] + Math.sin(a) * ry, j ? 1.2 : 1.7, j ? '#f6ecd6' : k ? '#a5dccb' : '#f0b43a');
     }
   }
   ctx.globalAlpha = 1;
@@ -2936,7 +2979,14 @@ function dockHatch(shape, rot, away) {   // engraved ink hatching on the side of
   }
   ctx.stroke(); ctx.restore();
 }
+function dockDetail(i, x, y) {   // zoomed in: the fine print under a place's name. Returns how far it pushed things down.
+  const a = NEAR(); if (a <= 0.01) return 0;
+  const S = STN[i], bits = [CHAR[S.who] ? CHAR[S.who].name.toUpperCase() : null, S.fuel ? `FUEL ${S.fuel.toFixed(2)}` : 'NO FUEL', S.fix ? `FIX ${S.fix.toFixed(1)}` : 'NO REPAIRS'].filter(Boolean);
+  faded(a * 0.9, () => label(bits.join(' · '), x, y, CREAM, 9.5, false));
+  return 14 * a;
+}
 function drawDock(i, q, T) {
+  const lab0 = LOD.lab; if (dockHover(i) || dockSelected(i)) LOD.lab = 1;
   const bs = BS(), base = proj(q[0], q[1]), c = proj(q[0], q[1], 22), drop = G.cargo && G.cargo.to === i, t = nowS();
   const sc = proj(0, 0, CONFIG.sunRadius), away = Math.atan2(c[1] - sc[1], c[0] - sc[0]);
   c[1] += dockBob(i, bs);
@@ -2955,8 +3005,10 @@ function drawDock(i, q, T) {
   if (Math.sin(t * 4 + i * 2) > 0.2) disc(c[0], c[1] - 18 * bs * k, 2.2, i === 0 ? '#e4472d' : i === 1 ? '#f0b43a' : '#a5dccb');   // blinking beacon
   const lx = c[0] + 22 * bs * k + (k - 1) * 14;
   label(STN[i].name.toUpperCase(), lx, c[1] - 6, TGT.sel[i] ? '#f0b43a' : dockHover(i) ? '#fffaf0' : CREAM, 12.5, true);
-  if (drop) label('DROP-OFF', lx, c[1] + 9, '#e4472d', 11.5, true);
-  calcLabel(i, lx, c[1] + (drop ? 24 : 9));
+  const y2 = c[1] + 9 + dockDetail(i, lx, c[1] + 8);
+  if (drop) label('DROP-OFF', lx, y2, '#e4472d', 11.5, true);
+  calcLabel(i, lx, y2 + (drop ? 15 : 0));
+  LOD.lab = lab0;
 }
 function rocket(x, y, vx, vy, body, fin, flame) {
   const me = body === 'ME'; if (me) { body = PAINT(); fin = TRIM(); }
@@ -3049,9 +3101,10 @@ function drawCountdown() {
 }
 function draw() {
   const T = G.T, t = nowS();
-  drawBackground(); drawWells(T); drawSpot(T); drawPlane(T);
+  LOD.z = cam.zoom / cam.zFit; const lab = lodIn(0.4, 0.55); LOD.lab = lab;
+  drawBackground(); drawWells(T); drawFineGrid(T); drawSpot(T); drawPlane(T);
   if (G.trail.length > 1) { ctx.strokeStyle = 'rgba(246,236,214,0.6)'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]); ctx.beginPath(); G.trail.forEach(([x, y], i) => { const q = proj(x, y); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.stroke(); ctx.setLineDash([]); }
-  drawRoutes(); drawJunk(); drawRaceAndQuests(T);
+  drawBelt(); drawRoutes(); drawJunk(); drawRaceAndQuests(T);
   const items = [{ y: proj(0, 0)[1], draw: drawSun }], pp = planetPos(T);
   items.push({ y: proj(pp[0], pp[1])[1], draw: () => drawPlanet(pp) });
   STN.forEach((_, i) => { const q = stationPos(i, T); items.push({ y: proj(q[0], q[1])[1], draw: () => isPoi(i) ? drawPOI(i, q, T) : drawDock(i, q, T) }); });
@@ -3059,9 +3112,9 @@ function draw() {
   for (const tr of TRAFFIC) {   // background haulers going about their business
     const u = clamp((T - tr.t0) / tr.dur, 0, 1), a = stationPos(tr.from, T), b = stationPos(tr.to, T), mx = a[0] + (b[0] - a[0]) * u, my = a[1] + (b[1] - a[1]) * u, n = Math.hypot(mx, my) || 1, bulge = Math.sin(Math.PI * u) * 110;
     const x = mx + mx / n * bulge, y = my + my / n * bulge;
-    items.push({ y: proj(x, y)[1], draw: () => { ctx.globalAlpha = 0.6; rocket(x, y, b[0] - a[0], b[1] - a[1], tr.col, INK); ctx.globalAlpha = 1; } });
+    items.push({ y: proj(x, y)[1], draw: () => { const f = FAR(); if (f <= 0.01) return; ctx.globalAlpha = 0.6 * f; rocket(x, y, b[0] - a[0], b[1] - a[1], tr.col, INK); ctx.globalAlpha = 1; } });
   }
-  const dp = dustyPos(); items.push({ y: proj(dp[0], dp[1])[1], draw: () => { rocket(dp[0], dp[1], dp[2], dp[3], '#2a8c83', '#f0b43a', true); const s = proj(dp[0], dp[1]); label('DUSTY', s[0] + 12, s[1] + 16, '#a5dccb', 11, true); } });
+  const dp = dustyPos(); items.push({ y: proj(dp[0], dp[1])[1], draw: () => { rocket(dp[0], dp[1], dp[2], dp[3], '#2a8c83', '#f0b43a', true); const s = proj(dp[0], dp[1]); faded(lodIn(0.6, 0.85), () => label('DUSTY', s[0] + 12, s[1] + 16, '#a5dccb', 11, true)); } });
   if (G.ship) items.push({ y: proj(G.ship.x, G.ship.y)[1] + 0.5, draw: () => { const s = proj(G.ship.x, G.ship.y); label(RIG.name.toUpperCase(), s[0] + 12, s[1] + 18, 'rgba(246,236,214,0.7)', 10.5, true); } });
   if (G.ship) items.push({ y: proj(G.ship.x, G.ship.y)[1], draw: () => rocket(G.ship.x, G.ship.y, G.ship.vx, G.ship.vy, 'ME', 0, G.mode === 'fly' && simSpeed > 0 && G.T - G.lastBurnT < 1.2) });
   else if (G.at >= 0) { const p = stationPos(G.at, T), v = stationVel(G.at, T); items.push({ y: proj(p[0], p[1])[1] + 1, draw: () => rocket(p[0], p[1], v[0], v[1], 'ME', 0, G.mode === 'countdown') }); }
@@ -3099,14 +3152,16 @@ function drawPickle(T) {   // Little Pickle: small, green, striped, smells of vi
   for (let j = -2; j <= 2; j++) ctx.fillRect(-R, j * R * 0.38 - R * 0.06, 2 * R, R * 0.12);
   ctx.restore(); { const sn = proj(0, 0, CONFIG.sunRadius); halftone(c[0], c[1], R, Math.atan2(sn[1] - c[1], sn[0] - c[0]), 'rgba(19,20,29,0.75)'); }
   ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(c[0], c[1], R, 0, TAU); ctx.stroke();
-  label('LITTLE PICKLE', c[0] + R + 8, c[1] + 4, 'rgba(246,236,214,0.6)', 11, true);
+  faded(lodIn(0.5, 0.7), () => label('LITTLE PICKLE', c[0] + R + 8, c[1] + 4, 'rgba(246,236,214,0.6)', 11, true));
+  faded(NEAR() * 0.9, () => label('DWARF PLANET · BRINED', c[0] + R + 8, c[1] + 17, 'rgba(246,236,214,0.6)', 9, false));
 }
 function drawPOI(i, q, T) {
+  const lab0 = LOD.lab; if (dockHover(i) || dockSelected(i)) LOD.lab = 1;
   const bs = BS(), base = proj(q[0], q[1]), c = proj(q[0], q[1], 20), t = nowS(), known = found(i), drop = G.cargo && G.cargo.to === i;
   if (known) { c[1] += dockBob(i, bs); dockCall(i, q, STN[i].color || '#a5dccb'); }
   pShadow(q[0], q[1], 6); stem(base, c);
   const k = dockScale(i);
-  if (!known) { drawSignal(i, c, bs, k); calcLabel(i, c[0] + 18 * bs * k, c[1] + 11); return; }
+  if (!known) { drawSignal(i, c, bs, k); calcLabel(i, c[0] + 18 * bs * k, c[1] + 11); LOD.lab = lab0; return; }
   ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(bs * k, bs * k); ctx.lineWidth = 2 / bs; ctx.strokeStyle = INK;
   if (i === 3) { disc(0, 0, 9, '#a5dccb'); ctx.stroke(); disc(-3, -2, 2, '#6f9f90'); disc(3, 3, 1.5, '#6f9f90'); ctx.fillStyle = CREAM; ctx.beginPath(); ctx.arc(0, -8, 5, Math.PI, 0); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, -12); ctx.lineTo(7 + Math.sin(t) * 2, -18); ctx.stroke(); }
   if (i === 4) { ctx.fillStyle = '#4a4840'; poly([[-11, 6], [-7, -5], [4, -8], [11, 2], [6, 8]]); ctx.fill(); ctx.stroke(); for (let k = 0; k < 3; k++) { ctx.fillStyle = k % 2 ? '#f0b43a' : '#ef8a2a'; const h = 6 + Math.random() * 6; poly([[-6 + k * 5, -6], [-4 + k * 5, -6 - h], [-2 + k * 5, -6]]); ctx.fill(); } }
@@ -3118,9 +3173,11 @@ function drawPOI(i, q, T) {
   dockTraffic(i, c, bs * k * 0.8, true, 1);
   if (Math.sin(t * 3 + i) > 0.3) disc(c[0], c[1] - 16 * bs * k, 2, STN[i].color);
   const lx = c[0] + 18 * bs * k + (k - 1) * 12;
-  label(STN[i].name.toUpperCase(), lx, c[1] - 6, TGT.sel[i] ? '#f0b43a' : dockHover(i) ? '#fffaf0' : CREAM, 12, true);
-  if (drop) label('DROP-OFF', lx, c[1] + 8, '#e4472d', 11.5, true);
-  calcLabel(i, lx, c[1] + (drop ? 23 : 8));
+  faded(TGT.sel[i] || dockHover(i) || drop ? 1 : lodIn(0.45, 0.65), () => label(STN[i].name.toUpperCase(), lx, c[1] - 6, TGT.sel[i] ? '#f0b43a' : dockHover(i) ? '#fffaf0' : CREAM, 12, true));
+  const y2 = c[1] + 8 + dockDetail(i, lx, c[1] + 7);
+  if (drop) label('DROP-OFF', lx, y2, '#e4472d', 11.5, true);
+  calcLabel(i, lx, y2 + (drop ? 15 : 0));
+  LOD.lab = lab0;
 }
 
 // ---- race and favour cards in the drawer ----
@@ -3582,7 +3639,7 @@ addEventListener('mousemove', e => {
   if (pan) {
     const dx = e.clientX - pan.x, dy = e.clientY - pan.y;
     if (!pan.moved && Math.hypot(dx, dy) < 4) return;
-    if (cam.mode !== 'free') { cam.mode = 'free'; renderHud(); updateLive(); }
+    if (cam.mode !== 'free') { cam.zoomMul = cam.zoom / cam.zFit; cam.mode = 'free'; renderHud(); updateLive(); }   // keep the zoom you're at: no easing back out mid-drag
     pan.moved = true;
     const du = dx / cam.zoom, dv = dy / (cam.zoom * cam.tilt);
     cam.free = [pan.f[0] - (ca * du + sa * dv), pan.f[1] - (-sa * du + ca * dv)]; cam.fx = cam.free[0]; cam.fy = cam.free[1];
@@ -3605,7 +3662,7 @@ function mapTip(e) {   // hover a place on the map: what it is, and what clickin
 }
 cv.addEventListener('mousemove', e => { SPOT.x = e.clientX; SPOT.y = e.clientY; SPOT.on = true; TGT.hov = pan && pan.moved ? -1 : dockAt(e); });
 cv.addEventListener('mouseleave', () => { SPOT.on = false; TGT.hov = -1;  const el = document.getElementById('maptip'); if (el) el.className = ''; });
-cv.addEventListener('wheel', e => { e.preventDefault(); cam.zoomMul = clamp(cam.zoomMul * Math.exp(-e.deltaY * 0.0015), 0.35, 4); }, { passive: false });
+cv.addEventListener('wheel', e => { e.preventDefault(); cam.zoomMul = clamp(cam.zoomMul * Math.exp(-e.deltaY * 0.0015), 0.35, zMulMax()); }, { passive: false });
 function setSpeed(s) { if (s > 0) lastSpeed = s; simSpeed = s; renderHud(); updateLive(); }
 addEventListener('keydown', e => {
   if (e.key === '`' && !/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '')) { e.preventDefault(); toggleDev(); return; }
