@@ -269,7 +269,7 @@ footer .sp{flex:1}
 #ach.on{opacity:1}#ach .ak{font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.2em;color:var(--mustard)}#ach b{font:18px/1.2 'Major Mono Display',monospace;text-transform:lowercase;display:block;margin:3px 0}
 #ach p{margin:2px 0 4px;font-size:13px}#ach i{font-size:12px;color:var(--mint);font-style:normal}
 .almanac{font-size:12px;font-style:italic;color:var(--dim);border-left:3px solid var(--mustard);padding:2px 0 2px 8px;margin:10px 0 2px}.almanac b{font:700 10px 'Archivo Narrow',sans-serif;letter-spacing:.16em;font-style:normal;color:var(--ink)}
-.achlist{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}.achlist span{font:600 11.5px 'Archivo Narrow',sans-serif;border:1.5px solid var(--ink);padding:0 6px;background:var(--mustard)}.achlist span.no{background:transparent;opacity:.35}
+.achlist{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}.achlist span{font:600 11.5px 'Archivo Narrow',sans-serif;border:1.5px solid var(--ink);padding:0 6px;background:var(--mustard)}.achlist span.no{background:transparent;opacity:.5}
 #navsay{position:fixed;left:50%;bottom:92px;transform:translateX(calc(-50% - var(--P)/2));z-index:30;max-width:min(560px,60vw);display:flex;gap:9px;align-items:flex-start;background:var(--ink);color:var(--cream);border:2px solid var(--mint);padding:7px 12px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
 #navsay.on{opacity:1}#navsay b{font:700 10.5px 'Archivo Narrow',sans-serif;letter-spacing:.18em;background:var(--mint);color:var(--ink);padding:1px 6px;margin-top:1px}
 .inrow{display:flex;gap:6px;align-items:center}.inrow input{flex:1;min-width:0}
@@ -317,7 +317,7 @@ footer .sp{flex:1}
 #dlg.on{display:flex}
 .dlg-in{position:relative;width:min(440px,92%);max-height:84vh;overflow-y:auto;background:var(--paper);border:3px solid var(--ink);box-shadow:9px 9px 0 var(--tomato);padding:10px 16px 16px}
 .dlg-in .favor,.dlg-in .racecard,.dlg-in .heistcard{margin:8px 0}
-.dlg-x{position:absolute;right:8px;top:6px;width:26px;height:26px;border:2px solid var(--ink);background:var(--cream);font:700 16px/1 'IBM Plex Mono',monospace;cursor:pointer;z-index:2}.dlg-x:hover{background:var(--mustard)}
+.dlg-x{position:absolute;right:8px;top:6px;width:26px;height:26px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);font:700 16px/1 'IBM Plex Mono',monospace;cursor:pointer;z-index:2}.dlg-x:hover{background:var(--mustard)}
 /* playtest mode */
 #dev{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:90;width:330px;max-height:86vh;overflow-y:auto;display:none;background:var(--ink);color:var(--cream);border:2px solid var(--mint);box-shadow:5px 5px 0 var(--tomato);padding:10px 12px 12px;font-size:12px}
 #dev.on{display:block}#dev .dh{font:700 12px 'Archivo Narrow',sans-serif;letter-spacing:.2em;color:var(--mint);display:flex;justify-content:space-between}#dev .dh small{color:#a9a49a;letter-spacing:.08em}
@@ -363,6 +363,7 @@ footer .sp{flex:1}
 .co-dots{display:flex;gap:6px}.co-dots i{width:8px;height:8px;border-radius:50%;background:#f6ecd633}.co-dots i.on{background:#f0b43a}
 /* ---- dark mode ---- */
 html.dark{--paper:#15141a;--paper2:#1c1b22;--cream:#101015;--ink:#c9bfa9;--dim:#857e70;--dim2:#766f63;--line:#c9bfa91f;--shd:#030306;--tomato:#c4432e;--mustard:#cf9d3c;--mint:#8fbfb1;--pink:#c45f89}
+html.dark #splash{--paper:#efe4cc;--paper2:#e4d5b4;--ink:#1d1b22;--cream:#f6ecd6;--dim:#5b5850;--dim2:#6f6b5f;--line:#1d1b2233;--shd:#1d1b22;--tomato:#e4472d;--mustard:#f0b43a;--mint:#a5dccb;--pink:#e46a9c}   /* the title screen was always night: it keeps its own palette */
 html.dark #panel,html.dark .hud,html.dark .card,html.dark #coach,html.dark .wb,html.dark .tb{border-color:#4a4639}
 html.dark .achlist span{border-color:#1d1b22}html.dark .achlist span.no{background:transparent;border:1.5px dashed #4a4639;color:var(--dim);opacity:1}
 html.dark .heistcard{color:#f6ecd6;border-color:#4a4639}html.dark .gsv.none{color:var(--dim2)}html.dark .bmin{color:var(--ink)}html.dark #hint,html.dark #hud{color:#f6ecd6}html.dark .heistcard .dim{color:#d9c8d9}
@@ -373,6 +374,7 @@ html.dark .btn.hot,html.dark .st-fly,html.dark #panel header,html.dark .tab .n,h
 html.dark .btn.on,html.dark .chipbtn.on,html.dark footer .btn.on{background:var(--mustard);color:#1d1b22}
 html.dark .btn.unknown,html.dark .btn.sig{background:#16282a}
 html.dark .lt.ach .sq,html.dark .lrow.ach .sq{color:var(--mustard)}
+html.dark .lt.ach .sq,html.dark .lrow.ach .sq{background:#1d1b22;border-color:var(--mustard)}html.dark .ticker span{color:#1d1b22}html.dark .btn:disabled{opacity:.55}
 </style></head><body>
 <canvas id="map"></canvas>
 <div id="bubbles"></div>
@@ -596,10 +598,10 @@ const LANE_ORDER = ['plain', 'express', 'sling', 'sunward'];
 const LANE_MUL = {   // encounter weights by lane
   plain: { pirates: 0.5 }, express: { customs: 3, pirates: 0 }, sling: { debris: 2.5 }, sunward: { pirates: 4, customs: 0, grin_rescue: 2 } };
 const laneOpen = k => !LANES[k].need || G.up[LANES[k].need];
-// Dark mode: panels go dark; the map was always night. Remembered per browser.
+// Dark mode (the default): panels go dark; the map was always night. Light is remembered per browser if you pick it.
 const isDark = () => !!document.documentElement && !!document.documentElement.classList && document.documentElement.classList.contains('dark');
 function setTheme(t) { try { document.documentElement.classList.toggle('dark', t === 'dark'); localStorage.setItem('haulstars.theme', t); } catch (e) { } }
-try { if (localStorage.getItem('haulstars.theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) { }
+{ let t = null; try { t = localStorage.getItem('haulstars.theme'); } catch (e) { } if (t !== 'light') document.documentElement.classList.add('dark'); }   // dark unless you've picked light
 let G, simSpeed = 1, acc = 0, lastT = performance.now(), camR = 470, toastTimer = 0;
 const rnd = n => Math.floor(Math.random() * n), pick = a => a[rnd(a.length)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -2753,7 +2755,7 @@ function openDlgHtml(html) {
 function openLetter(id) {
   const x = TOASTS.find(y => y.id === +id); if (!x) return;
   openDlgHtml(`<div class="lmsg">${x.ach
-    ? `<div class="tach"><div class="kicker" style="color:var(--mustard)">NAVIGATOR · ACHIEVEMENT UNLOCKED</div><h2 style="color:var(--cream)">${x.ach[0]}</h2><p>${x.ach[1]}</p><i style="color:var(--mint);font-style:normal">${x.ach[2]}</i></div>`
+    ? `<div class="tach"><div class="kicker" style="color:var(--mustard)">NAVIGATOR · ACHIEVEMENT UNLOCKED</div><h2 style="color:#f6ecd6">${x.ach[0]}</h2><p>${x.ach[1]}</p><i style="color:var(--mint);font-style:normal">${x.ach[2]}</i></div>`
     : `<div class="kicker">MESSAGE · DAY ${x.day || day()}</div><p>${ltEsc(x.t)}</p>`}
     <div class="row"><button class="btn" data-ltx="${x.id}">Dismiss</button><button class="btn ghost" data-dlgclose="1">Keep it</button></div></div>`);
 }
