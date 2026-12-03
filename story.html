@@ -1306,7 +1306,6 @@ function launchRoute() {
   G.drain = { from: G.fuel, to: G.fuel - r.dv, t0: r.tL, dur: Math.max(0.5, r.arrive - r.delay) };
   pulse(G.at, '#e4472d');
   G.fuel -= r.dv; G.T = r.tL;
-  if (r.dv0 && r.dv0 > r.dv) setTimeout(sfx.quack, 650);   // the Q.U.A.C.K. fudging the fuel bill, audibly
   G.ship = launchState(G.at, r.tL, bx, by, r.target); G.trail = [[G.ship.x, G.ship.y]]; G.at = -1;
   G.enc = G.heist && G.heist.stage === 'getaway' ? { t: G.T + 1.2 } : Math.random() < Math.min(0.95, LANES[G.lane].chance * (overloaded() ? 1.6 : 1)) ? { t: G.T + 1.2 + Math.random() * 2.5 } : null;
   G.fixAt = simState(G.ship, r.target).hit ? 0 : G.T + 0.8;   // knocked off course? the navigator speaks up shortly
@@ -2900,10 +2899,24 @@ function engineUpdate(speed, on) {
     ENG.n = c.createBufferSource(); ENG.n.buffer = noiseBuf(c); ENG.n.loop = true; ENG.nf = c.createBiquadFilter(); ENG.nf.type = 'bandpass'; ENG.nf.Q.value = 0.8;
     ENG.ng = c.createGain(); ENG.ng.gain.value = 0; ENG.n.connect(ENG.nf).connect(ENG.ng).connect(c.destination); ENG.n.start();
   }
-  const t = c.currentTime, k = SND.on && on ? 1 : 0, s = Math.min(speed, 320);
+  const t = c.currentTime, k0 = SND.on && on ? 1 : 0, s = Math.min(speed, 320);
+  // With the Q.U.A.C.K. aboard the engine doesn't vroom, it quacks: a steady quack-quack that speeds up and
+  // climbs in pitch with the ship. A little of the rushing noise stays so it still feels like flying.
+  const duck = typeof G !== 'undefined' && G && G.up && G.up.qcd, k = duck ? 0 : k0;
+  if (duck && k0) {
+    if (!ENG.nextQ || ENG.nextQ < t - 1) ENG.nextQ = t + 0.05;
+    if (t >= ENG.nextQ) {
+      // Ships cruise around 50-150 and spike to ~300 diving past planets; map that range to a big, audible swing:
+      // a lazy quack... quack... at cruise, rising to a buzzing quackquackquack an octave up at full tilt.
+      const u = Math.sqrt(clamp((s - 45) / 220, 0, 1)), gap = 0.46 - u * 0.37, dur = Math.min(0.11, gap * 0.85);
+      const f = (420 + u * 560) * ((ENG.qi = (ENG.qi || 0) + 1) % 2 ? 1.08 : 1);
+      tone(f, 0, dur, 'sawtooth', 0.04, f * 0.62); tone(f * 1.1, 0.01, dur * 0.8, 'square', 0.015, f * 0.7);
+      ENG.nextQ = t + gap;
+    }
+  }
   ENG.o.frequency.setTargetAtTime(42 + s * 0.32, t, 0.15); ENG.o2.frequency.setTargetAtTime(42.7 + s * 0.32, t, 0.15);
   ENG.f.frequency.setTargetAtTime(160 + s * 4.5, t, 0.15); ENG.g.gain.setTargetAtTime(k * (0.025 + s / 320 * 0.03), t, 0.25);
-  ENG.nf.frequency.setTargetAtTime(250 + s * 7, t, 0.15); ENG.ng.gain.setTargetAtTime(k * (0.015 + s / 320 * 0.05), t, 0.25);
+  ENG.nf.frequency.setTargetAtTime(250 + s * 7, t, 0.15); ENG.ng.gain.setTargetAtTime((duck ? k0 * 0.35 : k) * (0.015 + s / 320 * 0.05), t, 0.25);
 }
 
 // ============================ CAMERA (isometric) ============================
