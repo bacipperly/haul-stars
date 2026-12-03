@@ -214,7 +214,7 @@ footer .sp{flex:1}
 .unloadcard{border:3px solid var(--ink);background:var(--mustard);color:#1d1b22;padding:8px 10px;margin:12px 0 4px;box-shadow:4px 4px 0 var(--tomato);animation:ulPulse 1.8s ease-in-out infinite}
 @keyframes ulPulse{0%,100%{box-shadow:4px 4px 0 var(--tomato)}50%{box-shadow:7px 7px 0 var(--tomato)}}
 .unloadcard .ul-row{display:flex;gap:10px;align-items:center;justify-content:space-between}.unloadcard .dim{color:#1d1b22b3}.unloadcard .neg{color:#9e2a17}
-.favor.handin .btn{margin-top:6px}.favready{background:var(--mint)}.favdone{position:relative;width:min(400px,74vw);overflow:hidden;padding:4px 6px 6px}.favdone p{font-size:13px}.favdone .btn{margin-top:12px}.fstamp{position:absolute;right:16px;top:64px;font:700 26px/1 'Archivo Narrow',sans-serif;letter-spacing:.12em;padding:6px 10px 4px;border:4px solid #2a8c83;color:#2a8c83;border-radius:4px;transform:rotate(-8deg);pointer-events:none;background:#f6ecd6cc}
+.favor.handin .btn{margin-top:6px}.favready{background:var(--mint)}.askdlg{width:min(360px,74vw)}.askdlg p{font-size:13px;margin:6px 0 12px}.favdone{position:relative;width:min(400px,74vw);overflow:hidden;padding:4px 6px 6px}.favdone p{font-size:13px}.favdone .btn{margin-top:12px}.fstamp{position:absolute;right:16px;top:64px;font:700 26px/1 'Archivo Narrow',sans-serif;letter-spacing:.12em;padding:6px 10px 4px;border:4px solid #2a8c83;color:#2a8c83;border-radius:4px;transform:rotate(-8deg);pointer-events:none;background:#f6ecd6cc}
 .slip{position:relative;box-sizing:border-box;width:min(400px,80vw);background:#f3ead2;color:#1d1b22;border:2px dashed #1d1b2266;padding:14px 18px 14px;font:13px 'IBM Plex Mono',monospace}
 .slip-h{display:flex;justify-content:space-between;font:700 15px 'Archivo Narrow',sans-serif;letter-spacing:.14em;border-bottom:3px double #1d1b22;padding-bottom:6px}
 .slip-to{font:600 11px 'Archivo Narrow',sans-serif;letter-spacing:.16em;margin:6px 0 4px;color:#1d1b22aa}
@@ -628,7 +628,12 @@ function newGame() {
   story(`Season opened. ${RIG.handle} rolled out of Mabel's in the ${RIG.name}, painted ${paintOf(RIG.paint).name}. Dusty Valentine tipped his fishbowl. It felt like a threat.`);
   if (paintIs('mustard')) relAdd('mabel', 1);
   if (paintIs('teal')) { relAdd('dusty', -1); story('Dusty saw your teal paint job and went very quiet.'); }
-  hideModal(); arriveAt(0, { quiet: true });
+  hideModal(); clearLeftovers(); arriveAt(0, { quiet: true });
+}
+// A new season starts clean: no letters, popups or dialogs left over from the last one.
+function clearLeftovers() {
+  TOASTS = []; drawToasts(); RL = null; G.raceField = null; navUntil = 0;
+  for (const id of ['dlg', 'ach', 'navsay']) { const el = document.getElementById(id); if (el) { el.className = ''; el.innerHTML = ''; } }
 }
 
 // ============================ PLACES TO DISCOVER ============================
@@ -1142,7 +1147,8 @@ function act(a, arg) {
   if (a === 'honk') { honk(); return; }
   if (a === 'mute') { SND.on = !SND.on; renderHud(); updateLive(); return; }
   if (a === 'menu') { MENU.open = !MENU.open; renderHud(); updateLive(); return; }
-  if (a === 'mainmenu') { MENU.open = false; renderHud(); updateLive(); if (!confirm('Head back to the main menu? Your season is saved, and you can pick it up from there.')) return; COACH.on = false; drawCoach(); setSpeed(1); const sp = document.getElementById('splash'); sp.style.opacity = ''; showSplash(); return; }
+  if (a === 'mainmenu') { MENU.open = false; renderHud(); updateLive(); askDlg('Head back to the main menu?', 'Your season is saved. You can pick it up from the title screen.', 'mainmenuGo', 'Main menu'); return; }
+  if (a === 'mainmenuGo') { COACH.on = false; drawCoach(); setSpeed(1); const sp = document.getElementById('splash'); sp.style.opacity = ''; showSplash(); return; }
   if (a === 'guide') { MENU.open = false; renderHud(); updateLive(); startCoach(true); return; }
   if (a === 'theme') { setTheme(isDark() ? 'light' : 'dark'); renderPanel(); renderHud(); updateLive(); return; }
   if (a === 'speed') { setSpeed(+arg); return; }
@@ -1182,7 +1188,8 @@ function act(a, arg) {
   else if (a === 'fix') { applyFix(); return; }
   else if (a === 'ignore') { if (G.mode === 'correct') G.mode = 'fly'; }
   else if (a === 'tow') { if (G.mode === 'fly' || G.mode === 'correct') openEncounter('adrift'); return; }
-  else if (a === 'newgame') { if (confirm('Abandon this season and start a new one?')) newGame(); return; }
+  else if (a === 'newgame') { askDlg('Start a new season?', 'This one ends here. Dusty will be insufferable about it.', 'newgameGo', 'New season'); return; }
+  else if (a === 'newgameGo') { newGame(); return; }
   renderPanel();
 }
 // Waiting at a dock plays out: the clock runs fast for a moment so you watch the planets slide round, then the
@@ -2734,6 +2741,10 @@ function drawToasts(fresh) {
   if (d && d.className === 'on' && typeof d.innerHTML === 'string' && d.innerHTML.includes('class="llist"')) openLetters();
 }
 function dismissLetter(id) { TOASTS = id === 'all' ? [] : TOASTS.filter(x => x.id !== +id); drawToasts(); }
+// An in-game "are you sure?", since some browsers quietly block the built-in confirm popup.
+function askDlg(title, sub, yes, yesLabel) {
+  openDlgHtml(`<div class="askdlg"><div class="kicker">ARE YOU SURE?</div><h2>${title}</h2><p>${sub}</p><div class="row"><button class="btn hot" data-act="${yes}">${yesLabel}</button><button class="btn" data-dlgclose="1">Keep playing</button></div></div>`);
+}
 function openDlgHtml(html) {
   const el = document.getElementById('dlg'), fresh = el.className !== 'on'; el.className = 'on';
   el.innerHTML = `<div class="dlg-in"><button class="dlg-x" data-dlgclose="1" title="Close (Esc)">×</button>${html}</div>`;
