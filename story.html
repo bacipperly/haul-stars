@@ -3043,8 +3043,15 @@ function starPath(x, y, ro, ri, n, rot = 0) { const p = []; for (let i = 0; i < 
 function disc(x, y, r, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
 function label(t, x, y, c, size, narrow) { if (LOD.lab < 0.01) return; const ga = ctx.globalAlpha; ctx.globalAlpha = ga * LOD.lab; ctx.fillStyle = c; ctx.font = narrow ? `600 ${size}px 'Archivo Narrow', sans-serif` : `${size}px 'IBM Plex Mono', monospace`; ctx.fillText(t, x, y); ctx.globalAlpha = ga; }
 function pRing(x, y, r, c, w, dash) { ctx.strokeStyle = c; ctx.lineWidth = w / cam.zoom; ctx.setLineDash(dash ? dash.map(v => v / cam.zoom) : []); ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); ctx.setLineDash([]); }
-function pShadow(x, y, r) { planeT(); ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); screenT(); }
-function stem(a, b) { ctx.strokeStyle = 'rgba(246,236,214,0.35)'; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]); }
+// Shadows land on the gravity grid itself (down in the wells), not on the flat plane above it, so you can see
+// where a body really sits. The ring of points follows the funnel, so a shadow on a steep slope stretches.
+function wellPt(x, y) { const pk = WELL.pk; return proj(x, y, pk ? -wellDepth(x, y, pk[0], pk[1]) : 0); }
+function pShadow(x, y, r) {
+  screenT(); ctx.fillStyle = 'rgba(0,0,0,0.42)'; ctx.beginPath();
+  for (let i = 0; i < 28; i++) { const a = i * TAU / 28, q = wellPt(x + r * Math.cos(a), y + r * Math.sin(a)); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
+  ctx.closePath(); ctx.fill();
+}
+function stem(a, b) { ctx.strokeStyle = 'rgba(246,236,214,0.5)'; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]); }
 function drawBackground() {
   const t = nowS(); plxTick(); screenT(); ctx.fillStyle = '#13141d'; ctx.fillRect(0, 0, mapW, mapH);
   for (const s of STARS) { const [ox, oy] = parallax(s.d); ctx.globalAlpha = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph)); disc(wrapTo(s.x * mapW + ox, mapW), wrapTo(s.y * mapH + oy, mapH), s.r, s.c); }
@@ -3063,6 +3070,7 @@ function wellDepth(x, y, p, k) { let d = 0; for (const [bx, by, m] of [[0, 0, CO
 const WELL = { R0: 420, R1: 1750, sp: 40, bands: 9, pull: 4.4, w: 48 };
 function drawWells(t, style, lw) {
   const p = planetPos(t), k = picklePos(t), tw = nowS(), { R0, R1, sp, bands } = WELL, ext = Math.ceil(R1 / sp) * sp;
+  if (!style) WELL.pk = [p, k];   // where the wells are this frame, for shadows
   const paths = Array.from({ length: bands + 1 }, () => new Path2D()), one = style ? paths[0] : null;
   const run = (fx, lo = -ext, hi = ext, per = 1) => {   // one grid line, cut into pieces that each land in the band their distance puts them in
     let prev = null, pb = -1;
@@ -3241,7 +3249,7 @@ function drawSun() {
   if (dg > 0.45) { ctx.globalAlpha = clamp((dg - 0.45) * 3, 0, 1) * (0.7 + 0.3 * Math.sin(now * 8)); label(G.ship ? 'TOO HOT' : 'CUTS IT CLOSE', c[0] + Math.cos(SUN.dir) * R * 4.4 - 24, c[1] + Math.sin(SUN.dir) * R * 4.4, '#e4472d', 12, true); ctx.globalAlpha = 1; }
 }
 function drawPlanet(p) {
-  const R = CONFIG.planetRadius * cam.zoom, base = proj(p[0], p[1]), c = proj(p[0], p[1], CONFIG.planetRadius + 8), sun = proj(0, 0, CONFIG.sunRadius);
+  const R = CONFIG.planetRadius * cam.zoom, base = wellPt(p[0], p[1]), c = proj(p[0], p[1], CONFIG.planetRadius + 8), sun = proj(0, 0, CONFIG.sunRadius);
   pShadow(p[0], p[1], CONFIG.planetRadius); stem(base, c);
   ctx.save(); ctx.translate(c[0], c[1]); ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.clip();
   ctx.fillStyle = '#b8935a'; ctx.fillRect(-R, -R, 2 * R, 2 * R);
@@ -3327,7 +3335,7 @@ function dockDetail(i, x, y) {   // zoomed in: the fine print under a place's na
 }
 function drawDock(i, q, T) {
   const lab0 = LOD.lab; if (dockHover(i) || dockSelected(i)) LOD.lab = 1;
-  const bs = BS(), base = proj(q[0], q[1]), c = proj(q[0], q[1], 22), drop = G.cargo && G.cargo.to === i, t = nowS();
+  const bs = BS(), base = wellPt(q[0], q[1]), c = proj(q[0], q[1], 22), drop = G.cargo && G.cargo.to === i, t = nowS();
   const sc = proj(0, 0, CONFIG.sunRadius), away = Math.atan2(c[1] - sc[1], c[0] - sc[0]);
   c[1] += dockBob(i, bs);
   dockCall(i, q, i === 0 ? '#e4472d' : i === 1 ? '#f0b43a' : '#a5dccb');
@@ -3547,7 +3555,7 @@ itemIcon = function (k) {
   return _itemIcon0(k);
 };
 function drawPickle(T) {   // Little Pickle: small, green, striped, smells of vinegar
-  const k = picklePos(T), R = CONFIG.pickleRadius * cam.zoom, base = proj(k[0], k[1]), c = proj(k[0], k[1], CONFIG.pickleRadius + 8);
+  const k = picklePos(T), R = CONFIG.pickleRadius * cam.zoom, base = wellPt(k[0], k[1]), c = proj(k[0], k[1], CONFIG.pickleRadius + 8);
   pShadow(k[0], k[1], CONFIG.pickleRadius); stem(base, c);
   ctx.save(); ctx.translate(c[0], c[1]); ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.clip();
   ctx.fillStyle = '#8cc63f'; ctx.fillRect(-R, -R, 2 * R, 2 * R); ctx.fillStyle = '#5f8f2a';
@@ -3559,7 +3567,7 @@ function drawPickle(T) {   // Little Pickle: small, green, striped, smells of vi
 }
 function drawPOI(i, q, T) {
   const lab0 = LOD.lab; if (dockHover(i) || dockSelected(i)) LOD.lab = 1;
-  const bs = BS(), base = proj(q[0], q[1]), c = proj(q[0], q[1], 20), t = nowS(), known = found(i), drop = G.cargo && G.cargo.to === i;
+  const bs = BS(), base = wellPt(q[0], q[1]), c = proj(q[0], q[1], 20), t = nowS(), known = found(i), drop = G.cargo && G.cargo.to === i;
   if (known) { c[1] += dockBob(i, bs); dockCall(i, q, STN[i].color || '#a5dccb'); }
   pShadow(q[0], q[1], 6); stem(base, c);
   const k = dockScale(i);
