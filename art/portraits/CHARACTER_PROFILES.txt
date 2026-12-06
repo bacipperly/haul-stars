@@ -1,0 +1,976 @@
+HAUL STARS · CHARACTER PROFILES
+For redrawing the portraits. Everything below comes from the game's own text, plus a short summary of each character.
+
+THE SETTING
+  You're a long-haul space trucker in a small solar system: a sun, a gas giant (Old Heavy), a little green dwarf
+  planet (Little Pickle), three main docks (Mabel's Truckstop, Port Bureaucratica, the Junkyard Ring) and a handful
+  of outposts you discover (Pip Observatory, the Scorch Café, the Wreck of the Valiant, Earl's Space Ranch, Comet
+  Camp, the Lucky Seven Casino). A season is 12 days. The story: Velvet Vance holds the foreclosure note on Mabel's
+  Truckstop, and the only way to save it is to win the Galactic Haul-Off against Dusty Valentine (and maybe rob
+  Vance's casino along the way).
+
+TONE
+  Saturday-morning sci-fi comedy. Campy rubber-suit aliens, warm working-class space truckers, dry jokes, nobody is
+  truly evil except the casino owner. The cast is recast deliberately: "campy rubber-suit aliens, and humans who
+  aren't all one shade". No literal ghosts or magic: weird things have funny, technical explanations.
+
+ART DIRECTION FOR THE PORTRAITS
+  · 24×24 pixel grid (the exported files are 480×480, one game pixel = 20×20 screen pixels).
+  · Each portrait has a flat background colour (listed per character) and a 1-pixel dark outline round the subject.
+  · Light comes from the top left: lighter on the upper left of a shape, darker on the lower right.
+  · Stick to the palette in palette.png where you can; new colours are fine, they'll be added.
+  · Faces should read at a glance at small sizes: one strong silhouette idea each (a hat, a fin, an eye).
+
+------------------------------------------------------------------------------------------------------------
+
+
+============================================================================================================
+MABEL   [mabel]
+============================================================================================================
+Role: runs Mabel's Truckstop
+Portrait background: #e46a9c pink
+
+WHO THEY ARE
+  The heart of the system. Runs Mabel's Truckstop, the diner every trucker stops at. Warm,
+  motherly, unflappable, calls everyone "hon". Her pie is legendary and she knows it. The whole
+  season is about saving her place: Velvet Vance holds the foreclosure note, and the purse from
+  the Galactic Haul-Off is the only way to pay it.
+
+HOW THEY LOOK NOW
+  Dark-skinned, round warm face, a tall puffy chef's hat, gold hoop earrings, rosy cheeks, a big
+  kind smile. Reads as the person who has fed every trucker in the system.
+  Design note from the code: Mabel: the heart of the truckstop. Chef hat, gold hoops, the look
+  of someone who has fed every trucker in the system.
+
+DRAWING NOTES
+  Keep: the chef hat silhouette, the hoops, the smile. She should feel like home.
+
+WHERE YOU FIND THEM: Mabel's Truckstop
+  Thing you can do there: Order the pie
+
+HEIST PITCH (if recruited for the casino job)
+  · as the distraction: "A pie cart in the lobby? Hon. Nobody walks past my pie. Nobody has ever
+  walked past my pie."
+
+FAVORS THEY ASK OF YOU
+  · The Great Cream Shortage: Mabel's out of cream, and the cherry pie isn't the same without
+  it. Bring her two crates of Space Cream from Earl's ranch.
+      When it's done: "Two whole crates! Hon, the pie is saved. Drinks are on me. Coffee. Coffee
+    is on me."
+
+SCENES THEY APPEAR IN
+  · Mabel's Annual Pie-Eating Contest: Twelve truckers, twelve pies, one trophy shaped like a
+  fork. Dusty is warming up his jaw in the corner. "You in, hon?"
+      Choices: Enter / Volunteer as judge / Watch from the back
+  · Trucker's Night at Mabel's: The jukebox (haunted) is playing, the lights are low, and Lou
+  the fry cook is passing around the karaoke mic.
+      Choices: Sing / Buy a round / Head to bed
+
+GIFTS THEY LIKE
+  Mabel's Lost Recipe Card, Mystery Egg, Space Chick, Fuzzy Dice, Solar Pie (To Go), Crate of
+  Space Cream
+
+HOW THEY REACT TO GIFTS
+  · Mabel goes quiet, then hugs you so hard your helmet fogs. "Pie No. 9. I thought it was gone
+  forever."
+  · Mabel hangs them over the register. "Now it's a real truck stop."
+  · Mabel tucks the egg under a heat lamp. "We'll raise it together, hon."
+  · The chick moves into the kitchen and is running it by lunch.
+
+============================================================================================================
+GOVERNOR POMP   [gov]
+============================================================================================================
+Role: runs Port Bureaucratica · three eyes, one monocle
+Portrait background: #f0b43a gold
+
+WHO THEY ARE
+  Governor Pomp runs Port Bureaucratica. Pompous, fussy, obsessed with forms and procedure ("I
+  have a form for sarcasm"). Secretly loves praise, especially about his hats. Misplaces one of
+  them all season.
+
+HOW THEY LOOK NOW
+  Lavender alien with an oversized egg-shaped head (the brain needs room), three eyes, a monocle
+  on the middle one with a cord, a tall black top hat with a red band, a blue official coat with
+  a gold star.
+  Design note from the code: Governor Pomp: three eyes, one monocle, and a brain so big he needs
+  a taller hat.
+
+DRAWING NOTES
+  Keep: three eyes plus the monocle, the too-tall hat, the official blue coat. Smug, stiff
+  posture.
+
+WHERE YOU FIND THEM: Port Bureaucratica
+  Thing you can do there: Compliment his hat
+
+FAVORS THEY ASK OF YOU
+  · The Hat Inquiry: The Governor's other hat has been missing all season. Find it. Return it.
+  Discreetly. Very discreetly.
+      When it's done: "My hat. MY HAT. You have done the Port a great service. I shall wear both
+    at once."
+
+SCENES THEY APPEAR IN
+  · Hat Inspection Day: Once a season, the Governor parades his hats past the dock workers.
+  Today's is three feet tall and has a smaller hat on top of it.
+      Choices: Applaud wildly / Present his missing hat / Laugh
+  · Port Day Parade: A brass band, three floats, and a twelve-foot inflatable Governor drift
+  past the dock. Someone hands you a flag and a kazoo.
+      Choices: March along / Heckle the float / Sell snacks to the crowd
+
+GIFTS THEY LIKE
+  The Duchess's Tiara, The Governor's Other Hat, Black Box Recorder, Royal Purple Jewel, Solar
+  Pie (To Go)
+
+HOW THEY REACT TO GIFTS
+  · The Governor puts it on immediately. He looks taller. He IS taller. "This changes
+  everything."
+  · "The Duchess's tiara! The Port is in your debt. Officially, and in writing, in triplicate."
+  · "Evidence! Excellent. I will lose it in a filing cabinet personally."
+
+============================================================================================================
+CAPTAIN GRIN   [grin]
+============================================================================================================
+Role: pirate, "retired"
+Portrait background: #2a8c83 teal
+
+WHO THEY ARE
+  Captain Grin, a pirate ("retired", with heavy quote marks) who runs the Junkyard Ring. A
+  lovable rogue: scrap dealer, gambler, makes bets on your behalf, has a past with his old crew
+  who mutinied. Loyal in his way.
+
+HOW THEY LOOK NOW
+  A red spiky star-shaped creature (think living sea urchin) with an eyepatch and strap, one
+  good eye, and an enormous grin with a single gold tooth.
+
+DRAWING NOTES
+  Keep: the spiky silhouette, the eyepatch, the gold tooth. All teeth, all charm.
+
+WHERE YOU FIND THEM: The Junkyard Ring
+  Thing you can do there: Cards with Grin
+
+FAVORS THEY ASK OF YOU
+  · Grin's Bet: Grin bet Dusty you could get from here to Comet Camp in under 30 seconds. "Don't
+  make me a liar. Well. Don't make me a loser."
+      When it's done: The monks radio Grin. You hear him whooping from across the system. Dusty
+    pays up, grumbling.
+
+SCENES THEY APPEAR IN
+  · A lifeboat shaped like a rubber boot: Inside: Captain Grin, the most wanted pirate in three
+  orbits, waving a white sock. His own crew repossessed his ship.
+      Choices: Haul him aboard / Radio the Governor / Pretend you didn't see him
+  · Junkyard auction: Sprocket bangs a wrench on a crate. "BEEP. LOT FOURTEEN. ONE MYSTERY
+  CRATE. CONTENTS UNKNOWN. POSSIBLY ALIVE. OPENING BID THIRTY."
+      Choices: Bid 30 / Pass
+  · One of Grin's stories: "Once I outran the entire Port navy with a toaster for an engine.
+  True story. Ask the toaster."
+      Choices: Believe every word / Call it a tall tale
+
+GIFTS THEY LIKE
+  The Duchess's Tiara, Pirate Doubloons, Star Map Fragment, Royal Purple Jewel, Solar Pie (To
+  Go)
+
+HOW THEY REACT TO GIFTS
+  · Grin bites it, then puts it on. "Fits. I knew it would. You're family now, trucker."
+  · "My doubloons! Well. Somebody's doubloons. Same thing, out here."
+  · Grin squints at the fragment and grins wider. "Now where did you get this?"
+
+============================================================================================================
+DUSTY VALENTINE   [dusty]
+============================================================================================================
+Role: 3x Trucker of the Year · never takes off the shades
+Portrait background: #e4472d red
+
+WHO THEY ARE
+  Dusty Valentine, three-time Trucker of the Year, your rival in the Haul-Off. Cocky racer, all
+  swagger, never takes off his shades. A riff on the cool rival racer archetype. Competitive but
+  not cruel; he races you, eats pies against you, and pays up when he loses a bet.
+
+HOW THEY LOOK NOW
+  Tan skin, a jaw like a cinder block, swept black hair, wraparound shades with a teal glint,
+  and a gold scarf that serves no purpose in space. Often shown inside a racing helmet bubble.
+  Design note from the code: Dusty: Racer X. Wraparound shades, a jaw like a cinder block, a
+  scarf that serves no purpose in space.
+
+DRAWING NOTES
+  Keep: the shades (never show his eyes), the jaw, the scarf flying.
+
+HEIST PITCH (if recruited for the casino job)
+  · as the distraction: Dusty looks at you for a very long time. "...Fine. But I'm doing it for
+  the drama, not for you. Mostly the drama."
+
+SCENES THEY APPEAR IN
+  · Dusty Valentine pulls alongside: The three-time Trucker of the Year taps his fishbowl and
+  points down the lane. "Race me, rookie. I could use a laugh."
+      Choices: Race him / Hand him his own signed photo / Tip your helmet / Cut him off
+  · Dusty Valentine, broken down: The three-time champion is drifting with his hood up and smoke
+  pouring out of the fishbowl. He sees you. He looks like he'd rather be eaten by the space
+  whale.
+      Choices: Give him a jump / Drive past, slowly / Call GNN
+  · Dusty's little secret: In the sun's glare you spot Dusty's rig nose-to-nose with a pirate
+  tanker, hose and all. Cheap, unregistered fuel. So that's how he's never late.
+      Choices: Report him to the Port / Keep it to yourself / Ask for hush money
+
+============================================================================================================
+TOW-TRUCK TERRY   [terry]
+============================================================================================================
+Role: towing · eight arms, no questions
+Portrait background: #2d4fae blue
+
+WHO THEY ARE
+  Tow-Truck Terry, an octopus who runs the tow service. Shows up when you crash or run out of
+  fuel. Laconic, practical, "eight arms, no questions". A blue-collar hero who has seen every
+  kind of wreck.
+
+HOW THEY LOOK NOW
+  Orange octopus with tentacles everywhere, a red trucker cap with a gold brim, small dark eyes,
+  a calm little smile, holding a wrench in one tentacle.
+  Design note from the code: Tow-Truck Terry: an octopus long-hauler. Never hand him anything
+  with your left hand.
+
+DRAWING NOTES
+  Keep: the trucker cap, the busy tentacles, the wrench. Calm face, busy arms.
+
+SCENES THEY APPEAR IN
+  · Terry on the radio: "Hey buddy. You're drifting out past where the maps give up. Want a tow?
+  40 credits. I take cash, card, or tears. Right hand only. Don't ask." Terry waves at you with
+  four of his eight arms.
+      Choices: Call the tow / Pay Terry in junk / Use the comet ice / I got this
+  · You kissed the sun: The paint is gone. So is your eyebrow. Terry was, somehow, already
+  nearby.
+      Choices: Get towed
+  · Fender bender, planet edition: You bounced off Old Heavy. Old Heavy did not notice. Your rig
+  noticed.
+      Choices: Get towed
+  · The engine just quit: A sad little cough, then silence. Your rig is done until someone fixes
+  it.
+      Choices: Get towed
+  · Terry's Tow Club: Tow-Truck Terry is in the dock bar, handing out laminated cards. "Join the
+  Tow Club! Thirty credits, and every tow after that is ten. You're practically a member
+  already, buddy."
+      Choices: Join / Not today
+  · You hit Little Pickle: It is small, it is green, and it was in the way. Your rig now smells
+  faintly of vinegar.
+      Choices: Get towed
+
+============================================================================================================
+SALVAGE   [salvage]
+============================================================================================================
+Portrait background: #2d4fae blue
+
+WHO THEY ARE
+  Not a person: a drifting salvage pod you can crack open on the road. Represents loot and luck.
+
+HOW THEY LOOK NOW
+  An orange crate, tumbling slightly, with straps, and a gold sparkle.
+
+DRAWING NOTES
+  A prop icon. Make it read as treasure at a glance.
+
+SCENES THEY APPEAR IN
+  · Something shiny, drifting: A cargo pod tumbles past with its latch blinking. Finders keepers
+  is technically the law out here. Technically.
+      Choices: Grab it / Leave it
+
+============================================================================================================
+A HITCHHIKER   [hitch]
+============================================================================================================
+Portrait background: #f0b43a gold
+
+WHO THEY ARE
+  A hitchhiker drifting in a space suit, thumb out, wanting a ride. Could be anyone, which is
+  the joke and the risk.
+
+HOW THEY LOOK NOW
+  A big round helmet bubble, a teal face inside with one eye bigger than the other, and a teal
+  gloved thumb up.
+
+DRAWING NOTES
+  Keep: the bubble helmet and the thumb. Slightly odd, slightly charming.
+
+SCENES THEY APPEAR IN
+  · Thumb out on a drifting rock: A stranger in a fishbowl helmet holds a sign: ANYWHERE BUT
+  HERE.
+      Choices: Pick them up / Keep driving
+
+============================================================================================================
+INSPECTOR BLINK   [customs]
+============================================================================================================
+Role: customs · one eye, removable
+Portrait background: #e46a9c pink
+
+WHO THEY ARE
+  Inspector Blink of customs. A by-the-book officer who inspects your cargo. Has one eye, and
+  takes it out to look closer.
+
+HOW THEY LOOK NOW
+  Green one-eyed alien, a blue cap with a gold badge, a blue uniform with a gold star, holding a
+  clipboard. The single eye is huge.
+  Design note from the code: Customs: Inspector Blink has one eye, and takes it out to look
+  closer.
+
+DRAWING NOTES
+  Keep: the one giant eye, the cap, the clipboard. Officious and suspicious.
+
+SCENES THEY APPEAR IN
+  · Customs skiff, lights flashing
+  · Dockside inspection
+      Choices: Slip them 40 credits / Flash the counterfeit permit / Let them open it / Drop the
+    Governor's name
+  · Random logbook audit: Clerk Fennimore would like to see your logbook. All of it. Now. He has
+  brought a magnifying glass for the purpose.
+      Choices: Hand it over / Spill coffee on it
+
+============================================================================================================
+LITTLE GREEN PIRATES   [pirates]
+============================================================================================================
+Portrait background: #e4472d red
+
+WHO THEY ARE
+  Little green pirates: a gang of small aliens who try to rob you on the road. More nuisance
+  than menace.
+
+HOW THEY LOOK NOW
+  Three small teal-green blobby heads, one bigger in the middle, mismatched eyes, little smirks,
+  a cutlass between them.
+
+DRAWING NOTES
+  Keep: three of them, cute-scary. They should look like they're about to get in over their
+  heads.
+
+SCENES THEY APPEAR IN
+  · Toll booth, pirate style: Three little green pirates in a teacup-shaped cutter. "Toll's 25
+  credits, meat-sack. Pay up or we get stabby." One is holding his sword upside down. It has not
+  dented his confidence.
+      Choices: Pay the toll / Pay in doubloons / Floor it / Drop Grin's name
+  · A job from Grin's crew: "The Captain says you're family," says a little green pirate. "Take
+  this crate to the Port. Don't open it. Don't let the inspectors open it. Two hundred credits."
+      Choices: Take the job / Politely decline
+
+============================================================================================================
+SPACE JUNK   [debris]
+============================================================================================================
+Portrait background: #1d1b22 near-black
+
+WHO THEY ARE
+  Space junk drifting through the lanes, sometimes with a surprise in it. The washing machines
+  are a running gag.
+
+HOW THEY LOOK NOW
+  A cream washing machine tumbling at an angle, teal porthole, red label, with a gold sparkle.
+
+DRAWING NOTES
+  Prop icon. The washing machine is the joke; lean into it.
+
+SCENES THEY APPEAR IN
+  · A whole laundromat, tumbling: Dozens of washing machines spin across the lane. Nobody knows
+  why. Nobody ever knows why.
+      Choices: Weave through / Burn around it
+
+============================================================================================================
+YOUR CARGO   [cargo]
+============================================================================================================
+Role: two jobs, one rig
+Portrait background: #ef8a2a orange
+
+WHO THEY ARE
+  Your cargo, used when you double up on jobs: two loads, one overloaded rig.
+
+HOW THEY LOOK NOW
+  Two wooden crates (tan) tilted against each other, with motion lines.
+
+DRAWING NOTES
+  Prop icon. Overloaded and wobbly.
+
+SCENES THEY APPEAR IN
+  · The load shifts
+
+============================================================================================================
+PROFESSOR QUILL   [quill]
+============================================================================================================
+Role: hermit astronomer
+Portrait background: #2d4fae blue
+
+WHO THEY ARE
+  Professor Quill, a hermit astronomer at Pip Observatory. Brilliant, distracted, kind, deeply
+  into very small, very far things. Gives you the Q.U.A.C.K. upgrade and the Stargazing Survey.
+  Delightfully deadpan ("Everything," when asked what's out there).
+
+HOW THEY LOOK NOW
+  Warm brown skin, a grey-white bun with a pencil stuck through it, big round glasses, and three
+  cardigans layered (pink, gold, teal).
+  Design note from the code: Professor Quill: three cardigans, a pencil in her bun, and glasses
+  for looking at very small far things.
+
+DRAWING NOTES
+  Keep: the bun and pencil, the glasses, the three cardigans. Cosy and clever.
+
+WHERE YOU FIND THEM: Pip Observatory
+  First visit: A tiny moon of Old Heavy, and on it a dome full of telescopes. A woman in three
+  cardigans waves you in. "A visitor! Nobody visits. Come look at the stars. They are mostly
+  fine."
+
+IN THEIR OWN WORDS
+  · "The stars say you will have a medium day. They are rarely wrong about medium."
+  · "Old Heavy wobbles a little every Tuesday. I have written forty papers about it. Nobody
+  reads them."
+  · "Tea? It is mostly moon dust. You get used to it."
+  · "I named a comet after my cat. The comet does not know."
+
+FIRST-MEETING OPTIONS
+  · Look through the telescope — Quill lets you have a peek. You see your own rig, very small,
+  and a smudge on the windshield you will now never unsee.
+  · Ask what's out there — "Everything," says Quill. "And a surprising amount of it is a sock."
+
+HEIST PITCH (if recruited for the casino job)
+  · as the brains: "Orbital mechanics, applied to a vault door? Finally, somebody asks me an
+  interesting question."
+
+FAVORS THEY ASK OF YOU
+  · The Stargazing Survey: Professor Quill needs readings from the Scorch Café, the Wreck of the
+  Valiant and Comet Camp. Just dock at each one. "The instruments do the rest. Mostly."
+      When it's done: "Marvellous data. Inconclusive, but marvellous. Here, take this map scrap.
+    I have too many."
+  · Don't Look in the Box: Professor Quill has built a Q.U.A.C.K.: a Quantum Uncertainty
+  Accounting & Course Kalculator. "It is certain about everything, as long as nobody checks. The
+  K is a quantum spelling." Carry it, unobserved, to three other docks so it can settle, then
+  bring it back to Pip.
+      When it's done: Quill bolts the box to your navigator with a strip of tape and great
+    confidence. It quacks once. "There. It is pronounced kwahk. It now knows exactly where you
+    are going, and has no idea how much fuel it took to get there. It rounds down. Do not tell
+    the Port."
+
+============================================================================================================
+FLAMBÉ   [flambe]
+============================================================================================================
+Role: fire-salamander chef
+Portrait background: #e4472d red
+
+WHO THEY ARE
+  Chef Flambé, a fire-salamander who runs the Scorch Café, a rock-diner right next to the sun.
+  Passionate French chef energy, permanently on fire, permanently fine. Weeps with joy when you
+  enjoy his food.
+
+HOW THEY LOOK NOW
+  Orange salamander head with flames rising behind it, three eyes, a white chef's hat, a toothy
+  grin, and a little blue neckerchief.
+  Design note from the code: Flambé: a fire-salamander chef, three eyes, permanently on fire,
+  permanently fine.
+
+DRAWING NOTES
+  Keep: the flames, the three eyes, the chef hat. Hot-headed in the literal sense.
+
+WHERE YOU FIND THEM: The Scorch Café
+  First visit: A rock skimming the sun, a neon sign that says EAT, and a three-eyed fire-
+  salamander chef in an asbestos apron who is very much on fire and completely fine about it.
+  "Welcome to the Scorch! Wipe your feet. Your feet are melting. Wipe them anyway."
+
+IN THEIR OWN WORDS
+  · "Everything here is cooked by the sun. Including me."
+  · "Cheapest fuel in the system. Solar powered. Do not ask how hot."
+  · "Pirates eat here on Tuesdays. Wear sunglasses. Also, wear sunglasses."
+  · "The special today is: hot. The special every day is: hot."
+
+FIRST-MEETING OPTIONS
+  · Order the special — It is on fire. It is supposed to be on fire. Chef Flambé watches you eat
+  it with tears in all of his eyes.
+  · Compliment the kitchen — "Mon dieu, a trucker with taste." Flambé lights a candle in your
+  honor. Then the curtains. Then the candle again.
+
+HEIST PITCH (if recruited for the casino job)
+  · as the distraction: "A distraction? I will set the dessert cart on fire. Beautifully. They
+  will weep, and then evacuate."
+
+FAVORS THEY ASK OF YOU
+  · Hot Delivery: The Governor ordered a Solar Pie. It must arrive at the Port within 25
+  seconds, while it is still dangerously hot.
+      When it's done: The Governor takes one bite and his monocle steams up. "Acceptable. Highly
+    acceptable."
+
+============================================================================================================
+CAPTAIN HOLLIS   [hollis]
+============================================================================================================
+Role: the Valiant's AI (doing a ghost bit)
+Portrait background: #13141d space
+
+WHO THEY ARE
+  Captain Hollis of the wreck of the Valiant. NOT a ghost: he's the ship's AI, a deepfake copy
+  of the real captain, built before the ship broke up. A brilliant hacker stuck in a dead wreck
+  for forty years, watching reruns of Nova Patrol, a cheesy 1970s space show. He opens with a
+  spooky ghost act on first contact, then drops it when he spots your working engine, because
+  you're his ticket out. Dry, funny, a little lonely. Culture-series Mind energy: hyper-capable,
+  playful, treats you as an equal. You can carry him out on a drive (the Nova Patrol Location
+  Tour) and he becomes your rig's AI.
+
+HOW THEY LOOK NOW
+  Currently drawn as a see-through ghost in a captain's hat. The new direction: a flickering
+  teal hologram of a ship's captain, with scanlines and glitches, captain's hat with a gold
+  badge.
+
+DRAWING NOTES
+  Keep: the captain's hat. Change: lose the bedsheet-ghost shape, make him a hologram
+  (scanlines, a glitch offset, a projector glow). He's pretending to be spooky; let a bit of the
+  ham show.
+
+WHERE YOU FIND THEM: Wreck of the Valiant
+  First visit: Out past the Junkyard, the broken halves of a great old freighter turn slowly in
+  the dark: the VALIANT. On the bridge, a flickering captain raises his arms. "Woooo. I am the
+  ghost of Captain Hollis. Begone." The hologram buffers. Then, much less spookily: "Hang on. Is
+  that a working engine? Okay, forget the ghost thing. Hi! I'm the ship's AI, built off the
+  captain before she broke up. Forty years out here with nothing but Nova Patrol reruns. Salvage
+  whatever you like. And maybe think about giving me a lift."
+
+IN THEIR OWN WORDS
+  · "We went down with all hands. The hands evacuated. I stayed. Nobody thinks to evacuate the
+  software."
+  · "Salvage what you like. I've catalogued all of it. Twice. Out of boredom."
+  · "The captain hauled cargo, like you. Then he hauled it into a comet. I have his memories of
+  it. Learn from both of us."
+  · "The accordion on the Mary Celestial? Not a ghost. Probably. I've been trying to hack it for
+  years. It plays polka back at me."
+
+FIRST-MEETING OPTIONS
+  · Salute the captain — Hollis salutes back, glitches, and salutes twice more. "Sorry. The
+  projector's been stuck on a loop since the crash. Everything has."
+  · Ask about the ghosts — "There are no ghosts. There's me, a cook-bot that still makes
+  breakfast for a crew of zero, and a lot of broken machinery I can talk into working for about
+  four seconds at a time. The moaning keeps scrappers off. You have an engine, so you get the
+  real me."
+  · Ask about Nova Patrol — "Two hundred and twelve episodes, 1974 to 1979. Wobbly sets. A robot
+  made out of a bin. I have watched every one about four thousand times and I would die for
+  Commander Zeta. Figuratively. I can't die. That's rather the problem."
+
+HEIST PITCH (if recruited for the casino job)
+  · as the inside: "Doors are just software with hinges. I've spent forty years opening and
+  closing the same broken airlock for fun. Plug me into your radio and get me off this wreck,
+  and a casino will feel like a holiday."
+
+FAVORS THEY ASK OF YOU
+  · The Captain's Log: Hollis wants the Valiant's black box back. "The real captain's last words
+  are on it. I learned to be him from those recordings, and I'd like to check I got the voice
+  right."
+      When it's done: Hollis plays the recording twice, matches the voice, and flickers a little
+    brighter. "Nailed it. Mostly. He said 'uh' a lot more than I do."
+  · The Nova Patrol Location Tour: Hollis has squeezed himself onto a drive the size of a
+  sandwich. The deal: give him a ride and he'll work for you. One condition. Nova Patrol was
+  "definitely filmed on location", and he wants to see the sets first: the lava planet from
+  episode 9 (the Scorch Café), the ice moon from the finale (Comet Camp) and Space Vegas from
+  episode 41 (the Lucky Seven Casino). Then take him to the Junkyard and have Sprocket plug him
+  in.
+      When it's done: Sprocket plugs the drive into your dash. "BEEP. THERE ARE TWO OF US NOW."
+    Hollis flickers onto the windscreen. "Right. Partners. I handle the pumps, the repair bays
+    and anyone who says the computer says no. You drive. And if we ever pass a Nova Patrol box
+    set, we are stopping."
+
+============================================================================================================
+COUSIN EARL   [earl]
+============================================================================================================
+Role: space rancher
+Portrait background: #8cc63f green
+
+WHO THEY ARE
+  Cousin Earl runs Earl's Space Ranch on a little moon of Little Pickle. Folksy space rancher:
+  lassos floating cows, sells Space Cream to Mabel. Gentle, warm, unhurried.
+
+HOW THEY LOOK NOW
+  Dark brown skin, a big white beard, a wide old tan hat "older than the system", a piece of
+  straw in his mouth, often inside a helmet bubble.
+  Design note from the code: Cousin Earl: rancher, white beard, hat older than the system.
+
+DRAWING NOTES
+  Keep: the hat, the beard, the straw. Easygoing.
+
+WHERE YOU FIND THEM: Earl's Space Ranch
+  First visit: Little Pickle is green, small, and smells faintly of vinegar. Orbiting it: a
+  barn. On the barn: a man in a cowboy hat and a fishbowl. "Howdy! Name's Earl. Them's my space
+  cows. Don't make eye contact, they get ideas."
+
+IN THEIR OWN WORDS
+  · "Cows float up here. Milking takes a lasso and faith."
+  · "Little Pickle's gravity is small but friendly. Like me."
+  · "Mabel buys my cream by the crate. Says it's the secret to the cherry pie. Don't tell her I
+  told you."
+  · "Lost a cow to the comet monks last week. She seems happier now."
+
+FIRST-MEETING OPTIONS
+  · Tip your hat to Earl — Earl tips his back. A cow floats past behind him and tips nothing,
+  because it is a cow.
+  · Pet a space cow — The cow allows it, then gently headbutts you across the barn. Earl says
+  that means she likes you. Earl may be lying.
+
+FAVORS THEY ASK OF YOU
+  · Cow on the Loose: Bessie floated off again. Last seen drifting near the Wreck of the
+  Valiant. Bring her home.
+      When it's done: "Bessie! You rascal." Earl hugs the cow. The cow tolerates it. Earl hands
+    you a crate of cream.
+
+============================================================================================================
+THE JELLYFISH MONKS   [monks]
+============================================================================================================
+Role: very calm, very squishy
+Portrait background: #13141d space
+
+WHO THEY ARE
+  The Jellyfish Monks of Comet Camp. A dozen jellyfish in orange robes living on a comet that
+  orbits the wrong way. Serene, wise, say very little. Mend your hull if you sit with them;
+  teach the Practice of Stillness.
+
+HOW THEY LOOK NOW
+  A glowing lavender jellyfish bell with tentacles hanging down, peaceful closed eyes, wearing
+  an orange robe with a string of gold prayer beads.
+  Design note from the code: The Comet Monks: jellyfish, in robes, saying nothing beautifully.
+
+DRAWING NOTES
+  Keep: the glow, the robe, the closed eyes. The calmest face in the game.
+
+WHERE YOU FIND THEM: Comet Camp
+  First visit: The comet is moving the wrong way around the sun, and on it a dozen jellyfish in
+  orange robes float perfectly still, glowing softly. One opens an eye. "You came the long way.
+  Good. The long way is the way." He closes the eye.
+
+IN THEIR OWN WORDS
+  · "We orbit backwards so we can see where we've been."
+  · "Rest here. The comet does not hurry, and neither shall you."
+  · "Your hull is tired. So are you. Sit."
+  · "Dusty Valentine came once. He could not sit still. We have not forgotten."
+
+FIRST-MEETING OPTIONS
+  · Sit down quietly — You sit. Nobody speaks. After a while the head monk nods once, which you
+  are told later is basically a parade.
+  · Ask why it goes backwards — The monk opens one eye. "Why do you go forwards?" You do not
+  have a good answer. You think about it for the rest of the day.
+
+FAVORS THEY ASK OF YOU
+  · The Practice of Stillness: "Return to us on three different days. That is the whole lesson."
+      When it's done: "You have learned to come back. Sit whenever you like now. It will cost
+    you no time at all."
+
+============================================================================================================
+A SPACE WHALE   [whale]
+============================================================================================================
+Portrait background: #13141d space
+
+WHO THEY ARE
+  A space whale: a huge gentle creature you meet in the lanes. Majestic, a little sad, very old.
+
+HOW THEY LOOK NOW
+  A big blue whale in profile with a pale belly stripe, a kind eye, and a gold star nearby.
+
+DRAWING NOTES
+  Make it feel enormous even in a small frame.
+
+SCENES THEY APPEAR IN
+  · A space whale crosses the lane: It is the size of a small moon and in no hurry whatsoever.
+  It looks at you with one enormous, kind eye.
+      Choices: Wait for it to pass / Honk / Ride in its wake
+
+============================================================================================================
+THE PEMBERTON FAMILY   [family]
+============================================================================================================
+Portrait background: #e46a9c pink
+
+WHO THEY ARE
+  The Pemberton family: a family on a road trip in their space RV who flag you down. Wholesome
+  and slightly chaotic.
+
+HOW THEY LOOK NOW
+  Currently a tan RV with three windows and little faces. The pixel redraw shows the family
+  themselves in matching red holiday sweaters.
+
+DRAWING NOTES
+  Either works: the RV is the bit, the family is the heart.
+
+SCENES THEY APPEAR IN
+  · A minivan rocket, out of gas: A family of five waves from a wood-paneled minivan rocket. The
+  kids have drawn HELP on the window in ketchup.
+      Choices: Give them 10 fuel / Sell them 10 fuel / Wave and keep going
+  · A lost kid at the Port: A small Pemberton in a fishbowl helmet is wandering the gantry,
+  crying into a juice box. Their minivan rocket is nowhere in sight.
+      Choices: Help find their family / Hand them to Clerk Fennimore
+
+============================================================================================================
+A MIME   [mime]
+============================================================================================================
+Portrait background: #2d4fae blue
+
+WHO THEY ARE
+  A mime adrift in space. Nobody can hear you scream in space, which is ideal for a mime.
+
+HOW THEY LOOK NOW
+  White face, black beret, painted eyebrows, red lips, inside a helmet bubble.
+
+DRAWING NOTES
+  Keep: beret, white face, red lips. Silent but expressive.
+
+SCENES THEY APPEAR IN
+  · A mime in a bubble: A mime drifts alongside in a soap-bubble pod and mimes, with great
+  urgency, opening a box and selling you whatever is inside.
+      Choices: Buy the invisible thing / Mime "no thank you" / Pop the bubble
+
+============================================================================================================
+PORT PATROL   [patrol]
+============================================================================================================
+Portrait background: #e4472d red
+
+WHO THEY ARE
+  Port patrol: the Port's police cruiser that pulls you over or chases you.
+
+HOW THEY LOOK NOW
+  A blue cruiser front with a red and a blue siren light and a gold grille.
+
+DRAWING NOTES
+  Make it read as "uh oh" instantly.
+
+SCENES THEY APPEAR IN
+  · High-speed chase!: A battered getaway pod screams past, chased by a Port patrol skiff
+  flashing every light it owns. The radio crackles: "Citizen! Block that pod!"
+      Choices: Block the getaway pod / Accidentally get in the patrol's way / Stay out of it
+  · Casino security on your tail: Three pink security skiffs with LUCKY SEVEN stenciled on their
+  noses come screaming out of the dark.
+      Choices: Dump some loot to slow them / Floor it / Honk the getaway horn
+
+============================================================================================================
+GNN RADIO   [radio]
+============================================================================================================
+Portrait background: #f0b43a gold
+
+WHO THEY ARE
+  GNN Radio, the Galactic News Network. Reports on your exploits, runs quizzes, spins every
+  story.
+
+HOW THEY LOOK NOW
+  A black studio microphone on a stand, with "GNN" in red.
+
+DRAWING NOTES
+  A prop icon. Big, bold, on-air.
+
+SCENES THEY APPEAR IN
+  · GNN call-in quiz, live!: "You're live on GNN, trucker! For 40 credits: What does Captain
+  Grin wave when he needs rescuing?"
+      Choices: Pie / Screws / Your ship
+
+============================================================================================================
+THE MARY CELESTIAL   [ghost]
+============================================================================================================
+Portrait background: #13141d space
+
+WHO THEY ARE
+  The Mary Celestial, a derelict freighter with flickering lights and an unexplained accordion
+  playing on board. Spooky but never confirmed haunted (in this universe there are no literal
+  ghosts).
+
+HOW THEY LOOK NOW
+  A grey freighter silhouette, a few lit gold windows, one dark, with music drifting out.
+
+DRAWING NOTES
+  Keep it eerie and ambiguous. The accordion is the joke.
+
+SCENES THEY APPEAR IN
+  · A derelict freighter, lights flickering: The hull says MARY CELESTIAL. Her lights blink in
+  no pattern at all. Something on board is playing an accordion.
+      Choices: Board her / Hail her / Floor it out of there
+
+============================================================================================================
+JUNCTION 9   [jam]
+============================================================================================================
+Portrait background: #ef8a2a orange
+
+WHO THEY ARE
+  Junction 9, a space traffic jam. Everyone honking, nobody moving.
+
+HOW THEY LOOK NOW
+  Rows of cream rounded ships packed together, with a red traffic light above.
+
+DRAWING NOTES
+  A prop/scene icon. Gridlock.
+
+SCENES THEY APPEAR IN
+  · Traffic jam at Junction 9: Forty trucks, two pirates, a hearse and a marching band are stuck
+  at a junction beacon that has been on red since the Big Bang.
+      Choices: Lean on the horn / Wait it out / Squeeze through the gap
+
+============================================================================================================
+GIZMO, A DELIVERY ROBOT   [gizmo]
+============================================================================================================
+Portrait background: #e46a9c pink
+
+WHO THEY ARE
+  Gizmo, a small delivery robot. Sweet and earnest; can join the casino heist and fit through
+  the air vents.
+
+HOW THEY LOOK NOW
+  A grey box robot with a dark screen face showing a red heart, an antenna, little wheels.
+
+DRAWING NOTES
+  Keep the heart screen. Small, brave, adorable.
+
+HEIST PITCH (if recruited for the casino job)
+  · as the inside: "BEEP. SPROCKET SAYS YOU ARE TRUSTWORTHY. I FIT IN AIR VENTS. I FIT IN MOST
+  THINGS. DO NOT ASK."
+
+SCENES THEY APPEAR IN
+  · A lovesick robot: A little delivery robot named Gizmo flags you down. Its screen shows a
+  pixel heart. "PLEASE DELIVER THIS TO SPROCKET AT THE JUNKYARD. DO NOT READ IT. IT IS A POEM."
+      Choices: Take the letter / Read it first / Not my department
+
+============================================================================================================
+THE TAX COLLECTOR   [taxman]
+============================================================================================================
+Portrait background: #a5dccb pale teal
+
+WHO THEY ARE
+  The tax collector. Comes for his cut. Dry, joyless, very thorough.
+
+HOW THEY LOOK NOW
+  Pale face, a flat blue cap, small rectangular glasses, a thin line mouth, holding a big
+  ledger.
+
+DRAWING NOTES
+  Keep: the rectangular glasses, the ledger. Zero fun, which is funny.
+
+SCENES THEY APPEAR IN
+  · The Governor's tax collector: A man in a tiny official rowboat-rocket announces that lane-
+  use tax is due: 15 credits. He has a receipt book and no sense of humor.
+      Choices: Pay up / Argue / Hand him the Governor's hat
+
+============================================================================================================
+A FAN   [fan]
+============================================================================================================
+Portrait background: #f0b43a gold
+
+WHO THEY ARE
+  A fan who recognises you and wants an autograph. Starstruck.
+
+HOW THEY LOOK NOW
+  Orange round face, a big happy open mouth, holding up a sign with a red heart.
+
+DRAWING NOTES
+  Keep the sign and the excitement.
+
+SCENES THEY APPEAR IN
+  · A fan... sort of: Someone is waving a sign that says I ♥ DUSTY. They are absolutely certain
+  you are Dusty.
+      Choices: Sign as Dusty / Correct them
+
+============================================================================================================
+GRIN'S OLD CREW   [mutineers]
+============================================================================================================
+Portrait background: #13141d space
+
+WHO THEY ARE
+  Grin's old crew, the ones who mutinied. They turn up wanting something from their old captain.
+
+HOW THEY LOOK NOW
+  Three teal heads with red bandanas, one big eye each, flat unimpressed mouths.
+
+DRAWING NOTES
+  Keep the matching bandanas. Rough, grudge-holding.
+
+SCENES THEY APPEAR IN
+  · Grin's old crew blocks the lane: The pirates who repossessed Grin's ship have him on their
+  wanted list now. "We know you fished him out of that boot. Where is he hiding?"
+      Choices: Lie through your teeth / Tell them about the Junkyard / Radio Grin for backup
+
+============================================================================================================
+THE DUCHESS'S ENVOY   [envoy]
+============================================================================================================
+Portrait background: #2d4fae blue
+
+WHO THEY ARE
+  The Duchess's envoy: a royal messenger from a grand off-map court, fussy and formal.
+
+HOW THEY LOOK NOW
+  A tall white powdered wig, a pale face, a small mouth, a gold star by the head.
+
+DRAWING NOTES
+  Keep the wig. Snooty and ceremonial.
+
+SCENES THEY APPEAR IN
+  · The Duchess's envoy: A gold-plated yacht pulls alongside. A very tall man in a very tall wig
+  bows. "We understand you have something of the Duchess's. She is prepared to be grateful."
+      Choices: Return the tiara / Keep it
+  · A royal escort pulls alongside: Two gilded patrol ships flank your purple rig. Their captain
+  squints at the jewel humming in your hold, then at your paint, then bows deeply. "Your Grace.
+  We did not know you were traveling incognito."
+      Choices: Wave regally / Admit you drive a truck
+
+============================================================================================================
+METEOR SHOWER   [meteor]
+============================================================================================================
+Portrait background: #13141d space
+
+WHO THEY ARE
+  A meteor shower: a hazard, not a person. Has a face anyway, because why not.
+
+HOW THEY LOOK NOW
+  A grey rock with a little worried face trailing orange fire streaks.
+
+DRAWING NOTES
+  A hazard icon with personality.
+
+SCENES THEY APPEAR IN
+  · Meteor shower!: Pebbles, then rocks, then a boulder with a smiley face scratched into it.
+  They are all heading roughly where you are.
+      Choices: Weave! / Hide behind a bigger truck
+
+============================================================================================================
+VELVET VANCE   [vance]
+============================================================================================================
+Role: crooner, owner of the Lucky Seven
+Portrait background: #2d1830 deep plum
+
+WHO THEY ARE
+  Velvet Vance, the villain. Blue-skinned lounge crooner who owns the Lucky Seven Casino and
+  holds the note on Mabel's Truckstop. Smooth, smug, charming in a slimy way. "The house always
+  wins. I am the house." The casino heist is the payback.
+
+HOW THEY LOOK NOW
+  Blue skin, ear fins, a slick black pompadour, half-lidded eyes, a smirk with a gold tooth, a
+  purple velvet suit, a gold bow tie, a microphone. Pink and gold sparkles around him.
+  Design note from the code: Velvet Vance: blue-skinned lounge crooner. Gold tooth. Velvet
+  everything.
+
+DRAWING NOTES
+  Keep: the pompadour, the gold tooth, the velvet, the mic. He should look like he's about to
+  sing you a song and steal your truck.
+
+WHERE YOU FIND THEM: The Lucky Seven Casino
+  First visit: A casino shaped like a giant slot machine, orbiting with its lights on full and
+  its morals off. A blue-skinned crooner in a velvet suit, ear fins and all, purrs over the
+  docking bay speakers: "Welcome to the Lucky Seven, friend. Leave your luck at the door. We'll
+  keep it safe."
+
+IN THEIR OWN WORDS
+  · "The house always wins. I am the house. Do the math."
+  · "Lovely rig. Shame if it ended up as collateral."
+  · "I never forget a face. I do occasionally sell one."
+  · "Try the roulette. It is rigged, but warmly."
+
+FIRST-MEETING OPTIONS
+  · Tip the doorman — The doorman pockets it without looking. Somewhere inside, a slot machine
+  plays a little song about you.
+  · Walk in like you own it — Velvet Vance clocks you from across the room and raises a glass.
+  "Ooh. Confidence. I love to see it. I love to take it."
+
+SCENES THEY APPEAR IN
+  · Velvet Vance was expecting you: The lights snap on. Velvet Vance is leaning in the vault
+  doorway in a velvet suit, holding a microphone. "Truckers," he purrs. "I had a feeling. I
+  always have a feeling. It is the only thing I am good at, apart from singing and fraud."
+
+============================================================================================================
+SECURITY CAM 07   [cam]
+============================================================================================================
+Portrait background: #13141d space
+
+WHO THEY ARE
+  Security cam 07, the Lucky Seven's camera, a little character in the heist. Watching, always
+  watching.
+
+HOW THEY LOOK NOW
+  A grey security camera on a bracket with a red lens eye.
+
+DRAWING NOTES
+  Give it just enough face to be suspicious.
+
+SCENES THEY APPEAR IN
+  · Getting in
+  · The distraction
+  · The vault
