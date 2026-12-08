@@ -5161,7 +5161,7 @@ function paxFace(seed) {
 const _portrait0 = portrait;
 portrait = function (k) { if (FACES[k]) return FACES[k](); if (typeof k === 'string' && k.startsWith('pax:')) return paxFace(k.slice(4)); return _portrait0(k); };
 // Hand-drawn portraits (art/portraits/exports/<id>.png) replace the built-in drawings wherever a face is shown. Add a file here to add a face.
-const ART_FACES = new Set(['mabel', 'gov', 'grin', 'dusty', 'quill', 'flambe', 'hollis', 'earl', 'vance', 'terry']);
+const ART_FACES = new Set(['mabel', 'gov', 'grin', 'dusty', 'quill', 'flambe', 'hollis', 'earl', 'vance', 'terry', 'customs', 'envoy', 'fan', 'taxman']);
 const artFace = k => ART_FACES.has(k) ? `art/portraits/exports/${k}.png` : null;
 const portraitDrawn = portrait;   // the built-in drawing, kept for the character sheet
 portrait = function (k) { const f = artFace(k); return f ? `<img class="artface" src="${f}" alt="">` : portraitDrawn(k); };
