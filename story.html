@@ -4407,8 +4407,11 @@ function updateCamera(real) {
   ca = Math.cos(cam.ang); sa = Math.sin(cam.ang);
 }
 const zMulMax = () => cam.mode === 'free' ? 12.8 : 4;   // free pan counts zoom from the whole-system view, so it needs more headroom
+const camLetGo = () => { cam.zoomMul = cam.zoom / cam.zFit; cam.free = [cam.fx, cam.fy]; cam.mode = 'free'; cam.anchor = null; };   // stop following, keep the view exactly where it is
 function camAct(m, arg) {
-  if (m === 'ship' || m === 'system') { cam.mode = m; cam.zoomMul = 1; }
+  if (m === 'ship' && cam.mode === 'ship') camLetGo();   // clicking a lit target button again lets go of it
+  else if (m === 'dock' && cam.mode === 'dock' && cam.dock === +arg) camLetGo();
+  else if (m === 'ship' || m === 'system') { cam.mode = m; cam.zoomMul = 1; }
   else if (m === 'dock') { cam.mode = 'dock'; cam.dock = +arg; cam.zoomMul = 1; }
   else if (m === 'rotL') cam.angT -= Math.PI / 4;
   else if (m === 'rotR') cam.angT += Math.PI / 4;
@@ -5896,6 +5899,7 @@ cv.addEventListener('mousemove', e => { SPOT.x = e.clientX; SPOT.y = e.clientY; 
 cv.addEventListener('mouseleave', () => { SPOT.on = false; TGT.hov = -1;  const el = document.getElementById('maptip'); if (el) el.className = ''; });
 cv.addEventListener('wheel', e => {   // zoom toward the cursor: the spot under the pointer stays put while everything else scales around it
   e.preventDefault();
+  if (cam.mode === 'ship' || cam.mode === 'dock') { cam.zoomMul = clamp(cam.zoomMul * Math.exp(-e.deltaY * 0.0015), 0.35, zMulMax()); return; }   // following a target: scrolling zooms in and out on it and stays locked on
   if (cam.mode !== 'free') { cam.zoomMul = cam.zoom / cam.zFit; cam.free = [cam.fx, cam.fy]; cam.mode = 'free'; try { renderHud(); updateLive(); } catch (err) { } }
   if (LAB_ON && SPR.zsteps) {   // zoom in fixed steps: each notch lands on a set level, so pixel sizes change in clean jumps
     const L = [0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8, 12]; SPR.wacc = (SPR.wacc || 0) + e.deltaY; if (Math.abs(SPR.wacc) < 40) return;
