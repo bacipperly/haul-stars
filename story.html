@@ -1816,10 +1816,10 @@ const MORE_ENC = {
       { label: 'Keep it to yourself', note: 'he owes you, quietly', go: () => { G.flags.did_dusty_secret = 1; return fx({ rel: { dusty: 1 } }, 'You say nothing. Dusty catches your eye as you pass, and nods once. Understood.'); } },
       { label: 'Ask for hush money', note: '+60 cr', go: () => { G.flags.did_dusty_secret = 1; G.dusty.money -= 60; return fx({ money: 60, rel: { dusty: -3 } }, 'He pays you sixty credits in small coins and enormous resentment.', 'Took hush money from Dusty Valentine.'); } }] },
   duchess_envoy: { who: 'envoy', weight: () => hasItem('tiara') && G.flags.tiaraStolen && once('duchess_envoy') ? 6 : 0, title: "The Duchess's envoy",
-    text: () => 'A gold-plated yacht pulls alongside. A very tall man in a very tall wig bows. "We understand you have something of the Duchess\'s. She is prepared to be grateful."',
+    text: () => 'A gold-plated yacht pulls alongside. A very tall woman in a very tall wig bows. "We understand you have something of the Duchess\'s. She is prepared to be grateful."',
     choices: () => [
       { label: 'Return the tiara', note: '+120 cr · +3 respect', go: () => { G.flags.did_duchess_envoy = 1; G.flags.tiaraReturned = 1; return fx({ take: 'tiara', money: paintIs('purple') ? 180 : 120, respect: 3, rel: { gov: 1 } }, 'The envoy weeps into a silk handkerchief. GNN calls you "the trucker with a heart of gold." You are not sure what to do with that.', "Returned the Duchess's tiara. She sent a thank-you note the size of a door."); } },
-      { label: 'Keep it', note: '', go: () => { G.flags.did_duchess_envoy = 1; return fx({}, '"Very well," he says, writing something in a small gold book. You have a feeling you are in it now.'); } }] },
+      { label: 'Keep it', note: '', go: () => { G.flags.did_duchess_envoy = 1; return fx({}, '"Very well," she says, writing something in a small gold book. You have a feeling you are in it now.'); } }] },
 };
 Object.assign(ENC, MORE_ENC);
 const taxDue = () => Math.max(15, Math.round(G.money * 0.1));
@@ -1827,7 +1827,7 @@ ENC.royal_guard = { who: 'envoy', weight: () => paintIs('purple') && (hasItem('j
   text: () => 'Two gilded patrol ships flank your purple rig. Their captain squints at the jewel humming in your hold, then at your paint, then bows deeply. "Your Grace. We did not know you were traveling incognito."',
   choices: () => [
     { label: 'Wave regally', note: '+50 cr "travel stipend" · +2 respect', go: () => { G.flags.did_royal_guard = 1; return fx({ money: 50, respect: 2 }, 'You wave the way you imagine royalty waves. They escort you halfway across the system and press a purse of credits on you "for refreshments."', 'Was mistaken for royalty by the Duchess\'s escort. Did not correct them.'); } },
-    { label: 'Admit you drive a truck', note: '+respect', go: () => { G.flags.did_royal_guard = 1; return fx({ respect: 1, rel: { gov: 1 } }, 'The captain blushes to the tips of his ears. "An honest trucker! Rarer than royalty." He salutes you anyway.'); } }] };
+    { label: 'Admit you drive a truck', note: '+respect', go: () => { G.flags.did_royal_guard = 1; return fx({ respect: 1, rel: { gov: 1 } }, 'The captain blushes to the tips of her ears. "An honest trucker! Rarer than royalty." He salutes you anyway.'); } }] };
 const fanKnows = () => G.respect >= 10 && !paintIs('teal');   // teal rigs get mistaken for Dusty
 const FLIGHT_ENC = ['royal_guard', 'grin_rescue', 'pirates', 'dusty_race', 'customs', 'hitch', 'debris', 'salvage', 'space_whale', 'stranded_family', 'mime', 'cop_chase', 'radio_quiz', 'ghost_ship', 'traffic_jam', 'love_letter', 'tax_man', 'pirate_job', 'dusty_breakdown', 'meteors', 'fan', 'mutineers', 'dusty_secret', 'duchess_envoy'];
 

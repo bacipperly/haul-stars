@@ -872,6 +872,7 @@ SCENES THEY APPEAR IN
 ============================================================================================================
 THE DUCHESS'S ENVOY   [envoy]
 ============================================================================================================
+Pronouns: she/her
 Portrait background: #2d4fae blue
 
 WHO THEY ARE
@@ -884,7 +885,7 @@ DRAWING NOTES
   Keep the wig. Snooty and ceremonial.
 
 SCENES THEY APPEAR IN
-  · The Duchess's envoy: A gold-plated yacht pulls alongside. A very tall man in a very tall wig
+  · The Duchess's envoy: A gold-plated yacht pulls alongside. A very tall woman in a very tall wig
   bows. "We understand you have something of the Duchess's. She is prepared to be grateful."
       Choices: Return the tiara / Keep it
   · A royal escort pulls alongside: Two gilded patrol ships flank your purple rig. Their captain
