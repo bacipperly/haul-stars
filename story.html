@@ -3632,7 +3632,7 @@ function pixFrame() {
 // ---- Sprite experiment (lab only): true pixel art on a low-res canvas, scaled up by whole pixels ----
 // Everything here is drawn one native pixel at a time on a canvas 1/block the size of the map, then shown with
 // image-rendering: pixelated. No anti-aliasing can get in, so edges stay hard and colours stay on the palette.
-const SPR = { on: true, rings: true, zsteps: false, z1: 1.2, z2: 4, force: 'auto', q: [], ringQ: [], capture: false, x: null, cache: {} };
+const SPR = { on: true, rings: true, zsteps: false, z1: 0.96, z2: 3.1, force: 'auto', q: [], ringQ: [], capture: false, x: null, cache: {} };
 const sprOn = () => SPR.on;   // pixel-art sprites, in the game and the lab
 try { const v = localStorage.getItem('haulstars.sprites'); if (v != null) SPR.on = v === '1'; } catch (e) { }
 const SPR_CPU = { willReadFrequently: true };
