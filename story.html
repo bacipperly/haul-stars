@@ -2111,9 +2111,11 @@ function tvLockup(c, t, W, H, id) {   // the brief's layout: portrait circle lef
   const who = ENC[id] ? ENC[id].who : 'terry', img = portraitImg(who), y = 84 + Math.round(Math.sin(t * 2.2) * 2) * 2;
   c.save(); c.beginPath(); c.arc(150, y, 62, 0, TAU); c.clip(); if (img.complete) c.drawImage(img, 88, y - 62, 124, 124); c.restore();
   c.strokeStyle = INK; c.lineWidth = 5; c.beginPath(); c.arc(150, y, 62, 0, TAU); c.stroke();
-  c.fillStyle = CREAM; c.fillRect(230, 124, 190, 26); c.fillStyle = '#e4472d'; c.fillRect(230, 150, 190, 18);
-  c.fillStyle = INK; c.font = "700 14px 'Archivo Narrow', sans-serif"; c.fillText(((CHAR[who] || {}).name || '').toUpperCase().slice(0, 26), 238, 142);
-  c.fillStyle = CREAM; c.font = "700 10px 'Archivo Narrow', sans-serif"; c.fillText('ON THE SCENE · DAY ' + day(), 238, 163);
+  // a slim one-line name plate along the floor, just above the ticker (art y 76-87), so the painted scene keeps its hero zone
+  const nm = ((CHAR[who] || {}).name || '').toUpperCase().slice(0, 28);
+  c.fillStyle = INK; c.fillRect(234, 150, 198, 24); c.fillStyle = CREAM; c.fillRect(236, 152, 150, 20); c.fillStyle = '#e4472d'; c.fillRect(386, 152, 44, 20);
+  c.fillStyle = INK; c.font = "700 13px 'Archivo Narrow', sans-serif"; c.fillText(nm, 243, 167);
+  c.fillStyle = CREAM; c.font = "700 10px 'Archivo Narrow', sans-serif"; c.textAlign = 'center'; c.fillText('DAY ' + day(), 408, 166); c.textAlign = 'left';
   tvRocket(c, 402 + Math.round(Math.sin(t) * 2) * 2, 48, 1.6, 'ME', 0, true);
 }
 function drawTV() {
@@ -2121,7 +2123,7 @@ function drawTV() {
   const c = tvCtx, W = 440, H = 200, t = nowS() - tvStart, id = G.tvScene, fast = id === 'dusty_race' ? 5 : 1;
   c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#101320'; c.fillRect(0, 0, W, H);
   const plate = scenePlate((ENC[id] && ENC[id].plate) || id);
-  if (plate) { c.imageSmoothingEnabled = false; c.drawImage(plate, 0, 0, W, H); tvLockup(c, t, W, H, id); }
+  if (plate) { const grid = plate.naturalWidth % 220 === 0 && plate.naturalHeight % 100 === 0; c.imageSmoothingEnabled = !grid; c.imageSmoothingQuality = 'high'; c.drawImage(plate, 0, 0, W, H); c.imageSmoothingEnabled = true; tvLockup(c, t, W, H, id); }
   else {
     for (const s of TVSTARS) { const x = (((s.x - t * 0.04 * s.v * fast) % 1) + 1) % 1 * W; c.globalAlpha = 0.5 + 0.5 * Math.sin(t * 2 + s.x * 20); tvDisc(c, x, s.y * H, s.s, CREAM); }
     c.globalAlpha = 1;
@@ -5186,7 +5188,7 @@ function paxFace(seed) {
 const _portrait0 = portrait;
 portrait = function (k) { if (FACES[k]) return FACES[k](); if (typeof k === 'string' && k.startsWith('pax:')) return paxFace(k.slice(4)); return _portrait0(k); };
 // Hand-drawn portraits (art/portraits/exports/<id>.png) replace the built-in drawings wherever a face is shown. Add a file here to add a face.
-const ART_FACES = new Set(['mabel', 'gov', 'grin', 'dusty', 'quill', 'flambe', 'hollis', 'earl', 'vance', 'terry', 'customs', 'envoy', 'fan', 'taxman']);
+const ART_FACES = new Set(['mabel', 'gov', 'grin', 'dusty', 'quill', 'flambe', 'hollis', 'earl', 'vance', 'terry', 'customs', 'envoy', 'fan', 'taxman', 'hitch', 'pirates', 'monks', 'family', 'gizmo', 'mime', 'mutineers', 'whale']);
 const artFace = k => ART_FACES.has(k) ? `art/portraits/exports/${k}.png` : null;
 const portraitDrawn = portrait;   // the built-in drawing, kept for the character sheet
 portrait = function (k) { const f = artFace(k); return f ? `<img class="artface" src="${f}" alt="">` : portraitDrawn(k); };
@@ -5781,7 +5783,7 @@ function coShot(i) {
 function coFrame() {
   if (!CO.on) return; const S = CO_SHOTS[CO.i], cv = document.getElementById('coc'); if (!cv || !S) return;
   const t = (performance.now() - CO.t0) / 1000, c = cv.getContext('2d');
-  const pl = scenePlate('coldopen_' + (CO.i + 1)); if (pl) { c.imageSmoothingEnabled = false; c.drawImage(pl, 0, 0, cv.width, cv.height); }   // a painted plate, when there is one, replaces the shot's drawn background
+  const pl = scenePlate('coldopen_' + (CO.i + 1)); if (pl) { const grid = pl.naturalWidth % 320 === 0 && pl.naturalHeight % 150 === 0; c.imageSmoothingEnabled = !grid; c.imageSmoothingQuality = 'high'; c.drawImage(pl, 0, 0, cv.width, cv.height); c.imageSmoothingEnabled = true; }   // a painted plate, when there is one, replaces the shot's drawn background
   c.save(); S.draw(c, t, cv.width, cv.height, !!pl); c.restore();
   c.fillStyle = 'rgba(0,0,0,0.12)'; for (let y = 0; y < cv.height; y += 3) c.fillRect(0, y, cv.width, 1);   // scanlines
   if (t < 0.15) { c.fillStyle = `rgba(246,236,214,${0.5 - t * 3})`; c.fillRect(0, 0, cv.width, cv.height); }
