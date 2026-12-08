@@ -915,6 +915,7 @@ SCENES THEY APPEAR IN
 VELVET VANCE   [vance]
 ============================================================================================================
 Role: crooner, owner of the Lucky Seven
+Pronouns: she/her
 Portrait background: #2d1830 deep plum
 
 WHO THEY ARE
@@ -924,12 +925,12 @@ WHO THEY ARE
 
 HOW THEY LOOK NOW
   Blue skin, ear fins, a slick black pompadour, half-lidded eyes, a smirk with a gold tooth, a
-  purple velvet suit, a gold bow tie, a microphone. Pink and gold sparkles around him.
+  purple velvet suit, a gold bow tie, a microphone. Pink and gold sparkles around her.
   Design note from the code: Velvet Vance: blue-skinned lounge crooner. Gold tooth. Velvet
   everything.
 
 DRAWING NOTES
-  Keep: the pompadour, the gold tooth, the velvet, the mic. He should look like he's about to
+  Keep: the pompadour, the gold tooth, the velvet, the mic. She should look like she's about to
   sing you a song and steal your truck.
 
 WHERE YOU FIND THEM: The Lucky Seven Casino
@@ -952,7 +953,7 @@ FIRST-MEETING OPTIONS
 
 SCENES THEY APPEAR IN
   · Velvet Vance was expecting you: The lights snap on. Velvet Vance is leaning in the vault
-  doorway in a velvet suit, holding a microphone. "Truckers," he purrs. "I had a feeling. I
+  doorway in a velvet suit, holding a microphone. "Truckers," she purrs. "I had a feeling. I
   always have a feeling. It is the only thing I am good at, apart from singing and fraud."
 
 ============================================================================================================

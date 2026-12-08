@@ -814,7 +814,7 @@ function discover(i) {
 }
 function poiGreet(i) {
   if (i === CASINO && G.rel.vance <= -3) return fresh('vance_grudge', ['"You. In my casino. After what you did to my vault." Vance doesn\'t sing. That\'s the scary part. The tables are closed to you.', '"The roulette wheel remembers you," says Vance. "So do I. Fuel\'s full price. Everything is full price."', '"I wrote a ballad about you. It\'s called Never Again. It goes platinum next week."']);
-  if (i === CASINO && G.rel.vance <= -2) return fresh('vance_cold', ['"Ah. The one who drove too slow." Vance smiles with none of his face.', '"Spin if you like. I\'ll be watching. I\'m always watching now."']);
+  if (i === CASINO && G.rel.vance <= -2) return fresh('vance_cold', ['"Ah. The one who drove too slow." Vance smiles with none of her face.', '"Spin if you like. I\'ll be watching. I\'m always watching now."']);
   if (i === CASINO && G.rel.vance >= 2) return fresh('vance_pal', ['"My favourite customer! You lose with such style."', '"Darling! The good chair for this one. The one that doesn\'t tip you out."']);
   return fresh('poi' + i, POIS[i].lines);
 }
@@ -2779,7 +2779,7 @@ const ACH = {
   broke: ['Negative Equity', 'You now have less than no money. Mathematicians are impressed. Bankers are not.', 'Reward: an overdraft and a lecture.'],
   rich: ['Disgustingly Solvent', 'Five hundred credits. Try not to spend it all on pie. You will spend it all on pie.', 'Reward: nothing. You have money now. Buy your own reward.'],
   cards_lose: ['The House Always Wins', 'You played cards with a pirate. What, precisely, did you think would happen?', 'Reward: humility. Sold separately.'],
-  rl_win: ['Beginner\'s Luck', 'You beat the wheel at the Lucky Seven. Velvet Vance has made a note of your face. He has a whole drawer of notes.', 'Reward: twenty credits and a feeling that will cost you more later.'],
+  rl_win: ['Beginner\'s Luck', 'You beat the wheel at the Lucky Seven. Velvet Vance has made a note of your face. She has a whole drawer of notes.', 'Reward: twenty credits and a feeling that will cost you more later.'],
   rl_zero: ['Zero Hero', 'The ball landed on the green zero. Statistically this is a one in thirty-seven event. Spiritually, it is a sign.', 'Reward: the house briefly loses, and Vance briefly stops smiling.'],
   cards_win: ['Card Shark', 'You beat Captain Grin at cards. He let you. Probably. The navigator is running the numbers.', "Reward: a pirate's grudging respect, which is a kind of rash."],
   race_win: ['Podium Material', "You won a race. Dusty is pretending he wasn't trying. He was trying.", 'Reward: a trophy, which is a cup you are not allowed to drink from.'],
@@ -2898,7 +2898,7 @@ function heistCard(i) {
   if (!H && i === 2 && day() >= 4 && G.mode !== 'over') {
     const ida = G.flags.grinBetrayed;
     return `<div class="heistcard"><div class="kicker">A PROPOSITION · ${ida ? 'ONE-EYED IDA' : 'CAPTAIN GRIN'}</div><h2>the big score</h2>
-      <p>${ida ? '"Grin won\'t talk to you, but I will. There\'s a casino out there, the Lucky Seven, and a vault full of other people\'s luck. I need a driver. Interested?"' : '"Sit down. Closer. There\'s a casino, the Lucky Seven, run by a man called Velvet Vance. His vault is full, his security is smug, and I need a driver. You\'re a driver. You see where this is going."'}</p>
+      <p>${ida ? '"Grin won\'t talk to you, but I will. There\'s a casino out there, the Lucky Seven, and a vault full of other people\'s luck. I need a driver. Interested?"' : '"Sit down. Closer. There\'s a casino, the Lucky Seven, run by a woman called Velvet Vance. Her vault is full, her security is smug, and I need a driver. You\'re a driver. You see where this is going."'}</p>
       <div class="dim">Find the casino, recruit a crew of three (brains, a distraction, an inside job), case the joint, then pull it off and fly the getaway.</div>
       <button class="btn hot" data-act="heist" data-arg="start" ${lock}>I'm in<small>this is a terrible idea</small></button></div>`;
   }
@@ -2933,11 +2933,11 @@ const HEIST_ENC = {
     choices: () => { const c = crewOf('brains'); return [
       { label: c.id === 'quill' ? 'Trust the math' : 'Trust the beeping', note: `skill ${Math.round(c.skill * 100)}`, go: () => { G.heistNext = 'heist_twist'; return heistRoll(c) ? fx({}, c.id === 'quill' ? '"Seven, carry the Old Heavy, divide by cherry pie..." CLUNK. The vault swings open. It is full of chips, cash and one confused goldfish.' : '"BEEP. BEEP. BOOP. I HAVE SEDUCED THE LOCK." The vault swings open. Inside: money, and a goldfish.') : (G.heist.alarm += 2, fx({}, 'The vault opens. So does every alarm in the building. Alarm level very high.')); } },
       { label: 'Kick it', note: 'it has worked before', go: () => { G.heistNext = 'heist_twist'; return Math.random() < 0.25 ? fx({ respect: 1 }, 'You kick the vault door. It opens. Nobody, including you, understands why.') : (G.heist.alarm += 2, fx({ hull: -5 }, 'You kick the vault door. You hurt your foot. The alarm hurts everyone. Alarm level very high.')); } }]; } },
-  heist_twist: { who: 'vance', title: 'Velvet Vance was expecting you', text: () => `The lights snap on. Velvet Vance is leaning in the vault doorway in a velvet suit, holding a microphone. "Truckers," he purrs. "I had a feeling. I always have a feeling. It is the only thing I am good at, apart from singing and fraud."`,
+  heist_twist: { who: 'vance', title: 'Velvet Vance was expecting you', text: () => `The lights snap on. Velvet Vance is leaning in the vault doorway in a velvet suit, holding a microphone. "Truckers," she purrs. "I had a feeling. I always have a feeling. It is the only thing I am good at, apart from singing and fraud."`,
     choices: () => { const d = crewOf('distraction'); const out = [];
       if (G.heist.cased >= 2) out.push({ label: 'Reveal the real plan', note: 'you cased the joint twice', go: () => { G.heistNext = 'getaway'; return fx({ respect: 2 }, '"The vault you\'re standing in front of? Decoy," you say. "The real money left an hour ago, in the bin truck." Vance\'s microphone droops. It is the best moment of your career.', 'Out-planned Velvet Vance with a decoy vault. The real money left in the bin truck.'); } });
       if (d && d.id === 'dusty' && G.rel.dusty >= 2) out.push({ label: 'Look at Dusty', note: 'he likes you, apparently', go: () => { G.heistNext = 'getaway'; return fx({ rel: { dusty: 1 } }, 'Dusty sighs, steps out of the shadows and punches the light switch. In the dark, he grabs your sleeve. "Run, rookie. Don\'t make it weird."', 'Dusty Valentine saved the heist in the dark. He says it was for the drama.'); } });
-      out.push({ label: 'Talk your way out', note: 'about a coin flip', go: () => { G.heistNext = 'getaway'; return Math.random() < 0.5 ? fx({}, 'You compliment his suit. He is visibly moved. By the time he stops being moved, you are gone.') : (G.heist.alarm++, fx({}, '"Nice try," says Vance, and presses a button. Somewhere, very many security ships wake up. Alarm level rising.')); } });
+      out.push({ label: 'Talk your way out', note: 'about a coin flip', go: () => { G.heistNext = 'getaway'; return Math.random() < 0.5 ? fx({}, 'You compliment her suit. She is visibly moved. By the time she stops being moved, you are gone.') : (G.heist.alarm++, fx({}, '"Nice try," says Vance, and presses a button. Somewhere, very many security ships wake up. Alarm level rising.')); } });
       out.push({ label: 'Grab the bags and RUN', note: 'all the alarms', go: () => { G.heist.alarm++; G.heistNext = 'getaway'; return fx({}, 'You grab everything you can carry and sprint for the dock. Behind you, Vance starts singing. It is somehow worse than the alarms.'); } });
       return out; } },
   heist_patrol: { who: 'patrol', weight: () => G.heist && G.heist.stage === 'getaway' ? 6 : 0, title: 'Casino security on your tail',
@@ -2978,7 +2978,7 @@ function finishHeist(clean) {
     G.money += mine; G.respect += 5; relAdd('gov', -2); relAdd('grin', 2); G.rel.vance = -3;
     ['brains', 'distraction', 'inside'].forEach(r => { const c = crewOf(r); if (c && G.rel[c.face] != null) relAdd(c.face, 1); });
     H.stage = 'done'; H.take = mine; G.flags.bigScore = 1; achieve('big_score');
-    story(`Pulled off the Big Score. ${gross} credits out of the Lucky Seven; after the crew's cut and Grin's 20%, you kept ${mine}. Velvet Vance is "reviewing his feelings."`);
+    story(`Pulled off the Big Score. ${gross} credits out of the Lucky Seven; after the crew's cut and Grin's 20%, you kept ${mine}. Velvet Vance is "reviewing her feelings."`);
     ENC.heist_end = { who: 'grin', title: 'the big score', text: () => `Back at the Junkyard, the crew counts it out on an upturned crate. ${gross} credits, minus everyone's cut, minus Grin's 20% "for the idea." Your share: <b>${mine} credits</b>. GNN is already calling it the heist of the season. Velvet Vance is calling it something else.`,
       choices: () => [{ label: 'Split it and scatter', note: `+${mine} cr · +5 respect`, go: () => fx({}, '"Nobody spends anything flashy for a week," says Grin, buying a gold-plated spaceship.') }] };
   } else {
@@ -3030,7 +3030,7 @@ function endSeason() {
 function mabelFate(won) {
   if (won) return pick([
     'You hand Mabel the purse. She reads the number twice, says "Oh, hon," and then stamps PAID on the foreclosure notice with a cherry pie. Velvet Vance sends a fruit basket. The card says "Next year."',
-    'Mabel pays off Velvet Vance in cash, in person, in front of GNN, and then charges him for the coffee he drank while she counted. Pie is on the house for a week. Lou cries into the fryer.']);
+    'Mabel pays off Velvet Vance in cash, in person, in front of GNN, and then charges her for the coffee she drank while Mabel counted. Pie is on the house for a week. Lou cries into the fryer.']);
   return G.rel.mabel >= 2 ? 'Dusty takes the purse, and Vance takes the deed. But the truckers you hauled with pass a hat for a week straight, and on the last night Dusty drops an envelope on the counter and leaves without a word. Mabel\'s stays open. Nobody mentions it. Everybody knows.'
     : 'Velvet Vance takes the deed and hangs a sign: VELVET\'S. It falls off on day one. Mabel is still behind the counter, now technically an employee, and furious about it. The pie has never been better. Spite is an ingredient. Next season, you win it back.';
 }
@@ -4618,7 +4618,7 @@ function drawPlane(T) {
   const t = nowS();
   drawDockRings(T, t);
   for (const f of FX) { const u = (t - f.t0) / f.dur, q = stationPos(f.i, T), dy = dockBob(f.i, BS()) - (isPoi(f.i) ? 20 : 22) * cam.zoom * LIFT + plateDy(f.i);
-    if (sprOn()) { ctx.globalAlpha = Math.round((1 - u) * 3) / 3; wRing(q[0], q[1], CONFIG.captureRadius * (1 + Math.round(u * 6) / 6 * 2.2), f.color, u < 0.5 ? 4 : 2, null, 0, true, dy); continue; }
+    if (sprOn()) { const v = 1 - Math.round(u * 6) / 6; ctx.globalAlpha = 1; if (v > 0.08) wRing(q[0], q[1], CONFIG.captureRadius * (1 + Math.round(u * 6) / 6 * 2.2), f.color, u < 0.4 ? 4 : 2, u < 0.2 ? null : [v > 0.5 ? 4 : 2, Math.round(1 + (1 - v) * 15)], 0, true, dy); continue; }   // a burst that breaks into ever-wider dashes
     planeT(); const m = ctx.getTransform(); m.f += dpr * dy; ctx.setTransform(m); ctx.globalAlpha = 1 - u; pRing(q[0], q[1], CONFIG.captureRadius * (1 + u * 2.2), f.color, 2.5); }
   ctx.globalAlpha = 1; screenT();
 }
@@ -4857,7 +4857,11 @@ function dockCall(i, q, col, lift = 0, bob = 0) {   // lift: the dock's floating
   const grow = 1 - (1 - u) ** 3;                          // eases out: quick start, gently settling as it widens
   const a = 0.5 * ss(0, 0.18, u) * (1 - ss(0.3, 1, u));   // fades in over the first moment, then melts away
   const h = parseInt(col.slice(1), 16), rgba = `rgba(${h >> 16},${h >> 8 & 255},${h & 255},${a.toFixed(3)})`;   // fade lives in the colour, so it still shows when see-through is off in the lab
-  if (sprOn()) { const st = Math.round(grow * 8) / 8, a2 = Math.round(a * 6) / 6; if (a2 > 0) wRing(q[0], q[1], CONFIG.captureRadius * (1 + st * 1.4), `rgba(${h >> 16},${h >> 8 & 255},${h & 255},${a2.toFixed(3)})`, 1, [3, 3], 0, false, bob - lift * cam.zoom * LIFT + plateDy(i)); screenT(); return; }   // pixel pulse: grows and fades in steps
+  if (sprOn()) {   // pixel pulse: solid colour, no see-through; it fades by breaking apart, the dashes thinning and the gaps opening wide
+    const st = Math.round(grow * 8) / 8, v = Math.round(a / 0.5 * 6) / 6;
+    if (v > 0.08) { const on = v > 0.66 ? 4 : v > 0.33 ? 3 : 2, off = Math.round(1 + (1 - v) * 15); ctx.globalAlpha = 1;
+      wRing(q[0], q[1], CONFIG.captureRadius * (1 + st * 1.4), col, v > 0.5 ? 2 : 1, [on, off], 0, false, bob - lift * cam.zoom * LIFT + plateDy(i)); }
+    screenT(); return; }
   planeT(); const m = ctx.getTransform(); m.f += dpr * (bob - lift * cam.zoom * LIFT); ctx.setTransform(m);
   pRing(q[0], q[1], CONFIG.captureRadius * (1 + grow * 1.4), rgba, 1.4); screenT();
 }
@@ -5465,7 +5469,7 @@ function spinRoulette(bet) {
   if (!RL || RL.phase !== 'bet') return;
   const hit = RL_ORDER[rnd(37)], col = rlColor(hit), won = col === bet;
   Object.assign(RL, { phase: 'spin', bet, hit, won, ts: nowS(), wFrom: rlWheelAngle(nowS()), delta: won ? (bet === 'z' ? 200 : 20) : -20 });
-  RL.say = won ? (bet === 'z' ? '"Zero." Vance\'s smile stays exactly where it is, but nothing behind it moves. "Well. Somebody fetch this person two hundred credits and a security escort."' : pick(['"' + hit + ' ' + (col === 'r' ? 'red' : 'black') + '." Velvet Vance applauds with exactly two fingers. "Enjoy it. Luck is a loan."', '"A winner!" croons Vance into a microphone nobody saw him pick up. "Let\'s all remember this face. I certainly will."']))
+  RL.say = won ? (bet === 'z' ? '"Zero." Vance\'s smile stays exactly where it is, but nothing behind it moves. "Well. Somebody fetch this person two hundred credits and a security escort."' : pick(['"' + hit + ' ' + (col === 'r' ? 'red' : 'black') + '." Velvet Vance applauds with exactly two fingers. "Enjoy it. Luck is a loan."', '"A winner!" croons Vance into a microphone nobody saw her pick up. "Let\'s all remember this face. I certainly will."']))
     : hit === 0 ? '"Zero. The house\'s little green friend," purrs Vance. "He never forgets to visit."' : pick(['"' + hit + ' ' + (col === 'r' ? 'red' : 'black') + '. Unlucky," purrs Vance. "Lucky for me, though. I do love symmetry."', '"Ooh, so close. Not really. But it\'s polite to say."']);
   document.getElementById('rlfoot').innerHTML = `<p class="verdict">"No more bets." Vance flicks the ball with one gloved finger.</p>`;
   sfx.click(); noise(0, 0.6, 0.05, 1800);
@@ -5704,7 +5708,7 @@ const CO_SHOTS = [
       c.textAlign = 'left';
     } },
   { dur: 5, tick: 'LUCKY SEVEN OWNER VELVET VANCE "DELIGHTED" TO ACQUIRE DINER ◆ PLANS PARKING LOT ◆ ',
-    cap: '"Who holds the loan? Why, little old me." Unless it\'s paid by season\'s end, Velvet Vance gets Mabel\'s, and he wants a parking lot.',
+    cap: '"Who holds the loan? Why, little old me." Unless it\'s paid by season\'s end, Velvet Vance gets Mabel\'s, and she wants a parking lot.',
     draw(c, t, W, H) {
       c.fillStyle = '#2d1830'; c.fillRect(0, 0, W, H);
       for (let i = 0; i < 26; i++) { const on = Math.sin(t * 6 + i) > 0; c.fillStyle = on ? '#f0b43a' : '#7a2b5a'; c.beginPath(); c.arc(20 + i * 24, 16, 4, 0, TAU); c.fill(); c.beginPath(); c.arc(20 + i * 24, H - 16, 4, 0, TAU); c.fill(); }
