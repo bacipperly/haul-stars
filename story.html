@@ -243,8 +243,12 @@ footer .sp{flex:1}
 .st-race{background:var(--mustard);background-image:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 12px)}
 .podium{display:grid;gap:4px;font-size:14px}.podium span{display:flex;gap:8px;border-bottom:1px dashed var(--line);padding:2px 0}.podium span.me{font-weight:700;color:var(--tomato)}.podium i{margin-left:auto;font-style:normal;font-family:'IBM Plex Mono',monospace}
 .lbl .honk{float:right;padding:0 6px;font-size:10.5px;box-shadow:2px 2px 0 var(--shd);margin-top:-3px}
-.rigged{text-align:left;color:var(--ink);background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--tomato);padding:16px 18px;max-width:520px;margin:0 auto}
-#splash .rigged{max-height:92vh;overflow-y:auto}.card .rigged{border:0;box-shadow:none;max-width:none}
+.rigged{text-align:left;color:var(--ink);background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--tomato);padding:16px 18px;max-width:1000px;margin:0 auto}
+.rigcols{display:grid;grid-template-columns:minmax(260px,1fr) minmax(330px,1.1fr);gap:22px;align-items:start;margin-top:8px}
+.rigleft{position:sticky;top:0}.righint{font:600 11px 'Archivo Narrow',sans-serif;letter-spacing:.06em;opacity:.65;text-align:center;margin-top:-4px}
+.card.rigcard{width:min(1040px,96%)}
+@media (max-width:760px){.rigcols{grid-template-columns:1fr}.rigleft{position:static}}
+#splash .rigged{max-height:92vh;overflow-y:auto}#splash .splash-in:has(.rigged){max-width:min(1040px,96vw)}.card .rigged{border:0;box-shadow:none;max-width:none}
 .rigged .rigview{position:relative;border:3px solid var(--ink);border-radius:10px;overflow:hidden;margin:8px 0 10px;background:#05060c}
 .rigged .rigview canvas{display:block;width:100%;height:auto}
 .rigged #rigPreview{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -2356,7 +2360,7 @@ const forgeShip = R => { const k = `${R.hullType}|${R.hullSeed}`; if (forgeShip.
 const FORGE = { cv: null, gl: null, ok: false, meshKey: '', yaw: 0.7, vy: 0, pitch: 0.42, drag: null, t0: 0 };
 function forgeInit() {
   if (FORGE.cv) return FORGE.ok;
-  const cv = FORGE.cv = document.createElement('canvas'); cv.id = 'rigForge'; cv.width = 440; cv.height = 220;
+  const cv = FORGE.cv = document.createElement('canvas'); cv.id = 'rigForge'; cv.width = 440; cv.height = 440;
   const gl = FORGE.gl = cv.getContext('webgl', { antialias: false });
   if (!gl) return (FORGE.ok = false);
   try {
@@ -2395,7 +2399,7 @@ function forgeRender(R, t, dt, launch) {
   if (!FORGE.drag && !launch) { FORGE.yaw += dt * 0.36; if (Math.abs(FORGE.vy) > 0.0005) { FORGE.yaw += FORGE.vy; FORGE.vy *= 0.94; } }
   let yaw = FORGE.yaw, pitch = FORGE.pitch;
   if (launch) { const side = Math.PI / 2, d = ((side - yaw) % TAU + TAU + Math.PI) % TAU - Math.PI; yaw += d * launch.side; pitch *= 1 - launch.side * 0.8; }
-  const RM = fmm(fmm(fRx(pitch), fRy(yaw)), fRz(Math.sin(t * 0.9) * 0.25 * 0.3)), mesh = FORGE.mesh, FZ = 0.62, SC = mesh.norm * FZ, CD = 4.2, FOV = 1 / Math.tan(16 * Math.PI / 180), TH = R.hullThick, OX = launch ? launch.ox : 0;
+  const RM = fmm(fmm(fRx(pitch), fRy(yaw)), fRz(Math.sin(t * 0.9) * 0.25 * 0.3)), mesh = FORGE.mesh, FZ = 0.5, SC = mesh.norm * FZ, CD = 4.2, FOV = 1 / Math.tan(16 * Math.PI / 180), TH = R.hullThick, OX = launch ? launch.ox : 0;
   gl.bindFramebuffer(gl.FRAMEBUFFER, FORGE.fbo); gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 1, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST); gl.useProgram(FORGE.P1); gl.bindBuffer(gl.ARRAY_BUFFER, FORGE.meshBuf);
   [[0, 3, 0], [1, 3, 12], [2, 3, 24], [3, 1, 36]].forEach(([i, n, o]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 40, o); });
@@ -2541,13 +2545,14 @@ function rigEditorHtml(mode) {
   return `<div class="rigged ${mode}">
     <div class="kicker">${mode === 'garage' ? "SPROCKET'S GARAGE · PAINT AND STYLE" : 'BEFORE YOU HIT THE ROAD'}</div>
     <h2>${mode === 'garage' ? 'restyle your rig' : 'build your rig'}</h2>
-    <div class="rigview"><canvas id="rigPreview" width="440" height="220"></canvas></div>
+    <div class="rigcols"><div class="rigleft"><div class="rigview"><canvas id="rigPreview" width="440" height="440"></canvas></div><div class="righint">Drag the ship to spin it · double-click to reset</div></div>
+    <div class="rigright">
     <div class="rgrid">
       <label>Rig name<span class="inrow"><input id="rigName" maxlength="26" value="${R.name.replace(/"/g, '&quot;')}">${DIE('name', 'Random rig name')}</span></label>
       <label>Your handle<span class="inrow"><input id="rigHandle" maxlength="14" value="${R.handle.replace(/"/g, '&quot;')}">${DIE('handle', 'Random handle')}</span></label>
     </div>
     <div class="rrow"><span class="rl">HULL</span>${HULL_TYPES.map(x => `<button class="btn chipbtn ${R.hullType === x.id ? 'on' : ''}" data-rig="hullType" data-v="${x.id}">${x.name}</button>`).join('')}${DIE('hull', 'Roll a new hull')}</div>
-    <div class="rrow"><span class="rl">BUILD</span>${HULL_THICK.map(x => `<button class="btn chipbtn ${R.hullThick === x.v ? 'on' : ''}" data-rig="hullThick" data-v="${x.v}">${x.name}</button>`).join('')}<span class="pn">drag the ship to spin it</span></div>
+    <div class="rrow"><span class="rl">BUILD</span>${HULL_THICK.map(x => `<button class="btn chipbtn ${R.hullThick === x.v ? 'on' : ''}" data-rig="hullThick" data-v="${x.v}">${x.name}</button>`).join('')}</div>
     <div class="rrow"><span class="rl">PAINT</span>${PAINTS.map(p => `<button class="sw ${R.paint === p.id ? 'on' : ''}" style="--c:${p.hex}" data-rig="paint" data-v="${p.id}" title="${p.name}"></button>`).join('')}<span class="pn">${P.name}</span>${DIE('paint', 'Random paint')}</div>
     <div class="bias">${P.bias}</div>
     <div class="rrow"><span class="rl">TRIM</span>${TRIMS.map(t => `<button class="sw sm ${R.trim === t ? 'on' : ''}" style="--c:${t}" data-rig="trim" data-v="${t}"></button>`).join('')}${DIE('trim', 'Random trim')}</div>
@@ -2558,6 +2563,7 @@ function rigEditorHtml(mode) {
     <div class="rrow"><span class="rl">HORN</span>${HORNS.map(h => `<button class="btn chipbtn ${R.horn === h.id ? 'on' : ''}" data-rig="horn" data-v="${h.id}">${h.name}</button>`).join('')}${DIE('horn', 'Random horn')}</div>
     ${H.bias ? `<div class="bias">${H.bias}</div>` : ''}
     <div class="row" style="margin-top:14px">${mode === 'garage' ? '<button class="btn" data-rig="cancel">Never mind</button>' : ''}<button class="btn hot" data-rig="done" ${mode === 'garage' && cost > G.money ? 'disabled' : ''}>${mode === 'garage' ? (cost ? `Pay ${cost} cr` : 'Done') : 'Hit the road'}</button></div>
+    </div></div>
   </div>`;
 }
 function rigCost() { let c = 0; for (const k in GARAGE_COST) if (RIG_VIEW[k] !== RIG[k]) c += GARAGE_COST[k]; return c; }
@@ -2565,7 +2571,7 @@ let rigMode = null;
 function openRigEditor(mode) {
   rigMode = mode; RIG_VIEW = { ...RIG };
   const host = mode === 'start' ? document.querySelector('#splash .splash-in') : card;
-  if (mode === 'garage') { G.mode = 'encounter'; card.className = 'card wide'; modal.className = ''; }
+  if (mode === 'garage') { G.mode = 'encounter'; card.className = 'card wide rigcard'; modal.className = ''; }
   host.innerHTML = rigEditorHtml(mode); forgeMount(host);
 }
 function refreshRigEditor() { const host = rigMode === 'start' ? document.querySelector('#splash .splash-in') : card; host.innerHTML = rigEditorHtml(rigMode); forgeMount(host); }
@@ -2618,22 +2624,22 @@ document.addEventListener('click', rigClick);
 document.addEventListener('input', e => { if (RIG_VIEW && (e.target.id === 'rigName' || e.target.id === 'rigHandle')) { RIG_VIEW[e.target.id === 'rigName' ? 'name' : 'handle'] = e.target.value; } });
 function drawRigPreview() {
   const cv2 = (rigMode === 'start' ? document.querySelector('#splash') : card).querySelector('#rigPreview'); if (!cv2 || !RIG_VIEW) return;   // the splash keeps its own copy of the editor; draw into the one on show
-  const c = cv2.getContext('2d'), W = 440, H = 220, t = nowS(), forge = FORGE.ok && FORGE.cv.parentNode, dt = Math.min(0.1, t - (FORGE.last || t)); FORGE.last = t;
+  const c = cv2.getContext('2d'), W = 440, H = 440, t = nowS(), forge = FORGE.ok && FORGE.cv.parentNode, dt = Math.min(0.1, t - (FORGE.last || t)); FORGE.last = t;
   c.setTransform(1, 0, 0, 1, 0, 0);
   if (forge) c.clearRect(0, 0, W, H);   // the forge draws the ship and the stars underneath; this layer adds the launch effects and the name
   else { c.fillStyle = '#101320'; c.fillRect(0, 0, W, H); for (const s of TVSTARS) { tvDisc(c, (((s.x - t * 0.03 * s.v) % 1) + 1) % 1 * W, s.y * H, s.s, CREAM); } }
   if (forge && !RIGGO) forgeRender(rigHull(RIG_VIEW), t, dt, null);
-  if (!RIGGO) { if (!forge) tvRocket(c, 210, 110 + Math.sin(t * 2) * 4, 9, 'ME', 0, true, Math.sin(t * 0.8) * 0.06); }
+  if (!RIGGO) { if (!forge) tvRocket(c, 210, 220 + Math.sin(t * 2) * 4, 9, 'ME', 0, true, Math.sin(t * 0.8) * 0.06); }
   else {
     const g = t - RIGGO.t0, ease = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3), easeIn = x => Math.pow(clamp(x, 0, 1), 3.2);
     const wind = ease(g / RG.back), go = easeIn((g - RG.hold) / (RG.out - RG.hold));
     // anticipation: ease back and crouch, shaking harder the longer it holds; release: stretch and shoot right
     const shake = g < RG.hold ? clamp(g / RG.hold, 0, 1) * 2.4 : Math.max(0, 1 - (g - RG.hold) * 4) * 3;
-    const x = 210 - 28 * wind + 28 * wind * clamp((g - RG.hold) * 8, 0, 1) + go * (W + 160 - 182), y = 110 + (Math.random() - 0.5) * shake;
+    const x = 210 - 28 * wind + 28 * wind * clamp((g - RG.hold) * 8, 0, 1) + go * (W + 160 - 182), y = 220 + (Math.random() - 0.5) * shake;
     const sx = g < RG.hold ? 1 - 0.12 * wind : 1 + 0.35 * clamp((g - RG.hold) * 5, 0, 1) - 0.15 * go, sy = g < RG.hold ? 1 + 0.1 * wind : 1 - 0.18 * clamp((g - RG.hold) * 5, 0, 1);
     if (g > RG.hold) {   // a smoke puff left behind at the launch point, and stars smeared into streaks
       const u = clamp((g - RG.hold) / 0.8, 0, 1), px = 150;
-      for (let k = 0; k < 6; k++) { c.globalAlpha = (1 - u) * 0.55; tvDisc(c, px - u * (20 + k * 9), 110 + Math.sin(k * 2.1) * (6 + u * 18), 8 + u * (10 + k * 3), k % 2 ? '#6f6b5f' : '#9a9a9a'); }
+      for (let k = 0; k < 6; k++) { c.globalAlpha = (1 - u) * 0.55; tvDisc(c, px - u * (20 + k * 9), 220 + Math.sin(k * 2.1) * (6 + u * 18), 8 + u * (10 + k * 3), k % 2 ? '#6f6b5f' : '#9a9a9a'); }
       c.globalAlpha = 1; c.strokeStyle = 'rgba(246,236,214,0.45)'; c.lineWidth = 1.5;
       const streak = 30 + 260 * go;
       for (const st of TVSTARS) { const sxp = (((st.x - t * 0.03 * st.v) % 1) + 1) % 1 * W; c.beginPath(); c.moveTo(sxp, st.y * H); c.lineTo(sxp - streak * st.v, st.y * H); c.stroke(); }
