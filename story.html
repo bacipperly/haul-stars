@@ -2499,29 +2499,35 @@ function hullGrid(R) {   // the top-down pixel plan: rows from nose (top) to tai
   }
   return (SPR.cache[key] = rows);
 }
-function sprPlayerShip(g, p, ang, flame) {
-  const R = rigHull({ ...RIG }), L = sprLod(), dir = ((Math.round(ang / (TAU / 16)) % 16) + 16) % 16, a = dir * TAU / 16;
+const shadeHex = (h, k) => { const [r, g, b] = hexRGB(h), t = k < 0 ? 0 : 255, m = Math.abs(k); return '#' + [r, g, b].map(v => Math.round(v + (t - v) * m).toString(16).padStart(2, '0')).join(''); };
+// The player ship: 32 headings; a roll level from -2..2 when it banks through a curve (the hull narrows across its wings and the
+// inside of the turn goes into shadow); and an engine whose plume grows with speed (cruise) and kicks out further on a burn.
+function sprPlayerShip(g, p, ang, flame, spd = 0, roll = 0) {
+  const R = rigHull({ ...RIG }), L = sprLod(), dir = ((Math.round(ang / (TAU / 32)) % 32) + 32) % 32, a = dir * TAU / 32;
   const body = paintOf(R.paint).hex;
   if (L === 0) { sprPx(g, p, body); sprPx(g, [p[0] - Math.cos(a) * SPR.geo.p, p[1] - Math.sin(a) * SPR.geo.p], R.trim); return; }
-  const rows = hullGrid(R), sc = L === 2 ? 1 : 0.75, key = `pship|${R.hullType}|${R.hullSeed}|${R.decal}|${R.paint}|${R.trim}|${R.glass}|${R.engine}|${L}|${dir}` + sprLookTag();
+  const rows = hullGrid(R), sc = L === 2 ? 1 : 0.75, rl = L === 2 ? roll : Math.sign(roll), cr = [1, 0.78, 0.58][Math.abs(rl)], key = `pship|${R.hullType}|${R.hullSeed}|${R.decal}|${R.paint}|${R.trim}|${R.glass}|${R.engine}|${L}|${dir}|${rl}` + sprLookTag();
   let src = SPR.cache[key];
   if (!src) {   // rotate the plan with nearest-neighbour sampling (nose of the plan = up = heading), then outline
     const H = rows.length, W = rows[0].length, n = Math.ceil(Math.hypot(W, H) * sc) + 3, c = document.createElement('canvas'); c.width = c.height = n;
     const cg = sprCtx(c), col = { h: body, a: R.trim, g: R.glass, e: '#4a4840' }, solid = new Uint8Array(n * n);
     const ra = a + Math.PI / 2, ca = Math.cos(ra), sa = Math.sin(ra), cx = (W - 1) / 2, cy = (H - 1) / 2;
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-      const dx = (x + 0.5 - n / 2) / sc, dy = (y + 0.5 - n / 2) / sc, u = Math.round(cx + dx * ca + dy * sa), v = Math.round(cy - dx * sa + dy * ca);
+      const dx = (x + 0.5 - n / 2) / sc, dy = (y + 0.5 - n / 2) / sc, uw = (dx * ca + dy * sa) / cr, u = Math.round(cx + uw), v = Math.round(cy - dx * sa + dy * ca);
       const ch = v >= 0 && v < H && u >= 0 && u < W ? rows[v][u] : '.'; if (ch === '.') continue;
-      cg.fillStyle = col[ch]; cg.fillRect(x, y, 1, 1); solid[y * n + x] = 1;
+      const side = uw / Math.max(1, cx) * rl;   // >0: the wing dipping into the turn (shadow), <0: the wing lifting into the light
+      cg.fillStyle = rl && (ch === 'h' || ch === 'a') && Math.abs(side) > 0.35 ? shadeHex(col[ch], side > 0 ? -0.38 : 0.25) : col[ch]; cg.fillRect(x, y, 1, 1); solid[y * n + x] = 1;
     }
     cg.fillStyle = '#08080f';
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = y * n + x; if (!solid[i] && ((x > 0 && solid[i - 1]) || (x < n - 1 && solid[i + 1]) || (y > 0 && solid[i - n]) || (y < n - 1 && solid[i + n]))) cg.fillRect(x, y, 1, 1); }
     src = SPR.cache[key] = c;
   }
   sprStamp(g, src, p);
-  if (flame && fxOn('flames')) {   // engine glow in your engine colour, flickering behind the tail
-    const G0 = SPR.geo, [nx, ny] = G0.N(p[0], p[1]), back = rows.length * sc / 2 + 1, len = 1 + Math.floor(Math.random() * (L + 2)), ca = Math.cos(a), sa = Math.sin(a);
-    for (let k = 0; k < len; k++) { const d = back + k; g.fillStyle = k === 0 ? '#fff5b8' : R.engine; g.fillRect(Math.round(nx - ca * d), Math.round(ny - sa * d), 1, 1); }
+  if (flame && fxOn('flames')) {   // engine plume in your engine colour: longer the faster you go, a hard kick on a burn, flickering
+    const G0 = SPR.geo, [nx, ny] = G0.N(p[0], p[1]), back = rows.length * sc / 2 + 1, ca = Math.cos(a), sa = Math.sin(a), sp = clamp(spd / 110, 0, 1.6);
+    const len = Math.max(1, Math.round((1 + sp * (2 + L * 2)) * (flame === 2 ? 1.6 : 1) + Math.random() * (flame === 2 ? 2 : 1))), wide = L === 2 && (flame === 2 || sp > 0.9);
+    for (let k = 0; k < len; k++) { const d = back + k, x0 = Math.round(nx - ca * d), y0 = Math.round(ny - sa * d); g.fillStyle = k < Math.ceil(len / 4) ? '#fff5b8' : R.engine;
+      g.fillRect(x0, y0, 1, 1); if (wide && k < len * 0.6) { g.fillRect(x0 + Math.round(-sa), y0 + Math.round(ca), 1, 1); g.fillRect(x0 - Math.round(-sa), y0 - Math.round(ca), 1, 1); } }
   }
 }
 const PAINTS = [
@@ -3312,7 +3318,7 @@ function updateLive() {
   $('dayTxt').textContent = 'day ' + day();
   $('clock').textContent = 'T+' + G.T.toFixed(0) + 's';
   [...document.querySelectorAll('#seasonBar i')].forEach((el, i) => el.className = i < day() - 1 ? 'on' : i === day() - 1 ? 'now' : '');
-  const hints = { docked: 'Take a job or click a dock to plot routes · pick a lane · SPACE launches · drag to pan, scroll to zoom',
+  const hints = { docked: '',
     countdown: 'Launching…', wait: 'Holding at the dock for the launch window', fly: 'SPACE asks the navigator · P pauses · F follows your ship',
     correct: 'SPACE applies the navigator fix · ESC keeps drifting' };
   document.getElementById('hint').textContent = simSpeed === 0 && (G.mode === 'fly' || G.mode === 'wait') ? 'PAUSED · press P or pick a speed' : (hints[G.mode] || '');
@@ -3483,6 +3489,17 @@ function pixBoost() { return PIX.p.boostOut + (PIX.p.boostIn - PIX.p.boostOut) *
 const PIX_PAL = ['#08080f', '#13141d', '#1d1b22', '#3a3d52', '#2a8c83', '#a5dccb', '#2d4fae', '#4a7bff', '#7a2b5a', '#e46a9c', '#c71205', '#e4472d', '#ef8a2a', '#f0b43a', '#b8935a', '#6f6b5f', '#9a9a9a', '#f6ecd6', '#fff5b8', '#cc4dff', '#8cc63f'];
 function pixBlockDev() { return Math.max(1, Math.round(pixBlock() * dpr)); }   // blocks are always a whole number of device pixels, even on 1.25x / 1.5x screens
 function pixBlockCSS() { return pixBlockDev() / dpr; }
+// Sprites on but the averaging pass off: labels used to go on the base map canvas, under the sprite layer, so junk, rings and
+// ships drew over the names. This is a plain text layer above the sprites for that case.
+const MTX = { cv: null, g: null, on: false };
+function mapTextBegin() {
+  MTX.on = sprOn() && !PIX.on;
+  if (!MTX.cv) { const c = MTX.cv = document.createElement('canvas'); c.id = 'maptxt'; c.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;display:none'; (document.getElementById('pixtxt2') || document.getElementById('pixtxt')).after(c); MTX.g = c.getContext('2d'); }
+  const c = MTX.cv, show = MTX.on ? 'block' : 'none'; if (c.style.display !== show) c.style.display = show;
+  if (!MTX.on) return;
+  if (c.width !== cv.width || c.height !== cv.height) { c.width = cv.width; c.height = cv.height; c.style.width = cv.style.width; c.style.height = cv.style.height; }
+  const g = MTX.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
 function pixTextBegin() {   // labels: two text layers used in turn, so with "Show last frame" on the labels lag by the same frame as the map
   if (!PIX.on || !PIX.tcs) return;
   PIX.ti = (PIX.ti || 0) ^ 1; const g = PIX.tctx = PIX.tcs[PIX.ti];
@@ -4490,8 +4507,8 @@ function pulse(i, color) { FX.push({ i, t0: nowS(), dur: 1.4, color }); }
 function poly(pts) { ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); }
 function starPath(x, y, ro, ri, n, rot = 0) { const p = []; for (let i = 0; i < n * 2; i++) { const a = rot + i * Math.PI / n, r = i % 2 ? ri : ro; p.push([x + r * Math.cos(a), y + r * Math.sin(a)]); } poly(p); }
 function disc(x, y, r, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
-function label(t, x, y, c, size, narrow) { if (LOD.lab < 0.01 || (LAB_ON && !LAB.layers.labels)) return; const g = PIX.on && PIX.tctx ? PIX.tctx : ctx, ga = ctx.globalAlpha;
-  if (g !== ctx) { const bc = pixBlockCSS(), H = cv.height / dpr; x = Math.round(x / bc) * bc; y = H - Math.round((H - y) / bc) * bc; }   // labels sit on the block grid (rows count up from the bottom, like the shader's)
+function label(t, x, y, c, size, narrow) { if (LOD.lab < 0.01 || (LAB_ON && !LAB.layers.labels)) return; const g = PIX.on && PIX.tctx ? PIX.tctx : MTX.on ? MTX.g : ctx, ga = ctx.globalAlpha;
+  if (g === PIX.tctx) { const bc = pixBlockCSS(), H = cv.height / dpr; x = Math.round(x / bc) * bc; y = H - Math.round((H - y) / bc) * bc; }   // labels sit on the block grid (rows count up from the bottom, like the shader's)
   g.globalAlpha = ga * LOD.lab; g.fillStyle = c; g.font = mapFont(narrow, size); g.textAlign = ctx.textAlign; g.fillText(t, x, y); g.globalAlpha = g === ctx ? ga : 1; }
 function pRing(x, y, r, c, w, dash) { ctx.strokeStyle = c; ctx.lineWidth = w / cam.zoom; ctx.setLineDash(dash ? dash.map(v => v / cam.zoom) : []); ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); ctx.setLineDash([]); }
 // Shadows land on the gravity grid itself (down in the wells), not on the flat plane above it, so you can see
@@ -4600,7 +4617,9 @@ function drawPlane(T) {
   planeT();
   const t = nowS();
   drawDockRings(T, t);
-  for (const f of FX) { const u = (t - f.t0) / f.dur, q = stationPos(f.i, T); planeT(); const m = ctx.getTransform(); m.f += dpr * (dockBob(f.i, BS()) - (isPoi(f.i) ? 20 : 22) * cam.zoom * LIFT); ctx.setTransform(m); ctx.globalAlpha = 1 - u; pRing(q[0], q[1], CONFIG.captureRadius * (1 + u * 2.2), f.color, 2.5); }
+  for (const f of FX) { const u = (t - f.t0) / f.dur, q = stationPos(f.i, T), dy = dockBob(f.i, BS()) - (isPoi(f.i) ? 20 : 22) * cam.zoom * LIFT + plateDy(f.i);
+    if (sprOn()) { ctx.globalAlpha = Math.round((1 - u) * 3) / 3; wRing(q[0], q[1], CONFIG.captureRadius * (1 + Math.round(u * 6) / 6 * 2.2), f.color, u < 0.5 ? 4 : 2, null, 0, true, dy); continue; }
+    planeT(); const m = ctx.getTransform(); m.f += dpr * dy; ctx.setTransform(m); ctx.globalAlpha = 1 - u; pRing(q[0], q[1], CONFIG.captureRadius * (1 + u * 2.2), f.color, 2.5); }
   ctx.globalAlpha = 1; screenT();
 }
 function drawDockRings(T, t) {   // own look group, so the orbit-plane dimming doesn't swallow them
@@ -4609,8 +4628,14 @@ function drawDockRings(T, t) {   // own look group, so the orbit-plane dimming d
   if (fxOn('captureRings')) STN.forEach((_, i) => {
     const q = stationPos(i, T), drop = G.cargo && G.cargo.to === i, here = !G.ship && G.at === i;
     if (!here && !drop && ringA < 0.01) return;   // your dock and your drop-off always keep their ring
-    planeT(); const m = ctx.getTransform(); m.f += dpr * (dockBob(i, BS()) - (isPoi(i) ? 20 : 22) * cam.zoom * LIFT); ctx.setTransform(m);   // up at the dock's own height
-    pRing(q[0], q[1], CONFIG.captureRadius, here ? '#a5dccb' : drop ? '#e4472d' : `rgba(246,236,214,${(0.5 * ringA).toFixed(3)})`, here || drop ? 2.2 : 1.2, here ? null : [4, 4]);
+    const dy = dockBob(i, BS()) - (isPoi(i) ? 20 : 22) * cam.zoom * LIFT + plateDy(i), col = here ? '#a5dccb' : drop ? '#e4472d' : `rgba(246,236,214,${(0.5 * ringA).toFixed(3)})`;
+    if (sprOn()) {   // pixel rings, up at the dock's own height; the "you're here" ring breathes in whole-pixel steps
+      wRing(q[0], q[1], CONFIG.captureRadius, col, here || drop ? 2 : 1, here ? null : [4, 4], 0, false, dy);
+      if (here) wRing(q[0], q[1], CONFIG.captureRadius + 4 + Math.round(1 + Math.sin(t * 3)) * 2 / Math.max(1, cam.zoom), 'rgba(165,220,203,0.55)', 1, [2, 4], t * 6, false, dy);
+      return;
+    }
+    planeT(); const m = ctx.getTransform(); m.f += dpr * dy; ctx.setTransform(m);   // up at the dock's own height
+    pRing(q[0], q[1], CONFIG.captureRadius, col, here || drop ? 2.2 : 1.2, here ? null : [4, 4]);
     if (here) pRing(q[0], q[1], CONFIG.captureRadius + 4 + 2 * Math.sin(t * 3), 'rgba(165,220,203,0.5)', 1);
   });
 }
@@ -4817,6 +4842,13 @@ function drawSignal(i, c, bs, k) {   // an unknown signal: a broadcast icon, a d
 }
 // Docks are busy places: the icon floats a little on its stem, a ripple goes out now and then like a radio
 // call, and a couple of tiny shuttles loop around it (behind it on the far side, in front on the near side).
+// Pixel mode: dock rings sit under the dock like a plate, not round its middle like a halo. This is how far down (screen px)
+// the plate's centre goes: about to the bottom of the dock's sprite.
+function plateDy(i) {
+  if (!sprOn() || !SPR.geo) return 0;
+  if (!isPoi(i)) { const src = sprGrid([DOCK_FAR, DOCK_SPR, DOCK_NEAR][sprLod()][i], 0); return Math.round(src.height * SPR.geo.p * 0.42); }
+  return Math.round(9 * BS());
+}
 function dockBob(i, bs) { if (!fxOn('bob')) return 0; return Math.sin(nowS() * 1.3 + i * 1.7) * 2.2 * bs; }
 function dockCall(i, q, col, lift = 0, bob = 0) {   // lift: the dock's floating height; bob: its screen-space bob, so the ring sits round the dock itself
   if (!fxOn('pulses')) return;
@@ -4825,6 +4857,7 @@ function dockCall(i, q, col, lift = 0, bob = 0) {   // lift: the dock's floating
   const grow = 1 - (1 - u) ** 3;                          // eases out: quick start, gently settling as it widens
   const a = 0.5 * ss(0, 0.18, u) * (1 - ss(0.3, 1, u));   // fades in over the first moment, then melts away
   const h = parseInt(col.slice(1), 16), rgba = `rgba(${h >> 16},${h >> 8 & 255},${h & 255},${a.toFixed(3)})`;   // fade lives in the colour, so it still shows when see-through is off in the lab
+  if (sprOn()) { const st = Math.round(grow * 8) / 8, a2 = Math.round(a * 6) / 6; if (a2 > 0) wRing(q[0], q[1], CONFIG.captureRadius * (1 + st * 1.4), `rgba(${h >> 16},${h >> 8 & 255},${h & 255},${a2.toFixed(3)})`, 1, [3, 3], 0, false, bob - lift * cam.zoom * LIFT + plateDy(i)); screenT(); return; }   // pixel pulse: grows and fades in steps
   planeT(); const m = ctx.getTransform(); m.f += dpr * (bob - lift * cam.zoom * LIFT); ctx.setTransform(m);
   pRing(q[0], q[1], CONFIG.captureRadius * (1 + grow * 1.4), rgba, 1.4); screenT();
 }
@@ -4873,10 +4906,20 @@ function drawDock(i, q, T) {
   calcLabel(i, lx, y2 + (drop ? 15 : 0));
   LOD.lab = lab0;
 }
-function rocket(x, y, vx, vy, body, fin, flame) {
+const PSHIP = { ang: null, t: 0, w: 0 };   // the player ship's heading last frame and its smoothed turn rate, for banking
+function rocket(x, y, vx, vy, body, fin, flame, h = 0) {
   const me = body === 'ME'; if (me) { body = PAINT(); fin = TRIM(); }
-  const p = proj(x, y), q = proj(x + vx * 0.05, y + vy * 0.05), bs = BS() * 0.95;
-  if (sprOn()) { const ang = Math.atan2(q[1] - p[1], q[0] - p[0]); sprPush(p[1], g => me ? sprPlayerShip(g, p, ang, flame) : sprShip(g, p, ang, body, fin, flame, me)); return; }
+  const p = proj(x, y, h), q = proj(x + vx * 0.05, y + vy * 0.05, h), bs = BS() * 0.95;
+  if (sprOn()) { const ang = Math.atan2(q[1] - p[1], q[0] - p[0]);
+    if (me) {
+      const tn = nowS(), dtn = tn - PSHIP.t; let w = 0;
+      if (PSHIP.ang != null && dtn > 0 && dtn < 0.25) { let da = ang - PSHIP.ang; da = Math.atan2(Math.sin(da), Math.cos(da)); w = da / dtn; }
+      PSHIP.w += (w - PSHIP.w) * 0.12; PSHIP.ang = ang; PSHIP.t = tn;
+      const roll = !G.ship || Math.abs(PSHIP.w) < 0.05 ? 0 : clamp(Math.round(PSHIP.w * 2.2), -2, 2), spd = Math.hypot(vx, vy);
+      const fl = flame === 2 || flame === true ? 2 : flame ? 1 : 0;
+      sprPush(p[1], g => sprPlayerShip(g, p, ang, fl, spd, roll)); return;
+    }
+    sprPush(p[1], g => sprShip(g, p, ang, body, fin, flame, me)); return; }
   ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(Math.atan2(q[1] - p[1], q[0] - p[0])); ctx.scale(bs, bs); ctx.lineWidth = 1.5 / bs; ctx.strokeStyle = INK;
   if (flame && fxOn('flames')) { const f = 6 + Math.random() * 5; poly([[-6, -2.5], [-6 - f, 0], [-6, 2.5]]); ctx.fillStyle = Math.random() < 0.5 ? '#f0b43a' : '#ef8a2a'; ctx.fill(); }
   poly([[-6, -5], [-1, -2], [-1, 2], [-6, 5]]); ctx.fillStyle = fin; ctx.fill(); ctx.stroke();
@@ -4884,7 +4927,46 @@ function rocket(x, y, vx, vy, body, fin, flame) {
   if (me) drawDecal(ctx, rigNow().decal, TRIM());
   disc(3, 0, 1.6, '#2a8c83'); ctx.restore();
 }
+// ---- wayfinding in pixel mode: routes, rings, markers and trails drawn on the sprite layer's pixel grid ----
+// Every helper takes screen coordinates (or world coordinates for rings) and, when the pixel look is on, queues a draw
+// into the low-res sprite canvas: whole pixels only, dashes counted in pixels, no anti-aliasing. Off, they draw as before.
+function wPush(top, fn) { const a = ctx.globalAlpha; SPR.q.push({ y: top ? 1e9 : -1e9, fn: g => { g.globalAlpha = a; fn(g, SPR.geo); g.globalAlpha = 1; }, look: null }); }
+function wSize(r, G0) { return Math.max(1, Math.round(2 * r / G0.p)); }
+function wPixLine(g, a, b, w, dash, st) {   // Bresenham between two sprite pixels; dash = [on, off] in pixels, st = shared counter so dashes run on across segments
+  let [x0, y0] = a; const [x1, y1] = b, dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1; let e = dx + dy;
+  const plot = () => { const k = st.n++; if (!dash || ((k % (dash[0] + dash[1])) + dash[0] + dash[1]) % (dash[0] + dash[1]) < dash[0]) g.fillRect(x0 - (w >> 1), y0 - (w >> 1), w, w); };
+  plot();
+  while (!(x0 === x1 && y0 === y1)) { const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } plot(); }
+}
+function wPolyline(ptsS, col, wPx, dashPx, offPx, top) {   // screen-space points
+  wPush(top, (g, G0) => { g.fillStyle = col; const w = Math.max(1, Math.round(wPx / G0.p)), dash = dashPx && [Math.max(1, Math.round(dashPx[0] / G0.p)), Math.max(1, Math.round(dashPx[1] / G0.p))], st = { n: -Math.round((offPx || 0) / G0.p) };
+    for (let i = 1; i < ptsS.length; i++) wPixLine(g, G0.N(ptsS[i - 1][0], ptsS[i - 1][1]), G0.N(ptsS[i][0], ptsS[i][1]), w, dash, st); });
+}
+function wDisc(x, y, r, c, top) { if (!sprOn()) return disc(x, y, r, c); wPush(top, (g, G0) => { const [nx, ny] = G0.N(x, y), sz = wSize(r, G0); g.fillStyle = c; g.fillRect(nx - (sz >> 1), ny - (sz >> 1), sz, sz); }); }
+function wRing(cx, cy, r, c, w, dash, off = 0, top = false, dy = 0) {   // a ring lying on the orbital plane (world coordinates); dy lifts it on screen
+  if (!sprOn()) { planeT(); ctx.lineDashOffset = -off / cam.zoom; pRing(cx, cy, r, c, w, dash); ctx.lineDashOffset = 0; screenT(); return; }
+  const n = clamp(Math.round(r * cam.zoom * TAU / 4), 24, 360), pts = [];
+  for (let k = 0; k <= n; k++) { const th = k / n * TAU, q = proj(cx + r * Math.cos(th), cy + r * Math.sin(th)); pts.push([q[0], q[1] + dy]); }
+  wPolyline(pts, c, w, dash, off, top);
+}
+function wArc(x, y, r, a0, a1, c, w, top = true) {   // a screen-space circle or arc
+  if (!sprOn()) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(x, y, r, a0, a1); ctx.stroke(); return; }
+  const n = Math.max(8, Math.round(Math.abs(a1 - a0) * r / 2)), pts = [];
+  for (let k = 0; k <= n; k++) { const a = a0 + (a1 - a0) * k / n; pts.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); }
+  wPolyline(pts, c, w, null, 0, top);
+}
+function wDiamond(x, y, rr, sx, front, back) {   // the arrival marker: a pixel diamond that turns by narrowing in whole-pixel steps, ink outlined
+  wPush(true, (g, G0) => { const [nx, ny] = G0.N(x, y), H = Math.max(3, Math.round(rr * 1.2 / G0.p)), Wm = Math.max(1, Math.round(rr * Math.abs(sx) / G0.p));
+    const row = (dy, grow) => Math.round(Wm * (1 - Math.abs(dy) / (H + 1))) + grow;
+    g.fillStyle = INK; for (let dy = -H - 1; dy <= H + 1; dy++) { const hw = row(dy, 1); if (hw >= 0) g.fillRect(nx - hw, ny + dy, hw * 2 + 1, 1); }
+    for (let dy = -H; dy <= H; dy++) { const hw = row(dy, 0); if (hw < 0) continue; g.fillStyle = sx > 0 ? front : back; g.fillRect(nx - hw, ny + dy, hw * 2 + 1, 1); if (hw > 0 && dy < 0) { g.fillStyle = '#ffd77a'; g.fillRect(nx - hw, ny + dy, 1, 1); } } });
+}
 function dots(pts, every, r, c, fade) {
+  if (sprOn()) {   // pixel mode: square dots on the sprite grid; a fading path drops dots out instead of going see-through
+    const sp = []; for (let i = 0; i < pts.length; i += every) sp.push([proj(pts[i][0], pts[i][1]), i / pts.length]);
+    wPush(false, (g, G0) => { const sz = wSize(r, G0); g.fillStyle = c; sp.forEach(([q, f], k) => { if (fade && f > 0.35 && (k % (f > 0.7 ? 3 : 2))) return; const [nx, ny] = G0.N(q[0], q[1]); g.fillRect(nx - (sz >> 1), ny - (sz >> 1), sz, sz); }); });
+    return;
+  }
   for (let i = 0; i < pts.length; i += every) { const q = proj(pts[i][0], pts[i][1]); if (fade) ctx.globalAlpha = Math.max(0.12, 1 - i / pts.length); disc(q[0], q[1], r, c); }
   ctx.globalAlpha = 1;
 }
@@ -4892,35 +4974,47 @@ function routePath(r) { if (!r.path) r.path = simState(launchState(r.from, r.tL,
 let routeAnim = { r: null, t0: 0 }, laneAnim = { routes: null, t0: 0, sel: null, out: null };
 function drawRoute(r, alpha) {   // a picked route draws itself on, quick, head first
   if (routeAnim.r !== r) routeAnim = { r, t0: nowS() };
-  const path = routePath(r), u = clamp((nowS() - routeAnim.t0) / 0.55, 0, 1), ez = 1 - Math.pow(1 - u, 3), n = Math.max(2, Math.floor(path.length * ez));
-  ctx.globalAlpha = alpha; dots(u < 1 ? path.slice(0, n) : path, 6, 2.2, '#f0b43a'); ctx.globalAlpha = 1;
-  if (u < 1) { const h = proj(path[n - 1][0], path[n - 1][1]); disc(h[0], h[1], 6, 'rgba(246,236,214,0.9)'); disc(h[0], h[1], 3.5, '#f0b43a'); }
+  const q = stationPos(r.target, r.t0 + r.arrive), cr = CONFIG.captureRadius + 5;
+  // the line stops exactly where it meets the arrival ring (capture happens inside it), with its last dot sitting on the ring
+  const full = routePath(r), cut = full.findIndex(pt => Math.hypot(pt[0] - q[0], pt[1] - q[1]) <= cr);
+  let path = full;
+  if (cut > 0) { const A = full[cut - 1], B = full[cut], da = Math.hypot(A[0] - q[0], A[1] - q[1]), db = Math.hypot(B[0] - q[0], B[1] - q[1]), f = da - db > 1e-6 ? (da - cr) / (da - db) : 1;
+    path = full.slice(0, cut); path.push([A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f]); }
+  const u = clamp((nowS() - routeAnim.t0) / 0.55, 0, 1), ez = 1 - Math.pow(1 - u, 3), n = Math.max(2, Math.floor(path.length * ez));
+  const shown = u < 1 ? path.slice(0, n) : path, step = 6, lastI = shown.length - 1;
+  ctx.globalAlpha = alpha; dots(shown, step, 2.2, '#f0b43a');
+  if (u >= 1 && cut > 0) { const e = proj(shown[lastI][0], shown[lastI][1]); wDisc(e[0], e[1], 3, '#f0b43a'); }   // a clean end cap, right on the ring
+  ctx.globalAlpha = 1;
+  if (u < 1) { const h = proj(path[n - 1][0], path[n - 1][1]); wDisc(h[0], h[1], 6, '#f6ecd6'); wDisc(h[0], h[1], 3.5, '#f0b43a'); }
   ctx.globalAlpha = ez;
-  const q = stationPos(r.target, r.t0 + r.arrive), age = nowS() - routeAnim.t0 - 0.55, cr = CONFIG.captureRadius + 5;
-  planeT(); ctx.lineDashOffset = -nowS() * 9 / cam.zoom; pRing(q[0], q[1], cr, '#f0b43a', 1.5, [3, 3]); ctx.lineDashOffset = 0;   // the dashes march round
+  const age = nowS() - routeAnim.t0 - 0.55;
+  const PX = sprOn(), stepA = v => PX ? Math.round(v * 3) / 3 : v;   // pixel mode: alpha moves in three hard steps
+  wRing(q[0], q[1], cr, '#f0b43a', PX ? 2 : 1.5, PX ? [4, 4] : [3, 3], nowS() * 9);   // the dashes march round
   if (age > 0) {   // the line has landed: the circle rings out twice, then keeps a slow, soft pulse
-    for (let k = 0; k < 2; k++) { const p = (age - k * 0.2) / 0.75; if (p > 0 && p < 1) { const e = 1 - Math.pow(1 - p, 3); ctx.globalAlpha = (1 - p) * 0.9; pRing(q[0], q[1], cr + e * 26, '#f0b43a', 2.2 * (1 - p) + 0.6); } }
-    const br = 0.5 + 0.5 * Math.sin((age - 0.9) * 3); if (age > 0.9) { ctx.globalAlpha = 0.18 + 0.22 * br; pRing(q[0], q[1], cr + 4 + 3 * br, '#f0b43a', 1); }
+    for (let k = 0; k < 2; k++) { const p = (age - k * 0.2) / 0.75; if (p > 0 && p < 1) { const e = 1 - Math.pow(1 - p, 3); ctx.globalAlpha = stepA((1 - p) * 0.9); wRing(q[0], q[1], cr + (PX ? Math.round(e * 26 / 3) * 3 : e * 26), '#f0b43a', PX ? (p < 0.5 ? 4 : 2) : 2.2 * (1 - p) + 0.6); } }
+    const br = 0.5 + 0.5 * Math.sin((age - 0.9) * 3); if (age > 0.9) { ctx.globalAlpha = stepA(0.18 + 0.22 * br); wRing(q[0], q[1], cr + 4 + (PX ? Math.round(3 * br) : 3 * br), '#f0b43a', PX ? 2 : 1, PX ? [2, 6] : null); }
     ctx.globalAlpha = 1;
   }
   screenT();
   if (age > 0) {   // and the dock that will be there rises: its stem draws up through the circle, topped with a marker
     const g = 1 - Math.pow(1 - clamp(age / 0.35, 0, 1), 3), b = proj(q[0], q[1]), top = proj(q[0], q[1], 22 * g);
-    const tn = nowS(), bob = g >= 1 ? Math.sin(tn * 2.2) * 2.5 : 0;
-    ctx.strokeStyle = '#f0b43a'; ctx.lineWidth = 1.5; ctx.setLineDash([2, 3]); ctx.lineDashOffset = tn * 10; ctx.beginPath(); ctx.moveTo(b[0], b[1]); ctx.lineTo(top[0], top[1] + bob); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0;   // dashes flow upward
-    disc(b[0], b[1], 2.5, '#f0b43a');
-    { const a = tn * 1.6, sp = proj(q[0] + Math.cos(a) * cr, q[1] + Math.sin(a) * cr);   // a spark running round the circle, with a short tail
-      for (let k = 4; k >= 0; k--) { const ak = a - k * 0.12, pk = proj(q[0] + Math.cos(ak) * cr, q[1] + Math.sin(ak) * cr); ctx.globalAlpha = (1 - k / 5) * ez; disc(pk[0], pk[1], 2.6 - k * 0.35, k ? '#f0b43a' : '#fff4d0'); }
+    const tn = nowS(), bob = g >= 1 ? (PX ? Math.round(Math.sin(tn * 2.2) * 1.5) * 2 : Math.sin(tn * 2.2) * 2.5) : 0;
+    if (PX) wPolyline([b, [top[0], top[1] + bob]], '#f0b43a', 2, [2, 4], -tn * 10, true);   // dashes flow upward, a pixel at a time
+    else { ctx.strokeStyle = '#f0b43a'; ctx.lineWidth = 1.5; ctx.setLineDash([2, 3]); ctx.lineDashOffset = tn * 10; ctx.beginPath(); ctx.moveTo(b[0], b[1]); ctx.lineTo(top[0], top[1] + bob); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0; }
+    wDisc(b[0], b[1], 2.5, '#f0b43a', true);
+    { const a = tn * 1.6;   // a spark running round the circle, with a short tail
+      for (let k = 4; k >= 0; k--) { const ak = a - k * 0.12, pk = proj(q[0] + Math.cos(ak) * cr, q[1] + Math.sin(ak) * cr); ctx.globalAlpha = stepA((1 - k / 5) * ez); wDisc(pk[0], pk[1], PX ? (k ? 1.5 : 3) : 2.6 - k * 0.35, k ? '#f0b43a' : '#fff4d0', true); }
       ctx.globalAlpha = ez; }
     if (g > 0.6) {   // the marker turns slowly, like a sign on a pole, and bobs
       const m = (g - 0.6) / 0.4, rr = 5 * m * BS(), sx = Math.cos(tn * 1.8), ty = top[1] + bob;
-      ctx.globalAlpha = m * ez; poly([[top[0], ty - rr * 1.2], [top[0] + rr * sx, ty], [top[0], ty + rr * 1.2], [top[0] - rr * sx, ty]]);
-      ctx.fillStyle = sx > 0 ? '#f0b43a' : '#c98a1e'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = ez;
+      if (PX) { ctx.globalAlpha = m > 0.5 ? ez : 0; wDiamond(top[0], ty, rr * 1.3, sx, '#f0b43a', '#c98a1e'); ctx.globalAlpha = ez; }
+      else { ctx.globalAlpha = m * ez; poly([[top[0], ty - rr * 1.2], [top[0] + rr * sx, ty], [top[0], ty + rr * 1.2], [top[0] - rr * sx, ty]]);
+      ctx.fillStyle = sx > 0 ? '#f0b43a' : '#c98a1e'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = ez; }
     }
   }
   const s = proj(q[0], q[1]); label(`ARRIVE +${r.arrive.toFixed(1)}s`, s[0] + 18, s[1] + 18, '#f0b43a', 12, true);
-  if (r.lane === 'sling') { const p = planetPos(r.tP); planeT(); pRing(p[0], p[1], CONFIG.planetRadius + 8, '#e46a9c', 1.5, [2, 3]); screenT(); }
-  if (r.delay && G.at >= 0) { const b = stationPos(r.from, r.tL), sb = proj(b[0], b[1]); ctx.globalAlpha = 1; ctx.strokeStyle = '#e4472d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sb[0], sb[1], 8, 0, TAU); ctx.stroke(); label(`BURN +${r.delay}s`, sb[0] + 12, sb[1] - 10, '#e4472d', 12, true); }
+  if (r.lane === 'sling') { const p = planetPos(r.tP); wRing(p[0], p[1], CONFIG.planetRadius + 8, '#e46a9c', PX ? 2 : 1.5, PX ? [4, 4] : [2, 3]); }
+  if (r.delay && G.at >= 0) { const b = stationPos(r.from, r.tL), sb = proj(b[0], b[1]); ctx.globalAlpha = 1; wArc(sb[0], sb[1], 8, 0, TAU, '#e4472d', 2); label(`BURN +${r.delay}s`, sb[0] + 12, sb[1] - 10, '#e4472d', 12, true); }
   ctx.globalAlpha = 1;
 }
 let projCache = { t: -1, path: null, hit: false };
@@ -4949,7 +5043,7 @@ function drawRoutes() {
       const path = routePath(G.routes[k]), u = clamp((nowS() - laneAnim.t0 - 0.45 - n++ * 0.14) / 0.6, 0, 1); if (u <= 0) continue;
       const m = Math.max(2, Math.floor(path.length * (1 - Math.pow(1 - u, 3))));
       dots(u < 1 ? path.slice(0, m) : path, 7, 1.5, 'rgba(246,236,214,0.4)');
-      if (u < 1) { const h = proj(path[m - 1][0], path[m - 1][1]); disc(h[0], h[1], 3, 'rgba(246,236,214,0.7)'); }
+      if (u < 1) { const h = proj(path[m - 1][0], path[m - 1][1]); wDisc(h[0], h[1], 3, 'rgba(246,236,214,0.7)'); }
     }
     return;
   }
@@ -4960,14 +5054,15 @@ function drawRoutes() {
 function drawCountdown() {
   if (G.mode !== 'countdown' || G.at < 0) return;
   const q = stationPos(G.at, G.T), p = proj(q[0], q[1]), u = G.countdown / CONFIG.countdown;
-  ctx.strokeStyle = '#e4472d'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(p[0], p[1], 16 + 10 * u, -Math.PI / 2, -Math.PI / 2 + TAU * u); ctx.stroke();
+  wArc(p[0], p[1], 16 + (sprOn() ? Math.round(10 * u / 2) * 2 : 10 * u), -Math.PI / 2, -Math.PI / 2 + TAU * u, '#e4472d', 3);
   label(String(cdNum()), p[0] - 5, p[1] - 30, CREAM, 22, true);
 }
 function draw() {
   const T = G.T, t = nowS();
   LOD.z = cam.zoom / cam.zFit; const lab = lodIn(0.4, 0.55); LOD.lab = lab;
   drawBackground(); drawWells(T); drawFineGrid(T); drawSpot(T); drawPlane(T);
-  if (G.trail.length > 1) { ctx.strokeStyle = 'rgba(246,236,214,0.6)'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]); ctx.beginPath(); G.trail.forEach(([x, y], i) => { const q = proj(x, y); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.stroke(); ctx.setLineDash([]); }
+  if (G.trail.length > 1 && sprOn()) wPolyline(G.trail.map(([x, y]) => proj(x, y)), 'rgba(246,236,214,0.6)', 2, [6, 6], 0, false);   // your wake, in pixel dashes
+  else if (G.trail.length > 1) { ctx.strokeStyle = 'rgba(246,236,214,0.6)'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]); ctx.beginPath(); G.trail.forEach(([x, y], i) => { const q = proj(x, y); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.stroke(); ctx.setLineDash([]); }
   drawBelt(); drawRoutes(); drawJunk(); drawRaceAndQuests(T);
   const items = [{ y: proj(0, 0)[1], draw: drawSun }], pp = planetPos(T);
   items.push({ y: proj(pp[0], pp[1])[1], draw: () => drawPlanet(pp) });
@@ -4980,8 +5075,15 @@ function draw() {
   }
   const dp = dustyPos(); items.push({ y: proj(dp[0], dp[1])[1], draw: () => { rocket(dp[0], dp[1], dp[2], dp[3], '#2a8c83', '#f0b43a', true); const s = proj(dp[0], dp[1]); faded(lodIn(0.6, 0.85), () => label('DUSTY', s[0] + 12, s[1] + 16, '#a5dccb', 11, true)); } });
   if (G.ship) items.push({ y: proj(G.ship.x, G.ship.y)[1] + 0.5, draw: () => { const s = proj(G.ship.x, G.ship.y); label(RIG.name.toUpperCase(), s[0] + 12, s[1] + 18, 'rgba(246,236,214,0.7)', 10.5, true); } });
-  if (G.ship) items.push({ y: proj(G.ship.x, G.ship.y)[1], draw: () => { rocket(G.ship.x, G.ship.y, G.ship.vx, G.ship.vy, 'ME', 0, G.mode === 'fly' && simSpeed > 0 && G.T - G.lastBurnT < 1.2); drawAboard(G.ship.x, G.ship.y); } });
-  else if (G.at >= 0) { const p = stationPos(G.at, T), v = stationVel(G.at, T); items.push({ y: proj(p[0], p[1])[1] + 1, draw: () => { rocket(p[0], p[1], v[0], v[1], 'ME', 0, G.mode === 'countdown'); drawAboard(p[0], p[1]); } }); }
+  if (G.ship) items.push({ y: proj(G.ship.x, G.ship.y)[1], draw: () => { rocket(G.ship.x, G.ship.y, G.ship.vx, G.ship.vy, 'ME', 0, G.mode === 'fly' && simSpeed > 0 ? (G.T - G.lastBurnT < 1.2 ? 2 : 1) : 0); drawAboard(G.ship.x, G.ship.y); } });
+  else if (G.at >= 0) {   // parked: in pixel mode it trails just behind the dock on the dock's own orbit line, nose along the orbit
+    const st = STN[G.at], p = stationPos(G.at, T), v = stationVel(G.at, T);
+    if (sprOn()) {
+      const hs = hostOf(st, T), w = omegaOf(st), a0 = Math.atan2(p[1] - hs[1], p[0] - hs[0]), back = Math.min(0.5, 34 / (cam.zoom * st.r)) * Math.sign(w || 1), a = a0 - back, lift = isPoi(G.at) ? 20 : 22;
+      const sp = [hs[0] + Math.cos(a) * st.r, hs[1] + Math.sin(a) * st.r], sv = [-Math.sin(a) * w * st.r + (hs[2] || 0), Math.cos(a) * w * st.r + (hs[3] || 0)];
+      items.push({ y: proj(sp[0], sp[1], lift)[1] - 1, draw: () => { rocket(sp[0], sp[1], sv[0], sv[1], 'ME', 0, G.mode === 'countdown' ? 2 : 0, lift); drawAboard(p[0], p[1]); } });
+    } else items.push({ y: proj(p[0], p[1])[1] + 1, draw: () => { rocket(p[0], p[1], v[0], v[1], 'ME', 0, G.mode === 'countdown'); drawAboard(p[0], p[1]); } });
+  }
   items.sort((a, b) => a.y - b.y).forEach(it => it.draw());
   drawForeground();
   drawCountdown();
@@ -5151,7 +5253,7 @@ function drawRaceAndQuests(T) {
   const t = nowS(), bs = BS();
   if (G.race) {
     const R = G.race, legs = R.def.legs;
-    legs.forEach((j, k) => { if (k < R.leg) return; const q = stationPos(j, T); planeT(); pRing(q[0], q[1], CONFIG.captureRadius + 8, k === R.leg ? '#f0b43a' : 'rgba(240,180,58,0.35)', k === R.leg ? 3 : 1.5, [6, 6]); screenT();
+    legs.forEach((j, k) => { if (k < R.leg) return; const q = stationPos(j, T); wRing(q[0], q[1], CONFIG.captureRadius + 8, k === R.leg ? '#f0b43a' : 'rgba(240,180,58,0.35)', k === R.leg ? 3 : 1.5, [6, 6], k === R.leg ? nowS() * 8 : 0);
       const c = proj(q[0], q[1], 20); label(`CHECKPOINT ${k + 1}`, c[0] + 18 * bs, c[1] + 22, '#f0b43a', 12, true); });
     const from = R.leg === 0 ? R.def.host : legs[R.leg - 1], to = legs[R.leg];
     R.rivals.forEach((rv, n) => {   // ghost ships fly the leg on their own clock
@@ -5186,6 +5288,7 @@ function drawEncounterLink() {   // a dashed cable from your ship to its broadca
   if (!encAnchor || modal.className !== 'anch') return;
   placeCard();
   const p = proj(encAnchor[0], encAnchor[1]), r = card.getBoundingClientRect(), x = r.left > p[0] ? r.left : r.right, y = clamp(p[1], r.top + 24, r.bottom - 24);
+  if (sprOn()) { wPolyline([p, [x, y]], '#f0b43a', 2, [6, 4], 0, true); wArc(p[0], p[1], 15 + Math.round(1.5 + 1.5 * Math.sin(nowS() * 6)) * 2 - 3, 0, TAU, '#f0b43a', 2); return; }
   screenT(); ctx.strokeStyle = '#f0b43a'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(x, y); ctx.stroke(); ctx.setLineDash([]);
   ctx.beginPath(); ctx.arc(p[0], p[1], 15 + 3 * Math.sin(nowS() * 6), 0, TAU); ctx.stroke();
 }
@@ -5836,7 +5939,7 @@ function frame(now) {
     while (acc >= CONFIG.dt && G.mode === 'fly') { acc -= CONFIG.dt; if (flyTick()) { acc = 0; break; } }
   }
   if (day() !== lastDay) { lastDay = day(); newDay(); }
-  fpsTick(now); stepAtmosphere(real); updateCamera(real); pixTextBegin(); fpsPart('map draw', draw); fpsPart('pixel pass', pixFrame); fpsPart('sprites', sprFrame); drawEncounterLink(); updateBubbles(); updateLive(); drawTV(); drawRigPreview(); watchAchievements(); watchNav(); coachTick();
+  fpsTick(now); stepAtmosphere(real); updateCamera(real); pixTextBegin(); mapTextBegin(); fpsPart('map draw', draw); fpsPart('pixel pass', pixFrame); fpsPart('sprites', sprFrame); drawEncounterLink(); updateBubbles(); updateLive(); drawTV(); drawRigPreview(); watchAchievements(); watchNav(); coachTick();
   engineUpdate(G.ship ? Math.hypot(G.ship.vx, G.ship.vy) : 0, G.mode === 'fly' && simSpeed > 0);
   requestAnimationFrame(frame);
 }
@@ -6026,7 +6129,7 @@ function labFrame(now) {
     cam.free = [c * fx - sn * fy, sn * fx + c * fy]; cam.fx = cam.free[0]; cam.fy = cam.free[1];
     if (cam.anchor) { const w = cam.anchor.w; cam.anchor.w = [c * w[0] - sn * w[1], sn * w[0] + c * w[1]]; }
   }
-  pixTextBegin();
+  pixTextBegin(); mapTextBegin();
   stepAtmosphere(real); updateCamera(real); fpsPart('map draw', draw); fpsPart('pixel pass', pixFrame); fpsPart('sprites', sprFrame); fpsTick(now);
   const ck = document.getElementById('labClock'); if (ck) ck.textContent = `T ${G.T.toFixed(1)}${LAB.paused ? ' · paused' : ''}`;
   const zr = document.getElementById('labZoom'); if (zr) { const zz = cam.zoom / cam.zFit; zr.textContent = `${Math.round(zz * 100)}% · ${zz < 10 ? zz.toFixed(1) : Math.round(zz)}x · pixel ${+pixBlockCSS().toFixed(2)}px${sprOn() ? ' · detail ' + ['far', 'mid', 'near'][sprLod()] : ''}`; }
