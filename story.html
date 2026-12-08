@@ -808,7 +808,7 @@ function discover(i) {
   G.found[i] = 1; const P = POIS[i];
   G.money += P.reward; G.respect += 2; G.flags.lastFound = STN[i].name; G.flags.lastFoundDay = day();
   story(`Discovered ${STN[i].name}. GNN ran it as an exclusive. +${P.reward} cr finder's fee.`);
-  ENC.discover = { who: STN[i].who, title: STN[i].name, text: () => `${P.discover}<br><br><i class="almanac">The Trucker's Almanac adds: ${ALMANAC[i]}</i>`,
+  ENC.discover = { who: STN[i].who, title: STN[i].name, plate: 'discover_' + (POI_PLATE[i] || i), text: () => `${P.discover}<br><br><i class="almanac">The Trucker's Almanac adds: ${ALMANAC[i]}</i>`,
     choices: () => (DISC_HI[i] || [['Say hello', '']]).map(([label, say], k) => ({ label, note: k ? 'they like that' : `+${P.reward} cr finder's fee · +2 respect`, go: () => fx(k ? { rel: { [STN[i].who]: 1 } } : {}, `${say ? say + ' ' : ''}${gnnTake(i)}`) })) };
   setTimeout(() => { if (G.mode === 'docked' && G.at === i) openEncounter('discover'); }, 700);
 }
@@ -2098,13 +2098,35 @@ Object.assign(SCENES, {
     c.fillStyle = CREAM; c.font = '20px sans-serif'; for (let i = 0; i < 4; i++) { const u = (t * 0.5 + i / 4) % 1; c.globalAlpha = 1 - u; c.fillText('♪', 260 + i * 18 + Math.sin(u * 7) * 8, 100 - u * 80); } c.globalAlpha = 1;
   },
 });
+// Painted scene plates (art/scenes/<id>.png, 880 x 400 on a 220 x 100 pixel grid; see the Event Scene Art Brief).
+// A plate that exists replaces the hand-coded scene; the game lays the character lockup over it. Missing plates fall back.
+const SCENE_IMG = {};
+function scenePlate(key) {
+  let im = SCENE_IMG[key];
+  if (im === undefined) { im = SCENE_IMG[key] = new Image(); im.onerror = () => { SCENE_IMG[key] = null; }; im.src = `art/scenes/${key}.png`; }
+  return im && im.complete && im.naturalWidth ? im : null;
+}
+const POI_PLATE = { 3: 'pip', 4: 'scorch', 5: 'valiant', 6: 'earl', 7: 'comet', 8: 'casino' };
+function tvLockup(c, t, W, H, id) {   // the brief's layout: portrait circle left (art 75,42 r34), name plate lower right, your rig upper right
+  const who = ENC[id] ? ENC[id].who : 'terry', img = portraitImg(who), y = 84 + Math.round(Math.sin(t * 2.2) * 2) * 2;
+  c.save(); c.beginPath(); c.arc(150, y, 62, 0, TAU); c.clip(); if (img.complete) c.drawImage(img, 88, y - 62, 124, 124); c.restore();
+  c.strokeStyle = INK; c.lineWidth = 5; c.beginPath(); c.arc(150, y, 62, 0, TAU); c.stroke();
+  c.fillStyle = CREAM; c.fillRect(230, 124, 190, 26); c.fillStyle = '#e4472d'; c.fillRect(230, 150, 190, 18);
+  c.fillStyle = INK; c.font = "700 14px 'Archivo Narrow', sans-serif"; c.fillText(((CHAR[who] || {}).name || '').toUpperCase().slice(0, 26), 238, 142);
+  c.fillStyle = CREAM; c.font = "700 10px 'Archivo Narrow', sans-serif"; c.fillText('ON THE SCENE · DAY ' + day(), 238, 163);
+  tvRocket(c, 402 + Math.round(Math.sin(t) * 2) * 2, 48, 1.6, 'ME', 0, true);
+}
 function drawTV() {
   if (!tvCtx) return;
   const c = tvCtx, W = 440, H = 200, t = nowS() - tvStart, id = G.tvScene, fast = id === 'dusty_race' ? 5 : 1;
   c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#101320'; c.fillRect(0, 0, W, H);
-  for (const s of TVSTARS) { const x = (((s.x - t * 0.04 * s.v * fast) % 1) + 1) % 1 * W; c.globalAlpha = 0.5 + 0.5 * Math.sin(t * 2 + s.x * 20); tvDisc(c, x, s.y * H, s.s, CREAM); }
-  c.globalAlpha = 1;
-  const sc = SCENE_OF[id]; if (sc) SCENES[sc[0]](c, t, W, H, sc[1]); else (SCENES[id] || SCENES.interview)(c, t, W, H);
+  const plate = scenePlate((ENC[id] && ENC[id].plate) || id);
+  if (plate) { c.imageSmoothingEnabled = false; c.drawImage(plate, 0, 0, W, H); tvLockup(c, t, W, H, id); }
+  else {
+    for (const s of TVSTARS) { const x = (((s.x - t * 0.04 * s.v * fast) % 1) + 1) % 1 * W; c.globalAlpha = 0.5 + 0.5 * Math.sin(t * 2 + s.x * 20); tvDisc(c, x, s.y * H, s.s, CREAM); }
+    c.globalAlpha = 1;
+    const sc = SCENE_OF[id]; if (sc) SCENES[sc[0]](c, t, W, H, sc[1]); else (SCENES[id] || SCENES.interview)(c, t, W, H);
+  }
   c.fillStyle = 'rgba(0,0,0,0.2)'; for (let y = (t * 30) % 3; y < H; y += 3) c.fillRect(0, y, W, 1);
   const g = c.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, W * 0.62); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.6)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
 }
@@ -2979,12 +3001,12 @@ function finishHeist(clean) {
     ['brains', 'distraction', 'inside'].forEach(r => { const c = crewOf(r); if (c && G.rel[c.face] != null) relAdd(c.face, 1); });
     H.stage = 'done'; H.take = mine; G.flags.bigScore = 1; achieve('big_score');
     story(`Pulled off the Big Score. ${gross} credits out of the Lucky Seven; after the crew's cut and Grin's 20%, you kept ${mine}. Velvet Vance is "reviewing her feelings."`);
-    ENC.heist_end = { who: 'grin', title: 'the big score', text: () => `Back at the Junkyard, the crew counts it out on an upturned crate. ${gross} credits, minus everyone's cut, minus Grin's 20% "for the idea." Your share: <b>${mine} credits</b>. GNN is already calling it the heist of the season. Velvet Vance is calling it something else.`,
+    ENC.heist_end = { who: 'grin', plate: 'heist_end_clean', title: 'the big score', text: () => `Back at the Junkyard, the crew counts it out on an upturned crate. ${gross} credits, minus everyone's cut, minus Grin's 20% "for the idea." Your share: <b>${mine} credits</b>. GNN is already calling it the heist of the season. Velvet Vance is calling it something else.`,
       choices: () => [{ label: 'Split it and scatter', note: `+${mine} cr · +5 respect`, go: () => fx({}, '"Nobody spends anything flashy for a week," says Grin, buying a gold-plated spaceship.') }] };
   } else {
     G.money -= 100; G.respect += 1; relAdd('gov', -3); G.rel.vance = Math.min(-2, (G.rel.vance || 0) - 4); H.stage = 'failed'; G.flags.heistCaught = 1; achieve('caught');
     story('Caught after the Lucky Seven job. Fined 100 credits, glared at by the Governor, and now slightly famous.');
-    ENC.heist_end = { who: 'vance', title: 'caught', text: () => '"Too slow, trucker." Casino security tows you back to the Port, where the Governor fines you 100 credits and asks for an autograph, in that order. GNN calls it "the heist of the season, nearly."',
+    ENC.heist_end = { who: 'vance', plate: 'heist_end_caught', title: 'caught', text: () => '"Too slow, trucker." Casino security tows you back to the Port, where the Governor fines you 100 credits and asks for an autograph, in that order. GNN calls it "the heist of the season, nearly."',
       choices: () => [{ label: 'Wave for the cameras', note: '−100 cr', go: () => fx({}, 'At least you look good in the mugshot. The navigator has saved a copy.') }] };
   }
   setTimeout(() => { if (G.mode === 'docked') openEncounter('heist_end'); }, 600);
@@ -5637,14 +5659,14 @@ const CO = { on: false, i: 0, t0: 0, raf: 0, done: null, speed0: 1 };
 const CO_SHOTS = [
   { dur: 5, tick: 'LAST SEASON · DUSTY VALENTINE WINS THIRD STRAIGHT TROPHY ◆ CROWD "MOSTLY FINE WITH IT" ◆ ',
     cap: 'Last season, at the Galactic Haul-Off, the same trucker won for the third year running.',
-    draw(c, t, W, H) {   // pixel podium: real generated hulls, podiums that rise in 4px steps, a trophy, a banner that slams in
-      c.fillStyle = '#13141d'; c.fillRect(0, 0, W, H);
+    draw(c, t, W, H, pl) {   // pixel podium: real generated hulls, podiums that rise in 4px steps, a trophy, a banner that slams in
       const px = v => Math.round(v / 2) * 2, FL = 262;
-      c.fillStyle = 'rgba(240,180,58,0.10)';   // a dithered spotlight on the winner: every other row of a widening cone
-      for (let y = 70; y < FL; y += 4) { const hw = px(20 + (y - 70) * 0.42); c.fillRect(320 - hw, y, hw * 2, 2); }
+      if (!pl) { c.fillStyle = '#13141d'; c.fillRect(0, 0, W, H);
+        c.fillStyle = 'rgba(240,180,58,0.10)';   // a dithered spotlight on the winner: every other row of a widening cone
+        for (let y = 70; y < FL; y += 4) { const hw = px(20 + (y - 70) * 0.42); c.fillRect(320 - hw, y, hw * 2, 2); } }
       for (let i = 0; i < 44; i++) { const x = px((i * 71 + t * 30 * (1 + i % 3)) % W), y = px((i * 43 + t * 70) % H), flip = Math.floor(t * 6 + i) % 2; c.fillStyle = ['#e4472d', '#f0b43a', '#a5dccb', '#e46a9c'][i % 4]; c.fillRect(x, y, flip ? 6 : 2, 4); }
       c.fillStyle = '#f0b43a'; c.font = "400 20px 'Michroma', sans-serif"; c.textAlign = 'center'; c.fillText('THE GALACTIC HAUL-OFF', W / 2, 44); c.font = "700 12px 'Archivo Narrow', sans-serif"; c.fillStyle = CREAM; c.fillText('LAST SEASON', W / 2, 64);
-      c.fillStyle = '#2a2b38'; c.fillRect(0, FL, W, 2); c.fillStyle = '#1b1c27'; c.fillRect(0, FL + 2, W, H - FL - 2);   // the stage floor
+      if (!pl) { c.fillStyle = '#2a2b38'; c.fillRect(0, FL, W, 2); c.fillStyle = '#1b1c27'; c.fillRect(0, FL + 2, W, H - FL - 2); }   // the stage floor
       const ships = CO.ships || (CO.ships = [
         rigHull({ name: 'Dusty Valentine', hullType: 'fighter', paint: 'teal', trim: '#f0b43a', decal: 'stripes', glass: '#a5dccb', engine: '#f0b43a' }),
         rigHull({ name: 'Rusty Bucket', hullType: 'bomber', hex: '#9a9a9a', trim: '#e4472d', decal: 'none', glass: '#fff5b8', engine: '#e4472d' }),
@@ -5681,9 +5703,9 @@ const CO_SHOTS = [
     } },
   { dur: 4.6, tick: 'DUSTY VALENTINE: "I DIDN\'T EVEN TRY THAT HARD" ◆ SHADES STILL ON ◆ ',
     cap: 'He takes off the shades for the cameras, smirks, and puts them right back on. "Same time next year, losers."',
-    draw(c, t, W, H) {
-      const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#e4472d'); g.addColorStop(1, '#7a2b5a'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-      c.globalAlpha = 0.18; c.fillStyle = '#f0b43a'; for (let i = 0; i < 14; i++) { const a = i * TAU / 14 + t * 0.15; c.beginPath(); c.moveTo(320, 150); c.lineTo(320 + Math.cos(a) * 500, 150 + Math.sin(a) * 500); c.lineTo(320 + Math.cos(a + 0.12) * 500, 150 + Math.sin(a + 0.12) * 500); c.fill(); } c.globalAlpha = 1;
+    draw(c, t, W, H, pl) {
+      if (!pl) { const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#e4472d'); g.addColorStop(1, '#7a2b5a'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+      c.globalAlpha = pl ? 0 : 0.18; c.fillStyle = '#f0b43a'; for (let i = 0; i < 14; i++) { const a = i * TAU / 14 + t * 0.15; c.beginPath(); c.moveTo(320, 150); c.lineTo(320 + Math.cos(a) * 500, 150 + Math.sin(a) * 500); c.lineTo(320 + Math.cos(a + 0.12) * 500, 150 + Math.sin(a + 0.12) * 500); c.fill(); } c.globalAlpha = 1;
       const r = 112, cx = 320, cy = 152, k = 2 * r / 100, img = portraitImg('dusty_bare');
       c.save(); c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.clip(); if (img.complete) c.drawImage(img, cx - r, cy - r, 2 * r, 2 * r);
       const off = t < 0.9 ? 0 : t < 1.4 ? (t - 0.9) / 0.5 : t < 2.9 ? 1 : t < 3.4 ? 1 - (t - 2.9) / 0.5 : 0, dy = off * 46;   // shades down, smirk, shades up
@@ -5695,26 +5717,29 @@ const CO_SHOTS = [
     } },
   { dur: 5, tick: "MEANWHILE · MABEL'S TRUCKSTOP SERVED A FORECLOSURE NOTICE ◆ PIE OF THE DAY: STILL CHERRY ◆ ",
     cap: "Meanwhile, at Mabel's Truckstop, someone has taped a notice to the door. The diner is behind on its loan.",
-    draw(c, t, W, H) {
+    draw(c, t, W, H, pl) {
+      const flick = Math.sin(t * 9) > -0.6 ? 1 : 0.35;
+      if (!pl) {
       c.fillStyle = '#13141d'; c.fillRect(0, 0, W, H);
       for (let i = 0; i < 60; i++) { c.fillStyle = `rgba(246,236,214,${0.2 + (i % 5) * 0.12})`; c.fillRect((i * 97) % W, (i * 53) % 160, 2, 2); }
       c.fillStyle = '#4a4840'; c.fillRect(0, 262, W, 38);
       c.strokeStyle = INK; c.lineWidth = 4; c.fillStyle = '#f0b43a'; c.fillRect(150, 120, 340, 142); c.strokeRect(150, 120, 340, 142);
       c.fillStyle = '#e46a9c'; c.fillRect(140, 104, 360, 22); c.strokeRect(140, 104, 360, 22);
-      const flick = Math.sin(t * 9) > -0.6 ? 1 : 0.35; c.globalAlpha = flick; c.fillStyle = '#e4472d'; c.fillRect(220, 56, 200, 42); c.globalAlpha = 1; c.strokeRect(220, 56, 200, 42);
+      c.globalAlpha = flick; c.fillStyle = '#e4472d'; c.fillRect(220, 56, 200, 42); c.globalAlpha = 1; c.strokeRect(220, 56, 200, 42);
       c.fillStyle = flick > 0.5 ? CREAM : '#6f6b5f'; c.font = "400 20px 'Michroma', sans-serif"; c.textAlign = 'center'; c.fillText("MABEL'S", 320, 85);
       c.fillStyle = '#2d4fae'; c.fillRect(170, 146, 110, 70); c.strokeRect(170, 146, 110, 70); c.fillRect(380, 146, 90, 70); c.strokeRect(380, 146, 90, 70);
+      }
       const img = portraitImg('mabel'); if (img.complete) { c.save(); c.beginPath(); c.rect(172, 148, 106, 66); c.clip(); c.drawImage(img, 192, 150 + Math.sin(t * 1.5) * 2, 66, 66); c.restore(); }
-      c.fillStyle = '#b8935a'; c.fillRect(296, 160, 66, 102); c.strokeRect(296, 160, 66, 102);
+      if (!pl) { c.fillStyle = '#b8935a'; c.strokeStyle = INK; c.lineWidth = 4; c.fillRect(296, 160, 66, 102); c.strokeRect(296, 160, 66, 102); }
       if (t > 0.7) { const k = Math.max(1, 2.4 - (t - 0.7) * 8); c.save(); c.translate(329, 205); c.rotate(-0.08); c.scale(k, k); c.fillStyle = CREAM; c.fillRect(-28, -30, 56, 60); c.strokeStyle = '#e4472d'; c.lineWidth = 2; c.strokeRect(-28, -30, 56, 60);
         c.fillStyle = '#e4472d'; c.font = "700 9px 'Archivo Narrow', sans-serif"; c.fillText('FORECLOSURE', 0, -16); c.fillStyle = INK; c.fillRect(-20, -8, 40, 2); c.fillRect(-20, -2, 40, 2); c.fillRect(-20, 4, 30, 2); c.fillStyle = '#7a2b5a'; c.font = "italic 8px Georgia, serif"; c.fillText('V. Vance', 6, 22); c.restore(); }
       c.textAlign = 'left';
     } },
   { dur: 5, tick: 'LUCKY SEVEN OWNER VELVET VANCE "DELIGHTED" TO ACQUIRE DINER ◆ PLANS PARKING LOT ◆ ',
     cap: '"Who holds the loan? Why, little old me." Unless it\'s paid by season\'s end, Velvet Vance gets Mabel\'s, and she wants a parking lot.',
-    draw(c, t, W, H) {
-      c.fillStyle = '#2d1830'; c.fillRect(0, 0, W, H);
-      for (let i = 0; i < 26; i++) { const on = Math.sin(t * 6 + i) > 0; c.fillStyle = on ? '#f0b43a' : '#7a2b5a'; c.beginPath(); c.arc(20 + i * 24, 16, 4, 0, TAU); c.fill(); c.beginPath(); c.arc(20 + i * 24, H - 16, 4, 0, TAU); c.fill(); }
+    draw(c, t, W, H, pl) {
+      if (!pl) { c.fillStyle = '#2d1830'; c.fillRect(0, 0, W, H); }
+      if (!pl) for (let i = 0; i < 26; i++) { const on = Math.sin(t * 6 + i) > 0; c.fillStyle = on ? '#f0b43a' : '#7a2b5a'; c.beginPath(); c.arc(20 + i * 24, 16, 4, 0, TAU); c.fill(); c.beginPath(); c.arc(20 + i * 24, H - 16, 4, 0, TAU); c.fill(); }
       const r = 96, cx = 230, cy = 150, img = portraitImg('vance');
       c.save(); c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.clip(); if (img.complete) c.drawImage(img, cx - r, cy - r + Math.sin(t * 2) * 3, 2 * r, 2 * r); c.restore();
       c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.stroke();
@@ -5725,8 +5750,8 @@ const CO_SHOTS = [
     } },
   { dur: 6, tick: "THIS SEASON'S HAUL-OFF PURSE: 1,000 CR ◆ EXACTLY WHAT MABEL OWES ◆ COINCIDENCE? GNN INVESTIGATES ◆ ", last: true,
     cap: "This season's Haul-Off purse is 1,000 credits, which is exactly what Mabel owes. Twelve days. Beat Dusty, take the purse, save the diner.",
-    draw(c, t, W, H) {
-      const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2d4fae'); g.addColorStop(1, '#13141d'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    draw(c, t, W, H, pl) {
+      if (!pl) { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2d4fae'); g.addColorStop(1, '#13141d'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
       c.textAlign = 'center'; c.fillStyle = CREAM; c.font = "700 13px 'Archivo Narrow', sans-serif"; c.fillText("THIS SEASON'S HAUL-OFF PURSE", W / 2, 70);
       const n = Math.min(1000, Math.round(t * 600)); c.fillStyle = '#f0b43a'; c.font = "400 54px 'Michroma', sans-serif"; c.fillText(n.toLocaleString('en-US') + ' CR', W / 2, 136);
       c.fillStyle = CREAM; c.font = "700 13px 'Archivo Narrow', sans-serif"; c.fillText('BEAT DUSTY · SAVE MABEL\'S', W / 2, 164);
@@ -5756,7 +5781,8 @@ function coShot(i) {
 function coFrame() {
   if (!CO.on) return; const S = CO_SHOTS[CO.i], cv = document.getElementById('coc'); if (!cv || !S) return;
   const t = (performance.now() - CO.t0) / 1000, c = cv.getContext('2d');
-  c.save(); S.draw(c, t, cv.width, cv.height); c.restore();
+  const pl = scenePlate('coldopen_' + (CO.i + 1)); if (pl) { c.imageSmoothingEnabled = false; c.drawImage(pl, 0, 0, cv.width, cv.height); }   // a painted plate, when there is one, replaces the shot's drawn background
+  c.save(); S.draw(c, t, cv.width, cv.height, !!pl); c.restore();
   c.fillStyle = 'rgba(0,0,0,0.12)'; for (let y = 0; y < cv.height; y += 3) c.fillRect(0, y, cv.width, 1);   // scanlines
   if (t < 0.15) { c.fillStyle = `rgba(246,236,214,${0.5 - t * 3})`; c.fillRect(0, 0, cv.width, cv.height); }
   if (t > S.dur && !S.last) coShot(CO.i + 1);
