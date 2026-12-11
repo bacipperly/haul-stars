@@ -841,7 +841,7 @@ function raceToday(i) { return RACES.find(r => r.host === i && r.days.includes(d
 function raceBlocked(r) { const miss = r.legs.filter(j => !found(j)); return miss.length ? `Needs ${miss.length} more place${miss.length > 1 ? 's' : ''} on your map` : G.cargo ? 'Drop your cargo first' : G.money < r.fee ? 'Not enough credits' : ''; }
 function enterRace(r) {
   G.money -= r.fee; G.raceDone[r.id + day()] = 1;
-  const nerves = decalIs('checker') ? 0.03 : 0;   // checkers make rivals nervous
+  const nerves = (decalIs('checker') ? 0.03 : 0) + (hullIs('fighter') ? 0.02 : 0);   // checkers and fighter hulls make rivals nervous
   G.race = { def: r, leg: 0, legStart: G.T, mine: [], par: [], rivals: RIVALS.map(x => ({ ...x, lo: x.lo + nerves, hi: x.hi + nerves, times: [], cur: null })) };
   story(`Entered ${r.name}. Entry fee ${r.fee} credits. Dusty is stretching in the next bay.`);
   setDest(r.legs[0]);
@@ -1927,13 +1927,20 @@ function tickerText(id) {
 let tvCtx = null, tvStart = 0, encAnchor = null;
 const TVSTARS = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), s: 0.4 + Math.random() * 1.4, v: 0.3 + Math.random() }));
 function tvRocket(c, x, y, s, body, fin, flame, ang = 0) {
-  const me = body === 'ME'; if (me) { body = PAINT(); fin = TRIM(); }
+  const hull = body === 'ME' ? myHull() : body && typeof body === 'object' ? body : null;
+  if (hull) { tvHull(c, x, y, s, hull, flame); return; }
+  const me = false;
   c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s); c.lineWidth = 1.5 / s; c.strokeStyle = INK;
   if (flame) { c.fillStyle = Math.random() < 0.5 ? '#f0b43a' : '#ef8a2a'; c.beginPath(); c.moveTo(-6, -2.5); c.lineTo(-12 - Math.random() * 7, 0); c.lineTo(-6, 2.5); c.fill(); }
   c.beginPath(); c.moveTo(-6, -5); c.lineTo(-1, -2); c.lineTo(-1, 2); c.lineTo(-6, 5); c.closePath(); c.fillStyle = fin; c.fill(); c.stroke();
   c.beginPath(); c.moveTo(10, 0); c.quadraticCurveTo(4, -4.5, -5, -3); c.lineTo(-5, 3); c.quadraticCurveTo(4, 4.5, 10, 0); c.fillStyle = body; c.fill(); c.stroke();
   if (me) drawDecal(c, rigNow().decal, TRIM());
   c.fillStyle = '#2a8c83'; c.beginPath(); c.arc(3, 0, 1.6, 0, TAU); c.fill(); c.restore();
+}
+// A forge hull on the TV, nose right and upright: no rotation, so the pixels stay square on the screen's 2px grid.
+function tvHull(c, x, y, s, S, flame) {
+  const P = 2 * Math.max(1, Math.round(8 * s / hullGrid(S).length));
+  pixShip(c, Math.round(x / 2) * 2, Math.round(y / 2) * 2, S, P, P, flame ? P * (1.5 + Math.random() * 1.5) : 0, 2);
 }
 function tvDisc(c, x, y, r, col) { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
 function tvWasher(c, x, y, s, a) { c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s); c.fillStyle = CREAM; c.strokeStyle = INK; c.lineWidth = 2 / s; c.fillRect(-10, -12, 20, 24); c.strokeRect(-10, -12, 20, 24); tvDisc(c, 0, 2, 6, '#2a8c83'); c.fillStyle = '#e4472d'; c.fillRect(-7, -9, 6, 2); c.restore(); }
@@ -1960,7 +1967,7 @@ const SCENES = {
     c.strokeStyle = 'rgba(246,236,214,0.5)'; c.lineWidth = 2;
     for (let i = 0; i < 14; i++) { const y = (i * 37) % H, x = W - ((t * 700 + i * 97) % (W + 120)); c.beginPath(); c.moveTo(x, y); c.lineTo(x + 60, y); c.stroke(); }
     tvRocket(c, 150, 80 + Math.sin(t * 3) * 3, 3.2, 'ME', 0, true);
-    const dx = 270 + Math.sin(t * 0.8) * 25; tvRocket(c, dx, 135 + Math.sin(t * 2.5) * 3, 3.2, '#2a8c83', '#f0b43a', true);
+    const dx = 270 + Math.sin(t * 0.8) * 25; tvRocket(c, dx, 135 + Math.sin(t * 2.5) * 3, 3.2, NPC_HULL.dusty, 0, true);
     c.strokeStyle = CREAM; c.lineWidth = 2; c.beginPath(); c.arc(dx + 10, 128, 9, 0, TAU); c.stroke();
   },
   customs(c, t, W, H) {
@@ -2069,12 +2076,12 @@ Object.assign(SCENES, {
   },
   traffic_jam(c, t, W, H) {
     const on = Math.floor(t * 2) % 2; tvDisc(c, 220, 24, 10, '#e4472d'); c.globalAlpha = 0.3; tvDisc(c, 220, 24, 22, '#e4472d'); c.globalAlpha = 1;
-    for (let r = 0; r < 4; r++) for (let k = 0; k < 7; k++) { const x = 40 + k * 60 + (r % 2) * 30, y = 64 + r * 34 + Math.sin(t * 3 + k + r) * 1.5; tvRocket(c, x, y, 1.7, [CREAM, '#2a8c83', '#f0b43a', '#e46a9c'][(k + r) % 4], INK, false); }
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 7; k++) { const x = 40 + k * 60 + (r % 2) * 30, y = 64 + r * 34 + Math.sin(t * 3 + k + r) * 1.5; tvRocket(c, x, y, 1.7, npcHull('jam' + r + k, [CREAM, '#2a8c83', '#f0b43a', '#e46a9c'][(k + r) % 4]), 0, false); }
     c.fillStyle = CREAM; c.font = "700 18px sans-serif"; c.globalAlpha = on ? 1 : 0.4; c.fillText('♪ ♫', 360, 50); c.globalAlpha = 1;
   },
   cop_chase(c, t, W, H) {
     c.strokeStyle = 'rgba(246,236,214,0.45)'; c.lineWidth = 2; for (let i = 0; i < 12; i++) { const y = (i * 41) % H, x = W - ((t * 650 + i * 113) % (W + 120)); c.beginPath(); c.moveTo(x, y); c.lineTo(x + 50, y); c.stroke(); }
-    tvRocket(c, 320 + Math.sin(t * 3) * 8, 90, 2.6, '#6f6b5f', '#e4472d', true);
+    tvRocket(c, 320 + Math.sin(t * 3) * 8, 90, 2.6, npcHull('getaway pod', '#6f6b5f', '#e4472d'), 0, true);
     c.save(); c.translate(160 + Math.sin(t * 2.4) * 6, 110); c.fillStyle = '#2d4fae'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.roundRect(-40, -16, 80, 32, 10); c.fill(); c.stroke();
     const on = Math.floor(t * 6) % 2; tvDisc(c, -12, -22, 6, on ? '#e4472d' : '#55141a'); tvDisc(c, 12, -22, 6, on ? '#2a2a55' : '#4a7bff'); c.restore();
   },
@@ -2412,7 +2419,7 @@ void main(){vec2 p=gl_FragCoord.xy;float b=GS*DP;vec2 pb=(floor(p/b)+.5)*b;samp(
  if(gI>.15)col=gI>.95?vec3(1.,.98,.92):gI>.5?mix(ENG,vec3(1.),.3):mix(col,ENG*.8,.85);
  col=mix(col,vec3(.03,.03,.06),edge(pb,b));gl_FragColor=vec4(col,1.);}`;
 // --- the hull on your rig ---
-const HULL_TYPES = [{ id: 'fighter', name: 'Fighter' }, { id: 'bug', name: 'Bug' }, { id: 'bomber', name: 'Bomber' }, { id: 'saucer', name: 'Saucer' }];
+const HULL_TYPES = [{ id: 'fighter', name: 'Fighter', bias: 'Built to race: rivals get nervous and fly a touch slower.' }, { id: 'bug', name: 'Bug', bias: 'Small and twitchy: dodges the worst of it, takes 20% less hull damage.' }, { id: 'bomber', name: 'Bomber', bias: 'Roomy in the back: your hold carries one more crate.' }, { id: 'saucer', name: 'Saucer', bias: 'Looks like a UFO. Fans flock to it; customs gets twitchy.' }];
 const HULL_THICK = [{ v: 0.7, name: 'Slim' }, { v: 1, name: 'Standard' }, { v: 1.45, name: 'Chunky' }];
 const GLASSES = ['#8ce6ff', '#a5dccb', '#fff5b8', '#e46a9c', '#1d1b22', '#c9a8ff'];
 const ENGINES = ['#599eff', '#f0b43a', '#e4472d', '#8cc63f', '#e46a9c', '#f6ecd6'];
@@ -2428,6 +2435,19 @@ function rigHull(R) {   // fill in hull fields on rigs saved before the forge (w
   if (R.plume == null) R.plume = 0;
   return R;
 }
+// Everyone else in the lanes flies a forge hull too: fixed ones for the named racers, and one worked out from the name
+// for any other rig, so the same hauler always looks the same. hex = body colour (the player's comes from their paint).
+const NPC_HULL = {
+  dusty: { hullType: 'fighter', hullSeed: 412, decal: 'stripes', hex: '#2a8c83', trim: '#f0b43a', glass: '#8ce6ff', engine: '#599eff' },
+  rhonda: { hullType: 'fighter', hullSeed: 77, decal: 'flames', hex: '#e46a9c', trim: '#f6ecd6', glass: '#fff5b8', engine: '#e4472d' },
+  pete: { hullType: 'bomber', hullSeed: 233, decal: 'none', hex: '#f0b43a', trim: '#6f6b5f', glass: '#a5dccb', engine: '#f0b43a' },
+};
+function npcHull(name, hex, trim) {
+  const n = nameSeed(name) * 7 + 13;
+  return { hullType: HULL_TYPES[n % 4].id, hullSeed: n, decal: ['none', 'stripes', 'checker', 'none'][(n >> 2) % 4], hex, trim: trim || '#f6ecd6', glass: GLASSES[n % GLASSES.length], engine: ENGINES[(n >> 1) % ENGINES.length] };
+}
+const rivalHull = (name, hex) => NPC_HULL[{ 'Dusty Valentine': 'dusty', 'Rocket Rhonda': 'rhonda', 'Slow Pete': 'pete' }[name]] || npcHull(name, hex || '#9a9a9a');
+const myHull = () => { const R = rigHull({ ...rigNow() }); return { ...R, hex: paintOf(R.paint).hex }; };
 const forgeShip = R => { const k = `${R.hullType}|${R.hullSeed}`; if (forgeShip.k !== k) { forgeShip.k = k; forgeShip.v = FORGE_GEN.genShip(R.hullSeed, R.hullType); } return forgeShip.v; };
 // --- the 3D preview: the forge's two-pass renderer, pixel style, one persistent canvas moved into each editor ---
 const FORGE = { cv: null, gl: null, ok: false, meshKey: '', yaw: 0.7, vy: 0, pitch: 0.42, drag: null, t0: 0 };
@@ -2530,11 +2550,12 @@ function hullGrid(R) {   // the top-down pixel plan: rows from nose (top) to tai
 const shadeHex = (h, k) => { const [r, g, b] = hexRGB(h), t = k < 0 ? 0 : 255, m = Math.abs(k); return '#' + [r, g, b].map(v => Math.round(v + (t - v) * m).toString(16).padStart(2, '0')).join(''); };
 // The player ship: 32 headings; a roll level from -2..2 when it banks through a curve (the hull narrows across its wings and the
 // inside of the turn goes into shadow); and an engine whose plume grows with speed (cruise) and kicks out further on a burn.
-function sprPlayerShip(g, p, ang, flame, spd = 0, roll = 0) {
-  const R = rigHull({ ...RIG }), L = sprLod(), dir = ((Math.round(ang / (TAU / 32)) % 32) + 32) % 32, a = dir * TAU / 32;
-  const body = paintOf(R.paint).hex;
+function sprPlayerShip(g, p, ang, flame, spd = 0, roll = 0) { const R = rigHull({ ...RIG }); sprHullShip(g, p, ang, flame, spd, roll, { ...R, hex: paintOf(R.paint).hex }); }
+function sprHullShip(g, p, ang, flame, spd, roll, R) {   // any forge hull on the map (R: a rig, or an NPC_HULL-style spec)
+  const L = sprLod(), dir = ((Math.round(ang / (TAU / 32)) % 32) + 32) % 32, a = dir * TAU / 32;
+  const body = R.hex;
   if (L === 0) { sprPx(g, p, body); sprPx(g, [p[0] - Math.cos(a) * SPR.geo.p, p[1] - Math.sin(a) * SPR.geo.p], R.trim); return; }
-  const rows = hullGrid(R), sc = L === 2 ? 1 : 0.75, rl = L === 2 ? roll : Math.sign(roll), cr = [1, 0.78, 0.58][Math.abs(rl)], key = `pship|${R.hullType}|${R.hullSeed}|${R.decal}|${R.paint}|${R.trim}|${R.glass}|${R.engine}|${L}|${dir}|${rl}` + sprLookTag();
+  const rows = hullGrid(R), sc = L === 2 ? 1 : 0.75, rl = L === 2 ? roll : Math.sign(roll), cr = [1, 0.78, 0.58][Math.abs(rl)], key = `pship|${R.hullType}|${R.hullSeed}|${R.decal}|${body}|${R.trim}|${R.glass}|${R.engine}|${L}|${dir}|${rl}` + sprLookTag();
   let src = SPR.cache[key];
   if (!src) {   // rotate the plan with nearest-neighbour sampling (nose of the plan = up = heading), then outline
     const H = rows.length, W = rows[0].length, n = Math.ceil(Math.hypot(W, H) * sc) + 3, c = document.createElement('canvas'); c.width = c.height = n;
@@ -2600,7 +2621,7 @@ let RIG = rigHull(loadRig() || randomRig()), RIG_VIEW = null;   // RIG_VIEW: the
 const rigNow = () => RIG_VIEW || RIG;
 const paintOf = id => PAINTS.find(p => p.id === id) || PAINTS[0];
 const PAINT = () => paintOf(rigNow().paint).hex, TRIM = () => rigNow().trim;
-const paintIs = id => RIG.paint === id, decalIs = id => RIG.decal === id;
+const paintIs = id => RIG.paint === id, decalIs = id => RIG.decal === id, hullIs = id => RIG.hullType === id;
 const HANDLE = () => (RIG.handle || 'You').toUpperCase();
 function drawDecal(c, decal, trim) {   // in the rocket's own coordinates: nose at +10, tail at −6
   c.save();
@@ -2620,9 +2641,9 @@ function hornSound(id) {
 function rigMul(k) {
   let m = 1;
   if (k === 'pirates') m *= paintIs('tomato') ? 0.55 : paintIs('cream') ? 0.8 : 1;
-  if (k === 'customs') m *= paintIs('cobalt') ? 0.5 : paintIs('cream') ? 0.7 : 1;
+  if (k === 'customs') m *= (paintIs('cobalt') ? 0.5 : paintIs('cream') ? 0.7 : 1) * (hullIs('saucer') ? 1.3 : 1);
   if (k === 'dusty_race') m *= paintIs('teal') ? 1.6 : 1;
-  if (k === 'fan') m *= paintIs('cream') ? 0 : (paintIs('pink') ? 2 : 1) * (decalIs('stars') ? 1.8 : 1);
+  if (k === 'fan') m *= paintIs('cream') ? 0 : (paintIs('pink') ? 2 : 1) * (decalIs('stars') ? 1.8 : 1) * (hullIs('saucer') ? 1.5 : 1);
   return m;
 }
 // ---- the rig builder (splash) and Sprocket's Garage ----
@@ -2647,6 +2668,7 @@ function rigEditorHtml(mode) {
       <label>Your handle<span class="inrow"><input id="rigHandle" maxlength="14" value="${R.handle.replace(/"/g, '&quot;')}">${DIE('handle', 'Random handle')}</span></label>
     </div>
     <div class="rrow"><span class="rl">HULL</span>${HULL_TYPES.map(x => `<button class="btn chipbtn ${R.hullType === x.id ? 'on' : ''}" data-rig="hullType" data-v="${x.id}">${x.name}</button>`).join('')}${DIE('hull', 'Roll a new hull')}</div>
+    <div class="bias">${(HULL_TYPES.find(x => x.id === R.hullType) || HULL_TYPES[0]).bias}</div>
     <div class="rrow"><span class="rl">BUILD</span>${HULL_THICK.map(x => `<button class="btn chipbtn ${R.hullThick === x.v ? 'on' : ''}" data-rig="hullThick" data-v="${x.v}">${x.name}</button>`).join('')}</div>
     <div class="rrow"><span class="rl">PAINT</span>${PAINTS.map(p => `<button class="sw ${R.paint === p.id ? 'on' : ''}" style="--c:${p.hex}" data-rig="paint" data-v="${p.id}" title="${p.name}"></button>`).join('')}<span class="pn">${P.name}</span>${DIE('paint', 'Random paint')}</div>
     <div class="bias">${P.bias}</div>
@@ -2783,8 +2805,8 @@ function drawRigPreview() {
   c.fillStyle = '#f0b43a'; c.font = "600 12px 'Archivo Narrow', sans-serif"; c.fillText('DRIVEN BY ' + (RIG_VIEW.handle || '').toUpperCase(), 16, 44);
 }
 const tankMax = () => CONFIG.tank + (G && G.parts && G.parts.tank ? 30 : 0);
-const holdMax = () => HOLD_MAX + (G && G.parts && G.parts.rack ? 2 : 0);
-const hurt = n => G.parts && G.parts.bumper ? Math.round(n * 0.7) : n;   // bumper armor soaks some damage
+const holdMax = () => HOLD_MAX + (G && G.parts && G.parts.rack ? 2 : 0) + (hullIs('bomber') ? 1 : 0);
+const hurt = n => Math.round(n * (G.parts && G.parts.bumper ? 0.7 : 1) * (hullIs('bug') ? 0.8 : 1));   // bumper armor soaks some damage; a bug hull dodges some
 function garageHtml() {
   const lock = !docked() ? 'disabled' : '';
   return `<h3>SPROCKET'S GARAGE</h3><div class="svc">
@@ -4529,7 +4551,7 @@ let lastWorldT = 0;
 const worldT = () => G.T;
 function stepAtmosphere(real) {
   const t = nowS(), wt = worldT(), dw = clamp(wt - lastWorldT, 0, 0.5); lastWorldT = wt;
-  for (const tr of TRAFFIC) { if (wt < tr.t0) tr.t0 = wt - Math.random() * tr.dur; } for (const tr of TRAFFIC) if (wt - tr.t0 > tr.dur) { tr.t0 = wt; tr.from = tr.to; tr.to = pick([0, 1, 2].filter(j => j !== tr.from)); tr.dur = 14 + Math.random() * 10; }
+  for (const tr of TRAFFIC) { if (wt < tr.t0) tr.t0 = wt - Math.random() * tr.dur; } for (const tr of TRAFFIC) if (wt - tr.t0 > tr.dur) { tr.t0 = wt; tr.hull = null; tr.from = tr.to; tr.to = pick([0, 1, 2].filter(j => j !== tr.from)); tr.dur = 14 + Math.random() * 10; }
   for (let i = FX.length - 1; i >= 0; i--) if (t - FX[i].t0 > FX[i].dur) FX.splice(i, 1);
 }
 function pulse(i, color) { FX.push({ i, t0: nowS(), dur: 1.4, color }); }
@@ -4942,7 +4964,7 @@ function drawDock(i, q, T) {
   LOD.lab = lab0;
 }
 const PSHIP = { ang: null, t: 0, w: 0 };   // the player ship's heading last frame and its smoothed turn rate, for banking
-function rocket(x, y, vx, vy, body, fin, flame, h = 0) {
+function rocket(x, y, vx, vy, body, fin, flame, h = 0, hull = null) {
   const me = body === 'ME'; if (me) { body = PAINT(); fin = TRIM(); }
   const p = proj(x, y, h), q = proj(x + vx * 0.05, y + vy * 0.05, h), bs = BS() * 0.95;
   if (sprOn()) { const ang = Math.atan2(q[1] - p[1], q[0] - p[0]);
@@ -4954,6 +4976,7 @@ function rocket(x, y, vx, vy, body, fin, flame, h = 0) {
       const fl = flame === 2 || flame === true ? 2 : flame ? 1 : 0;
       sprPush(p[1], g => sprPlayerShip(g, p, ang, fl, spd, roll)); return;
     }
+    if (hull) { sprPush(p[1], g => sprHullShip(g, p, ang, flame ? 1 : 0, 70, 0, hull)); return; }
     sprPush(p[1], g => sprShip(g, p, ang, body, fin, flame, me)); return; }
   ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(Math.atan2(q[1] - p[1], q[0] - p[0])); ctx.scale(bs, bs); ctx.lineWidth = 1.5 / bs; ctx.strokeStyle = INK;
   if (flame && fxOn('flames')) { const f = 6 + Math.random() * 5; poly([[-6, -2.5], [-6 - f, 0], [-6, 2.5]]); ctx.fillStyle = Math.random() < 0.5 ? '#f0b43a' : '#ef8a2a'; ctx.fill(); }
@@ -5106,9 +5129,9 @@ function draw() {
   for (const tr of TRAFFIC) {   // background haulers going about their business
     const u = clamp((T - tr.t0) / tr.dur, 0, 1), a = stationPos(tr.from, T), b = stationPos(tr.to, T), mx = a[0] + (b[0] - a[0]) * u, my = a[1] + (b[1] - a[1]) * u, n = Math.hypot(mx, my) || 1, bulge = Math.sin(Math.PI * u) * 110;
     const x = mx + mx / n * bulge, y = my + my / n * bulge;
-    items.push({ y: proj(x, y)[1], draw: () => { const f = FAR(); if (f <= 0.01) return; ctx.globalAlpha = 0.6 * f; rocket(x, y, b[0] - a[0], b[1] - a[1], tr.col, INK); ctx.globalAlpha = 1; } });
+    items.push({ y: proj(x, y)[1], draw: () => { const f = FAR(); if (f <= 0.01) return; ctx.globalAlpha = 0.6 * f; rocket(x, y, b[0] - a[0], b[1] - a[1], tr.col, INK, false, 0, tr.hull || (tr.hull = npcHull('hauler' + tr.from + tr.to + Math.round(tr.t0), tr.col))); ctx.globalAlpha = 1; } });
   }
-  const dp = dustyPos(); items.push({ y: proj(dp[0], dp[1])[1], draw: () => { rocket(dp[0], dp[1], dp[2], dp[3], '#2a8c83', '#f0b43a', true); const s = proj(dp[0], dp[1]); faded(lodIn(0.6, 0.85), () => label('DUSTY', s[0] + 12, s[1] + 16, '#a5dccb', 11, true)); } });
+  const dp = dustyPos(); items.push({ y: proj(dp[0], dp[1])[1], draw: () => { rocket(dp[0], dp[1], dp[2], dp[3], '#2a8c83', '#f0b43a', true, 0, NPC_HULL.dusty); const s = proj(dp[0], dp[1]); faded(lodIn(0.6, 0.85), () => label('DUSTY', s[0] + 12, s[1] + 16, '#a5dccb', 11, true)); } });
   if (G.ship) items.push({ y: proj(G.ship.x, G.ship.y)[1] + 0.5, draw: () => { const s = proj(G.ship.x, G.ship.y); label(RIG.name.toUpperCase(), s[0] + 12, s[1] + 18, 'rgba(246,236,214,0.7)', 10.5, true); } });
   if (G.ship) items.push({ y: proj(G.ship.x, G.ship.y)[1], draw: () => { rocket(G.ship.x, G.ship.y, G.ship.vx, G.ship.vy, 'ME', 0, G.mode === 'fly' && simSpeed > 0 ? (G.T - G.lastBurnT < 1.2 ? 2 : 1) : 0); drawAboard(G.ship.x, G.ship.y); } });
   else if (G.at >= 0) {   // parked: in pixel mode it trails just behind the dock on the dock's own orbit line, nose along the orbit
@@ -5296,7 +5319,7 @@ function drawRaceAndQuests(T) {
       const dur = rv.cur || 12, u = clamp((T - R.legStart) / dur, 0, 1), a = stationPos(from, T), b = stationPos(to, T);
       const mx = a[0] + (b[0] - a[0]) * u, my = a[1] + (b[1] - a[1]) * u, nn = Math.hypot(mx, my) || 1, bulge = Math.sin(Math.PI * u) * (40 + n * 25);
       const x = mx + mx / nn * bulge, y = my + my / nn * bulge;
-      ctx.globalAlpha = 0.75; rocket(x, y, b[0] - a[0], b[1] - a[1], rv.color, INK, u < 1); ctx.globalAlpha = 1;
+      ctx.globalAlpha = 0.75; rocket(x, y, b[0] - a[0], b[1] - a[1], rv.color, INK, u < 1, 0, rivalHull(rv.name, rv.color)); ctx.globalAlpha = 1;
       const s = proj(x, y); label(rv.name.split(' ')[1].toUpperCase(), s[0] + 10, s[1] - 8, rv.color, 10.5, true);
     });
   }
@@ -5311,7 +5334,7 @@ SCENES.race_finish = function (c, t, W, H) {
   blocks.forEach(([x, h, n]) => { c.fillStyle = CREAM; c.strokeStyle = INK; c.lineWidth = 3; c.fillRect(x - 36, 190 - h, 72, h); c.strokeRect(x - 36, 190 - h, 72, h); c.fillStyle = INK; c.font = "700 24px 'Archivo Narrow', sans-serif"; c.fillText(n, x - 6, 190 - h + 30); });
   c.font = "700 10px 'Archivo Narrow', sans-serif"; c.textAlign = 'center';
   blocks.forEach(([x, h], k) => { const f = field[k]; if (!f) return; const bob = Math.sin(t * 3 + k) * (k ? 1.5 : 3), y = 190 - h - 16 + bob;
-    if (f.me) tvRocket(c, x, y, k ? 2.1 : 2.6, 'ME', 0, false, -0.3); else { const [b, fn] = hue(f.name); tvRocket(c, x, y, k ? 2.1 : 2.6, b, fn, false, -0.3); }
+    if (f.me) tvRocket(c, x, y, k ? 2.1 : 2.6, 'ME', 0, false, -0.3); else tvRocket(c, x, y, k ? 2.1 : 2.6, rivalHull(f.name, hue(f.name)[0]), 0, false);
     c.fillStyle = f.me ? '#f0b43a' : CREAM; c.fillText((f.me ? 'YOU' : f.name.split(' ')[0]).toUpperCase(), x, 190 - h - 36 + bob); });
   const mi = field.findIndex(f => f.me);
   if (mi > 2) { tvRocket(c, 400, 176, 1.6, 'ME', 0, false, 0.5 + Math.sin(t) * 0.1); c.fillStyle = '#f0b43a'; c.fillText('YOU', 400, 158); }
