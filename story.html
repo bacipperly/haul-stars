@@ -63,6 +63,13 @@ section{padding:12px 18px;border-bottom:2px solid var(--ink)}
 .fill.fuel{background:repeating-linear-gradient(90deg,var(--mustard) 0 8px,var(--orange) 8px 10px)}
 .fill.hull{background:repeating-linear-gradient(90deg,var(--teal) 0 8px,#1f6d66 8px 10px)}
 .fill.hull.low{background:repeating-linear-gradient(90deg,var(--tomato) 0 8px,#b2321e 8px 10px)}
+.gear{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.gchip{font:700 9px/1 'Archivo Narrow',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 5px;border:1.5px solid #f0b43a;color:#f0b43a;border-radius:3px;pointer-events:auto;cursor:help}
+#bigban{position:fixed;left:calc((100vw - var(--P)) / 2);top:34%;transform:translate(-50%,-50%);z-index:9;pointer-events:none;opacity:0}
+#bigban.on{animation:bbin 3.2s ease-out forwards}
+#bigban .bb-in{background:#13141d;border:3px solid var(--bc);box-shadow:6px 6px 0 var(--bc);padding:14px 30px 12px;text-align:center}
+#bigban .bb-big{font:800 54px/1 'Archivo Narrow',sans-serif;letter-spacing:.06em;color:var(--bc)}
+#bigban .bb-small{font:700 13px/1.3 'Archivo Narrow',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f6ecd6;margin-top:6px;max-width:440px}
+@keyframes bbin{0%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}8%{opacity:1;transform:translate(-50%,-50%) scale(.96)}13%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
 .pred{font-size:12px;margin-top:6px}.tb-status .pred{font-size:11px;margin-top:5px;padding-top:4px;border-top:1px solid var(--line)}.pred b{font-weight:600}
 h2{font:17px/1.2 'Major Mono Display',monospace;text-transform:lowercase;margin:0}
 h3{font:700 12.5px 'Archivo Narrow',sans-serif;letter-spacing:.16em;margin:14px 0 6px;color:var(--tomato)}
@@ -90,6 +97,10 @@ img.artface{width:100%;height:100%;display:block;object-fit:cover}
 .btn.hot{background:var(--tomato);color:var(--cream)}
 .btn small{display:block;font:400 11px 'IBM Plex Mono',monospace;letter-spacing:0;margin-top:1px}
 .svc{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.it-want{font:700 10px/1.3 'Archivo Narrow',sans-serif;letter-spacing:.06em;color:#8cc63f;margin:2px 0 3px}
+.garden{margin-top:9px;border-top:2px dashed var(--line);padding-top:7px}.garden .gh{font:700 11px 'Archivo Narrow',sans-serif;letter-spacing:.1em;color:#8cc63f;margin-bottom:6px}
+.gbeds{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.gbed{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 4px}
+.gbed .gpic svg{width:36px;height:36px;display:block}.gbed.on{outline:2px solid #8cc63f}.gbed.ripe{border-color:#8cc63f}.gpick{margin-top:7px}
 .flight p{margin:6px 0 10px}
 .dests{display:flex;flex-wrap:wrap;gap:6px}.dests .btn{padding:3px 9px;font-size:12px;box-shadow:2px 2px 0 var(--shd);width:auto}.dests .btn.drop{border-color:var(--tomato);color:var(--tomato)}.dests .btn.drop.on{color:var(--cream)}
 .btn.on{background:var(--ink);color:var(--cream)}
@@ -262,6 +273,9 @@ footer .sp{flex:1}
 .slip .stamp{position:absolute;right:22px;top:58px;opacity:0;pointer-events:none;font:700 30px/1 'Archivo Narrow',sans-serif;letter-spacing:.12em;padding:6px 12px 4px;border:4px solid currentColor;border-radius:4px;transform:rotate(-9deg);mix-blend-mode:multiply}
 .slip .stamp.ok{color:#2a8c83}.slip .stamp.bad{color:#c4432e}
 .slip-f{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:24px;min-height:38px}.slip-f .btn{white-space:nowrap;margin-left:auto;order:2}.slip-sig em{position:absolute;right:4px;top:2px;font:italic 400 12px Georgia,serif;opacity:0}.slip.signed .slip-sig em{opacity:.85;transition:opacity .4s .5s}.slip-f .dim{font-size:11px;color:#1d1b2299}.slip-f .paid{flex:1;font:700 20px 'Archivo Narrow',sans-serif}.favor p{font-size:12.5px;margin:4px 0}
+.ww{display:grid;grid-template-columns:34px 1fr;gap:8px;border-bottom:1px solid var(--line);padding:7px 0;font-size:12px}.ww.here{background:#f0b43a1f}.ww .mini{width:34px;height:34px;display:block}.ww .mini svg,.ww .mini img{width:34px;height:34px;display:block}.ww b{font-size:13px}.ww .dim{font-size:11px}
+.ww-b{margin-top:3px;line-height:1.3}.ww-b span{font:700 9.5px/1 'Archivo Narrow',sans-serif;letter-spacing:.06em;padding:2px 4px;margin-right:3px;border-radius:2px;color:#13141d}
+.ww-fav{background:#f0b43a}.ww-go{background:#a5dccb}.ww-gift{background:#e46a9c}.ww-sell{background:#8cc63f}.ww-dim{background:var(--line);color:var(--paper)!important}
 .quest{border:2px solid var(--ink);background:var(--cream);padding:7px 10px;margin:8px 0}.quest p{font-size:12.5px;margin:4px 0}.quest.done{opacity:.6}.quest.failed{opacity:.5;text-decoration:line-through}
 .st-race{background:var(--mustard);background-image:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 12px)}
 .podium{display:grid;gap:4px;font-size:14px}.podium span{display:flex;gap:8px;border-bottom:1px dashed var(--line);padding:2px 0}.podium span.me{font-weight:700;color:var(--tomato)}.podium i{margin-left:auto;font-style:normal;font-family:'IBM Plex Mono',monospace}
@@ -452,7 +466,7 @@ const CONFIG = {
   searchDelays: [0, 3, 6, 9], searchAngles: 48, searchMagStep: 4, refineTop: 100,
   slingDist: 45,                      // passing this close to Old Heavy = a slingshot route
   sunwardR: 130,                        // dipping inside this radius = the pirate shortcut
-  seasonDays: 12, dayLength: 30,        // a season = 12 days of 30 sim-seconds
+  seasonDays: 20, dayLength: 30,        // a season = 20 days of 30 sim-seconds
   tank: 100, startMoney: 80,
   countdown: 1.05,                      // real seconds of launch countdown: a quick 3-2-1, one beat every 0.35s
   towFee: 40, towTime: 12,
@@ -469,11 +483,13 @@ const STN = [
   { name: 'The Scorch Café', short: 'the Scorch', who: 'flambe', r: 98, poi: true, color: '#ef8a2a', fuel: 0.3, fix: 1.1 },
   { name: 'Wreck of the Valiant', short: 'the Valiant', who: 'hollis', r: 455, poi: true, color: '#9a9a9a', fuel: 0, fix: 0 },
   { name: "Earl's Space Ranch", short: "Earl's", who: 'earl', r: 32, host: 'pickle', w: 1.6, poi: true, color: '#8cc63f', fuel: 0.5, fix: 0.9 },
-  { name: 'Comet Camp', short: 'Comet Camp', who: 'monks', r: 575, retro: true, poi: true, color: '#f6ecd6', fuel: 0.45, fix: 0 },
+  { name: 'Comet Camp', short: 'Comet Camp', who: 'monks', r: 575, retro: true, poi: true, color: '#f6ecd6', fuel: 0, fix: 0 },
   { name: 'The Lucky Seven Casino', short: 'the Casino', who: 'vance', r: 340, poi: true, color: '#e46a9c', fuel: 0.7, fix: 1.3 },
+  { name: "Rhonda's Speed Shop", short: "Rhonda's", who: 'rhonda', r: 255, poi: true, color: '#e46a9c', fuel: 0.55, fix: 0.8 },
+  { name: 'GNN Tower', short: 'GNN', who: 'anchor', r: 515, poi: true, color: '#2a8c83', fuel: 0.6, fix: 1.0 },
 ];
 const MAIN = [0, 1, 2];   // the three docks with job boards, owners and regulars
-let world = { planetPhase: 0, picklePhase: 0, phases: [0, 0, 0, 0, 0, 0, 0, 0, 0] };
+let world = { planetPhase: 0, picklePhase: 0, phases: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] };
 const kepler = r => Math.sqrt(CONFIG.G * CONFIG.sunMass / r ** 3);
 function planetPos(t) { const a = world.planetPhase + CONFIG.planetOmega * t; return [CONFIG.planetOrbitR * Math.cos(a), CONFIG.planetOrbitR * Math.sin(a)]; }
 const cdNum = () => Math.max(1, Math.ceil(G.countdown / (CONFIG.countdown / 3)));   // 3, 2, 1
@@ -662,6 +678,8 @@ function portrait(k) {
   }
   const R = (bg, body) => S(`<rect width="100" height="100" fill="${bg}"/>${body}`);
   switch (k) {   // the regulars at each counter
+    case 'rhonda': return R('#2d4fae', `<circle cx="50" cy="58" r="28" fill="#e46a9c" ${o}/><path d="M20 52q0-36 30-36t30 36z" fill="#f6ecd6" ${o}/><rect x="22" y="44" width="56" height="12" rx="6" fill="#8ce6ff" ${o}/><path d="M24 34l52-6" stroke="#e4472d" stroke-width="5"/><path d="M38 72q12 7 24 0" fill="none" ${o}/><polygon points="${star(80, 20, 10, 4, 5)}" fill="#f0b43a" ${o}/>`);
+    case 'anchor': return R('#e4472d', `<rect x="22" y="56" width="56" height="34" fill="#2d4fae" ${o}/><path d="M42 56l8 14 8-14" fill="#f6ecd6" ${o}/><circle cx="50" cy="40" r="20" fill="#ef8a2a" ${o}/><path d="M28 34q4-20 22-20t22 20q-10-8-22-8t-22 8z" fill="#1d1b22"/><circle cx="43" cy="40" r="3" fill="#1d1b22"/><circle cx="57" cy="40" r="3" fill="#1d1b22"/><path d="M42 49q8 5 16 0" fill="none" ${o}/><rect x="70" y="62" width="8" height="22" fill="#9a9a9a" ${o}/><circle cx="74" cy="60" r="7" fill="#1d1b22"/>`);
     case 'lou': return R('#e4472d', `<circle cx="50" cy="60" r="26" fill="${CREAM}" ${o}/><path d="M28 38q-6-16 10-16q4-12 14-6q10-6 14 6q16 0 10 16z" fill="#fff" ${o}/><circle cx="41" cy="58" r="3" fill="${INK}"/><circle cx="59" cy="58" r="3" fill="${INK}"/><path d="M36 70q7-6 14 0q7-6 14 0" fill="${INK}"/>`);
     case 'dot': return R('#2a8c83', `<circle cx="50" cy="26" r="13" fill="#9a9a9a" ${o}/><circle cx="50" cy="60" r="27" fill="#f0b43a" ${o}/><circle cx="40" cy="58" r="7" fill="none" ${o}/><circle cx="60" cy="58" r="7" fill="none" ${o}/><line x1="47" y1="58" x2="53" y2="58" stroke="${INK}" stroke-width="3"/><path d="M42 74q8 5 16 0" fill="none" ${o}/>`);
     case 'clerk': return R('#f0b43a', `<rect x="26" y="34" width="48" height="52" rx="6" fill="#2d4fae" ${o}/><path d="M22 36h56l-6 10H28z" fill="#2a8c83" ${o}/><rect x="34" y="54" width="12" height="8" fill="none" stroke="${CREAM}" stroke-width="2.5"/><rect x="54" y="54" width="12" height="8" fill="none" stroke="${CREAM}" stroke-width="2.5"/><line x1="42" y1="74" x2="58" y2="74" stroke="${CREAM}" stroke-width="3"/>`);
@@ -714,7 +732,7 @@ function story(t) { G.log.push({ d: day(), t }); if (G.tab !== 'log') G.unread =
 function newGame() {
   world = { planetPhase: Math.random() * TAU, picklePhase: Math.random() * TAU, phases: STN.map(() => Math.random() * TAU) };
   G = { T: 0, mode: 'docked', at: 0, ship: null, burn: [0, 0], dragging: false,
-    money: CONFIG.startMoney, fuel: tankMax(), hull: 100, respect: 0, up: {}, cargo: null, offers: [],
+    money: CONFIG.startMoney, fuel: CONFIG.tank, hull: 100, respect: 0, up: {}, cargo: null, offers: [],
     rel: { mabel: 0, gov: 0, grin: 0, dusty: 0, terry: 0, vance: 0 }, flags: {}, seen: {}, log: [], deliveries: 0, late: 0, tows: 0,
     visit: {}, enc: null, lastBurnT: 0, adriftAt: -99, trail: [], greeting: '', pendingTow: false,
     dest: null, search: null, progress: 0, routes: null, sel: null, route: null, lane: 'plain', target: null, fixAt: 0, fix: null,
@@ -736,11 +754,11 @@ function clearLeftovers() {
 
 // ============================ PLACES TO DISCOVER ============================
 // Five outposts and oddities. They start as unknown signals; the first visit is a GNN exclusive.
-const POI_IDS = [3, 4, 5, 6, 7, 8];
+const POI_IDS = [3, 4, 5, 6, 7, 8, 9, 10];
 const isPoi = i => !!(STN[i] && STN[i].poi);
 const found = i => !isPoi(i) || !!G.found[i];
 // Sprocket's Ear: the bent dish welded to your roof. Unknown signals get a name: whatever Sprocket hears on them.
-const EAR_HEARS = { 3: 'someone doing sums', 4: 'sizzling', 5: 'an old TV theme', 6: 'mooing', 7: 'distant chanting', 8: 'slot machines' };
+const EAR_HEARS = { 3: 'someone doing sums', 4: 'sizzling', 5: 'an old TV theme', 6: 'mooing', 7: 'distant chanting', 8: 'slot machines', 9: 'an engine revving, over and over', 10: 'a news jingle' };
 const hasEar = () => !!(G && G.parts && G.parts.ear);
 const sigLabel = i => hasEar() && EAR_HEARS[i] ? `SIGNAL: ${EAR_HEARS[i].toUpperCase()}` : 'UNKNOWN SIGNAL';
 const placeName = i => found(i) ? STN[i].name : hasEar() && EAR_HEARS[i] ? `A signal (${EAR_HEARS[i]})` : 'Unknown signal';
@@ -748,6 +766,8 @@ const placeShort = i => found(i) ? STN[i].short : 'the signal';
 Object.assign(CHAR, {
   quill: { name: 'Professor Quill', role: 'hermit astronomer', color: '#a5dccb' },
   flambe: { name: 'Flambé', role: 'fireproof chef', color: '#ef8a2a' },
+  rhonda: { name: 'Rocket Rhonda', role: 'racer, eternal runner-up', color: '#e46a9c' },
+  anchor: { name: 'Chet Static', role: 'GNN anchor', color: '#2a8c83' },
   hollis: { name: 'Captain Hollis', role: "the Valiant's AI (doing a ghost bit)", color: '#9a9a9a' },
   earl: { name: 'Cousin Earl', role: 'space rancher', color: '#8cc63f' },
   monks: { name: 'The Comet Monks', role: 'very calm', color: '#f6ecd6' },
@@ -781,17 +801,29 @@ const POI_ACTS = {
   4: [{ id: 'pie', label: 'Solar Pie to go', note: '15 cr · everyone loves it', ok: () => G.money >= 15 && G.hold.length < holdMax(), go: () => { G.money -= 15; addItem('solarpie'); return '"Careful. It\'s hot. It will always be hot."'; } }],
   5: [{ id: 'dig', label: 'Dig through the wreck', note: 'hull −6 · might be treasure', ok: () => G.hold.length < holdMax(), go: () => { G.hull = Math.max(0, G.hull - 6); const id = Math.random() < 0.45 ? pick(['tiara', 'recipe', 'hat', 'blackbox', 'blackbox', 'permit']) : pick(['junk', 'junk', 'luggage', 'ice']); const it = addItem(id); if (it && ['tiara', 'recipe', 'hat'].includes(id)) story(`Dug ${it.name} out of the Wreck of the Valiant. Hollis saluted, still doing the ghost voice, on purpose now.`); return it ? `You crawl through a cargo bay full of floating forks and come back with: ${it.name}.` : 'Nothing but forks.'; } }],
   6: [{ id: 'cream', label: 'Buy Space Cream', note: '20 cr · sells for 45 at Mabel\'s', ok: () => G.money >= 20 && G.hold.length < holdMax(), go: () => { G.money -= 20; addItem('cream'); return '"Keep it upright and don\'t let it see the sun."'; } },
-       { id: 'herd', label: 'Help round up the herd', note: '+15 cr · takes 3s', go: () => { G.money += 15; G.respect += 1; advanceDocked(3); return 'You lasso four floating cows and one very confused satellite. Earl tips his hat. "You\'re a natural, partner."'; } }],
+       { id: 'herd', label: 'Help round up the herd', note: '+15 cr · takes 3s', go: () => { G.money += 15; G.respect += 1; advanceDocked(3); const first = !gardenOk(); G.flags.herded = 1; if (first) { relAdd('earl', 1); story("Helped Earl round up the herd. He's lending you a patch of dirt out back."); }
+         return 'You lasso four floating cows and one very confused satellite. Earl tips his hat. "You\'re a natural, partner."' + (first ? ' "Tell you what. Got a patch of dirt out back doin\' nothin\'. It\'s yours. Plant what you like. I mean that. People have planted some things."' : ''); } }],
   7: [{ id: 'sit', label: 'Sit with the monks', note: 'hull fully mended · takes 6s', ok: () => G.hull < 100, go: () => { G.hull = 100; if (!G.flags.monksFree) advanceDocked(6); return 'You sit. You breathe. Somehow, while you were breathing, someone fixed your hull. Nobody will say who.'; } },
+       { id: 'melt', label: 'Melt comet ice into the tank', note: '+25 fuel · uses ice from your hold, or 10 cr for a fresh block', repeat: true, ok: () => G.fuel < tankMax() && (hasItem('ice') || G.money >= 10),
+         go: () => { const had = hasItem('ice'); if (had) takeItem('ice'); else G.money -= 10; const g = Math.min(25, tankMax() - G.fuel); G.fuel += g; sfx.refuel(g / tankMax());
+           return (had ? 'You hand over a block of comet ice from your hold. ' : 'A monk breaks off a block of the comet and floats it into your tank. ') + `It melts with a long, peaceful hiss. +${g} fuel. "We do not sell fuel," he says. "We sell ice. What you do with it is between you and the ice."`; } },
        { id: 'ice', label: 'Buy comet ice', note: '10 cr', ok: () => G.money >= 10 && G.hold.length < holdMax(), go: () => { G.money -= 10; addItem('ice'); return '"It is the comet. Take a little. It will not miss it."'; } }],
 };
 // How you say hello, and how GNN spins it, so no two discoveries read the same.
+POIS[9] = { reward: 35, cargo: ['Racing Slicks (Space)', 'Nitro, Lightly Used', 'Trophy Polish (Never Opened)'],
+  discover: 'A hollowed-out asteroid with a garage door, a checkered flag painted badly across it, and forty years of second-place trophies welded to the outside. A woman in a pink flight suit rolls out from under an engine. "Rocket Rhonda. Second in the Sun Loop eleven years running. Ask me who was first. Go on. Ask me."',
+  lines: ['"Second place is just first place with someone in the way."', '"Dusty has never been late. Never. Not once. Think about that. Really think about it."', '"I can make anything go faster. Except Pete. Nobody can help Pete."', '"Nitro is just fuel with ambition."'] };
+POIS[10] = { reward: 35, cargo: ['Microphones, Assorted', 'Teleprompter Scripts', 'A Spare Weather Map'],
+  discover: 'A satellite bristling with antennae, an ON AIR sign the size of a barn and a hairdo visible from orbit. "THIS IS GNN. I\'m Chet Static, and you\'re live." Pause. "You\'re not live. But you could be, if you bring me something juicy."',
+  lines: ['"News never sleeps. Neither do I. Doctors are concerned."', '"Governor Pomp calls us fake news. We call him every morning. He never picks up."', '"A scoop is just gossip with a microphone."', '"Ratings are up 4%. Somebody fell into the sun again."'] };
 const DISC_HI = {
   3: [['Look through the telescope', 'Quill lets you have a peek. You see your own rig, very small, and a smudge on the windshield you will now never unsee.'], ['Ask what\'s out there', '"Everything," says Quill. "And a surprising amount of it is a sock."']],
   4: [['Order the special', 'It is on fire. It is supposed to be on fire. Chef Flambé watches you eat it with tears in all of his eyes.'], ['Compliment the kitchen', '"Mon dieu, a trucker with taste." Flambé lights a candle in your honor. Then the curtains. Then the candle again.']],
   5: [['Salute the captain', 'Hollis salutes back, glitches, and salutes twice more. "Sorry. The projector\'s been stuck on a loop since the crash. Everything has."'], ['Ask about the ghosts', '"There are no ghosts. There\'s me, a cook-bot that still makes breakfast for a crew of zero, and a lot of broken machinery I can talk into working for about four seconds at a time. The moaning keeps scrappers off. You have an engine, so you get the real me."'], ['Ask about Nova Patrol', '"Two hundred and twelve episodes, 1974 to 1979. Wobbly sets. A robot made out of a bin. I have watched every one about four thousand times and I would die for Commander Zeta. Figuratively. I can\'t die. That\'s rather the problem."']],
   6: [['Tip your hat to Earl', 'Earl tips his back. A cow floats past behind him and tips nothing, because it is a cow.'], ['Pet a space cow', 'The cow allows it, then gently headbutts you across the barn. Earl says that means she likes you. Earl may be lying.']],
   7: [['Sit down quietly', 'You sit. Nobody speaks. After a while the head monk nods once, which you are told later is basically a parade.'], ['Ask why it goes backwards', 'The monk opens one eye. "Why do you go forwards?" You do not have a good answer. You think about it for the rest of the day.']],
+  9: [['Ask who was first', 'Rhonda breathes in for a very long time. "Dusty. Valentine." She spits on a trophy and polishes it with the spit. "For now."'], ['Admire the trophies', '"Every one of those is silver. I polish them so they look gold from far away. Like a lie I tell the dark."']],
+  10: [['Wave at the camera', 'Chet waves back without looking. "Lovely. That\'ll be the B-roll." A light on the camera blinks, which might mean anything.'], ['Ask what\'s news', '"You are, if you do something stupid near the sun. No pressure. Bit of pressure."']],
   8: [['Tip the doorman', 'The doorman pockets it without looking. Somewhere inside, a slot machine plays a little song about you.'], ['Walk in like you own it', 'Velvet Vance clocks you from across the room and raises a glass. "Ooh. Confidence. I love to see it. I love to take it."']],
 };
 function gnnTake(i) {
@@ -826,9 +858,9 @@ function poiGreet(i) {
 // ============================ RACES ============================
 // Scheduled races between checkpoints. Your time is real flight time; rivals are measured against the fastest line.
 const RACES = [
-  { id: 'sunloop', name: 'The Sun Loop Derby', host: 0, days: [3, 7, 11], legs: [4, 1, 0], fee: 20, purse: [150, 70, 30] },
-  { id: 'heavy', name: 'Old Heavy Grand Prix', host: 1, days: [4, 8, 12], legs: [3, 2, 1], fee: 25, purse: [180, 80, 30] },
-  { id: 'pickle', name: 'The Pickle Run', host: 2, days: [5, 9], legs: [6, 7, 2], fee: 30, purse: [240, 110, 40] },
+  { id: 'sunloop', name: 'The Sun Loop Derby', host: 0, days: [3, 8, 13, 18], legs: [4, 1, 0], fee: 20, purse: [150, 70, 30] },
+  { id: 'heavy', name: 'Old Heavy Grand Prix', host: 1, days: [4, 10, 15, 20], legs: [3, 2, 1], fee: 25, purse: [180, 80, 30] },
+  { id: 'pickle', name: 'The Pickle Run', host: 2, days: [6, 11, 16], legs: [6, 7, 2], fee: 30, purse: [240, 110, 40] },
 ];
 // Times are multiples of the leg's fastest line. Under 1.0 means a rival found something quicker than your navigator did.
 // Tuned so a clean Race Line wins about 1 race in 3 and beats Dusty about 40% of the time.
@@ -866,8 +898,8 @@ function raceArrive(i) {
 function finishRace() {
   const R = G.race, total = R.mine.reduce((a, b) => a + b, 0);
   const field = [{ name: RIG.handle, t: total, me: true }, ...R.rivals.map(rv => ({ name: rv.name, t: rv.times.reduce((a, b) => a + b, 0) }))].sort((a, b) => a.t - b.t);
-  const place = field.findIndex(f => f.me), prize = Math.round((R.def.purse[place] || 0) * (decalIs('flames') ? 1.15 : 1)), beatDusty = field.findIndex(f => f.name === 'Dusty Valentine') > place;
-  G.money += prize; G.respect += [3, 2, 1, 0][place] + (paintIs('pink') && place < 3 ? 1 : 0); if (beatDusty) relAdd('dusty', -1);
+  const place = field.findIndex(f => f.me), prize = Math.round((R.def.purse[place] || 0) * (decalIs('flames') ? 1.15 : 1) * (G.up.slicks ? 1.25 : 1)), beatDusty = field.findIndex(f => f.name === 'Dusty Valentine') > place;
+  G.money += prize; G.respect += [3, 2, 1, 0][place] + (paintIs('pink') && place < 3 ? 1 : 0); if (beatDusty) { relAdd('dusty', -1); G.flags.beatDusty = (G.flags.beatDusty || 0) + 1; }
   G.raceWins = (G.raceWins || 0) + (place === 0 ? 1 : 0); if (place === 0) achieve('race_win'); if (place === 3) achieve('race_last');
   story(`${R.def.name}: finished ${['1st', '2nd', '3rd', '4th'][place]} in ${total.toFixed(1)}s${prize ? `, +${prize} cr` : ''}.${beatDusty ? ' Beat Dusty, too.' : ''}`);
   G.race = null; G.raceField = field.map(f => ({ name: f.name, me: !!f.me }));
@@ -893,6 +925,17 @@ const MISSIONS = [
     start: m => { m.cow = 0; }, targets: m => m.cow ? [6] : [5], arrive: (m, i) => { if (i === 5 && !m.cow) { m.cow = 1; toast('Bessie floats into your cargo bay and moos at you, sternly.'); } }, ready: m => m.cow, turnIn: 6, needs: [5], reward: { money: 80, respect: 1, item: 'cream' }, thanks: '"Bessie! You rascal." Earl hugs the cow. The cow tolerates it. Earl hands you a crate of cream.' },
   { id: 'hotpie', giver: 4, title: 'Hot Delivery', brief: 'The Governor ordered a Solar Pie. It must arrive at the Port within 25 seconds, while it is still dangerously hot.', hint: 'Straight to Port Bureaucratica. Fastest line you can afford.',
     start: m => { m.by = G.T + 25; addItem('solarpie'); }, targets: () => [1], arrive: (m, i) => { if (i === 1) m.ok = G.T <= m.by && hasItem('solarpie'); }, ready: m => m.ok, turnIn: 1, take: ['solarpie'], timed: true, reward: { money: 70, rel: { gov: 1 } }, thanks: 'The Governor takes one bite and his monocle steams up. "Acceptable. Highly acceptable."' },
+  { id: 'sauce', giver: 4, title: 'Scorch Sauce', brief: 'Flambé is done cooking for other people\'s restaurants. He wants to bottle a hot sauce: SCORCH SAUCE, "hot enough to see through time." He needs two Hummingbird Chiles, grown from his own seeds, and he does not trust the sun to grow them. "The sun burns everything. I would know."', hint: "Earl lends a garden patch to anyone who helps herd his cows. Plant Flambé's pepper seeds there, wait a day, and bring back two chiles.",
+    start: m => { addItem('pepperseed'); addItem('pepperseed'); }, targets: m => countItem('g_chile') >= 2 ? [4] : [6], needs: [6], ready: m => given(m, 'g_chile') + countItem('g_chile') >= 2, turnIn: 4, take: ['g_chile', 'g_chile'], reward: { money: 90, respect: 1, rel: { flambe: 2 } },
+    after: () => { G.flags.sauceWar = 1; story('Flambé bottled the first batch of Scorch Sauce. He is talking about opening a diner. A real one. With pie.'); },
+    thanks: 'Flambé crushes the chiles in one fiery fist and the whole café smells like a volcano apologising. He tastes it. A single tear evaporates off his cheek. "SCORCH SAUCE. And next: the Scorch Diner. Pie, coffee, sauce on everything. Mabel has had forty years. It is my turn." ...Uh oh.' },
+  { id: 'rhonda', giver: 9, title: 'Second Place No More', brief: '"Beat him. Once. In a real race, in front of GNN. I don\'t care if you win. I care that Dusty Valentine looks in his mirror and sees a stranger."', hint: 'Enter any race on the calendar and finish ahead of Dusty. Then come tell Rhonda all about it, slowly.',
+    start: m => { m.base = G.flags.beatDusty || 0; }, targets: m => (G.flags.beatDusty || 0) > m.base ? [9] : [...new Set(RACES.map(r => r.host))], ready: m => (G.flags.beatDusty || 0) > m.base, turnIn: 9, reward: { money: 100, respect: 2, rel: { rhonda: 2, dusty: -1 } },
+    after: () => { G.up.slicks = 1; bigBanner('RACING SLICKS', 'New gear: race purses pay 25% more', '#e46a9c', 'gear'); story("Rhonda fitted the rig with her own racing slicks. They don't touch anything. They're for space. They work anyway."); renderHud(); },
+    thanks: 'Rhonda makes you tell it three times, then once more while she records it. "His face. Describe his face." She bolts a set of pink racing slicks onto your rig. "My spares. Don\'t ask what a tire does in a vacuum. It does its best."' },
+  { id: 'interview', giver: 10, title: 'On the Record', brief: 'Chet Static wants the Governor on the record about, well, anything. "He won\'t talk to me. He might talk to a trucker. Take this microphone to the Port. Hide it in your hat. Do you have a hat? Hide it somewhere."', hint: 'Dock at Port Bureaucratica with the microphone aboard, then bring it back to GNN.',
+    start: m => { m.taped = 0; addItem('mic'); }, targets: m => m.taped ? [10] : [1], arrive: (m, i) => { if (i === 1 && hasItem('mic') && !m.taped) { m.taped = 1; toast('The Governor says "no comment" forty-one times and then, by accident, "the hat is fine." Chet will love it.'); } }, ready: m => m.taped && hasItem('mic'), turnIn: 10, take: ['mic'], reward: { money: 80, respect: 1, rel: { anchor: 2, gov: -1 } },
+    thanks: 'Chet plays the tape live, twice, then sets "the hat is fine" to a drum beat. It becomes the most-played song in the system by dinner. Governor Pomp has stopped answering your hails.' },
   { id: 'log', giver: 5, title: "The Captain's Log", brief: 'Hollis wants the Valiant\'s black box back. "The real captain\'s last words are on it. I learned to be him from those recordings, and I\'d like to check I got the voice right."', hint: 'Black boxes turn up in junk fields and salvage. Bring one back to the Valiant.',
     targets: () => [5], ready: () => hasItem('blackbox'), turnIn: 5, take: ['blackbox'], reward: { money: 100, respect: 3 }, thanks: 'Hollis plays the recording twice, matches the voice, and flickers a little brighter. "Nailed it. Mostly. He said \'uh\' a lot more than I do."' },
   { id: 'still', giver: 7, title: 'The Practice of Stillness', brief: '"Return to us on three different days. That is the whole lesson."', hint: 'Dock at Comet Camp on three separate days.',
@@ -905,7 +948,7 @@ const MISSIONS = [
       if (i !== 3 && hasItem('qbox') && !m.docks[i]) { m.docks[i] = 1; const n = Object.keys(m.docks).length; toast(n >= 3 ? 'The box stops humming and starts purring. Take it back to Pip.' : `The box hums at ${STN[i].short}. Settled ${n}/3.`); }
     },
     ready: m => Object.keys(m.docks).length >= 3 && hasItem('qbox'), turnIn: 3, take: ['qbox'], reward: { money: 60, respect: 1 },
-    after: () => { G.up.qcd = 1; setTimeout(sfx.quack, 1100); story('Installed the Q.U.A.C.K. (Quantum Uncertainty Accounting & Course Kalculator). It plots routes from futures that have not happened yet, and is never quite sure how much fuel you used, so it bills you for less.'); toast('Installed: the Q.U.A.C.K. Every route costs a quarter less fuel, and the navigator checks more launch windows.'); },
+    after: () => { G.up.qcd = 1; setTimeout(sfx.quack, 1100); setTimeout(() => bigBanner('Q.U.A.C.K.', 'New gear: routes now cost a quarter less fuel. Listen to the engine.', '#a5dccb', 'gear'), 400); story('Installed the Q.U.A.C.K. (Quantum Uncertainty Accounting & Course Kalculator). It plots routes from futures that have not happened yet, and is never quite sure how much fuel you used, so it bills you for less.'); toast('Installed: the Q.U.A.C.K. Every route costs a quarter less fuel, and the navigator checks more launch windows.'); },
     thanks: 'Quill bolts the box to your navigator with a strip of tape and great confidence. It quacks once. "There. It is pronounced kwahk. It now knows exactly where you are going, and has no idea how much fuel it took to get there. It rounds down. Do not tell the Port."' },
   { id: 'ride', giver: 5, pre: 'log', title: 'The Nova Patrol Location Tour', brief: 'Hollis has squeezed himself onto a drive the size of a sandwich. The deal: give him a ride and he\'ll work for you. One condition. Nova Patrol was "definitely filmed on location", and he wants to see the sets first: the lava planet from episode 9 (the Scorch Café), the ice moon from the finale (Comet Camp) and Space Vegas from episode 41 (the Lucky Seven Casino). Then take him to the Junkyard and have Sprocket plug him in.', hint: 'Dock at the Scorch Café, Comet Camp and the Lucky Seven with Hollis aboard, in any order. Then the Junkyard.',
     start: m => { m.sets = {}; addItem('hcore'); },
@@ -1083,6 +1126,7 @@ function greetRaw(i) {
     'Ida waters the drinks. Not with water. Nobody knows with what.', 'Cards later? Lose with style and I might let you win. Once.', 'The secret to piracy is good posture and terrible manners.']);
 }
 function arriveAt(i, opt = {}) {
+  if (G.chase) { if (G.T >= G.chase.t0 && !G.chase.decoy) toast('You dock with the patrol a few lengths behind. It circles once, flashes its lights at you, and leaves. Not their jurisdiction. Probably.'); G.chase = null; }
   G.mode = 'docked'; G.at = i; G.ship = null; G.enc = null; G.visit = {}; G.trail = []; G.burn = [0, 0];
   G.route = null; G.target = null; G.fixAt = 0; G.fix = null; G.drain = null; clearRoutes();
   G.lastSeen[STN[i].who] = G.T;
@@ -1107,6 +1151,7 @@ function completeArrival(i, opt = {}) {
   if (!opt.quiet && G.flags.loveLetter && i === 2) { G.flags.loveLetter = 0; G.flags.loveDone = 1; G.money += 30; G.respect += 1; story("Delivered Gizmo's love letter to Sprocket. Sprocket beeped for eleven straight minutes. There will be a wedding."); msgs.push('Sprocket read the letter and beeped for eleven minutes. +30 cr.'); }
   if (!opt.quiet && G.heist && G.heist.stage === 'getaway' && i === 2) finishHeist(G.T <= G.heist.by);
   const raced = raceArrive(i), favor = missionsArrive(i);
+  if (i === 0 && G.flags.sauceWar && !G.flags.sauceDone && !raced) setTimeout(() => { if (G.mode === 'docked' && G.at === 0) openEncounter('sauce_war'); }, 700);
   G.offers = makeOffers(i); G.greeting = favor && favor.turnIn === i ? favor.thanks : greet(i);
   if (msgs.length) toast(msgs.join(' '));
   renderPanel();
@@ -1120,6 +1165,9 @@ function rollNews() { return { inspectors: Math.random() < 0.3, pirates: Math.ra
 const DECAY = { gov: 2, grin: 3, mabel: 4, dusty: 3 };   // days of neglect before a friendship cools a notch
 function newDay() {
   G.news = G.newsNext || rollNews(); G.newsNext = null; navSay('newday', true);
+  { const left = CONFIG.seasonDays - day(), n = G.news, b = [n.inspectors && 'inspectors at every dock', n.pirates && 'pirates near the sun', n.junk && 'junk storm off Old Heavy'].filter(Boolean);
+    bigBanner(`DAY ${day()}`, (left ? `${left} day${left > 1 ? 's' : ''} left in the season` : 'Last day of the season') + (b.length ? ' · ' + b.join(' · ') : ''), left <= 2 ? '#e4472d' : '#f0b43a'); }
+  if (G.garden && G.garden.beds.some(b => b && G.T >= b.ready && !b.told)) { G.garden.beds.forEach(b => { if (b && G.T >= b.ready) b.told = 1; }); toast('Earl radios: "Somethin\'s come up in your patch, partner. Don\'t ask me what."'); }
   if (day() >= 3 && !G.flags.tiaraStolen) { G.flags.tiaraStolen = 1; story("GNN: the Duchess of Old Heavy's tiara has been stolen. A reward is rumored."); toast("GNN BREAKING: The Duchess's tiara has been stolen!"); }
   for (const it of G.hold) if (it.id === 'egg' && (G.T - it.born) / CONFIG.dayLength >= 3) {
     Object.assign(it, { id: 'chick', name: 'Space Chick', note: ITEMS.chick.note() }); story('The mystery egg hatched in your cup holder. It is a space chick. It has opinions.'); toast('Your mystery egg hatched!');
@@ -1289,7 +1337,7 @@ const SOCIAL = [
     go: () => { if (Math.random() < 0.55) { relAdd('gov', 1); return 'He blushes. Officially.'; } return 'He narrows his eyes. "Is that sarcasm? I have a form for sarcasm."'; } },
   { label: 'Cards with Grin', note: 'bet 20 cr · deal again any time', repeat: true, ok: () => G.money >= 20, go: () => { openCards(); return null; } },
 ];
-function fuelPrice() { const base = G.at === 0 && G.rel.mabel >= 2 ? 0.35 : STN[G.at].fuel, p = base && G.at === 0 && paintIs('mustard') ? +(base - 0.05).toFixed(2) : base; return G.up.hollis ? +(p * 0.8).toFixed(3) : p; }   // Hollis talks every pump into a 20% loyalty discount
+function fuelPrice() { const sw = G.flags.sauceDone, base = G.at === 0 && G.rel.mabel >= 2 ? 0.35 : G.at === 4 && sw === 'mabel' ? 0.5 : G.at === 4 && sw === 'flambe' ? 0.15 : STN[G.at].fuel, p = base && G.at === 0 && paintIs('mustard') ? +(base - 0.05).toFixed(2) : base; return G.up.hollis ? +(p * 0.8).toFixed(3) : p; }   // Hollis talks every pump into a 20% loyalty discount
 function fixPrice() { const p = STN[G.at].fix; return G.up.hollis ? +(p * 0.8).toFixed(3) : p; }   // ...and every repair bay
 function act(a, arg) {
   if (a === 'tab') { G.tab = arg; renderPanel(); return; }
@@ -1315,8 +1363,8 @@ function act(a, arg) {
   if (a === 'garage') { if (G.at === 2 && G.mode === 'docked') openRigEditor('garage'); return; }
   if (a === 'ear') { const k = G.hold.findIndex(x => x.name === 'Bent Satellite Dish'); if (k >= 0 && G.at === 2 && !hasEar()) { G.hold.splice(k, 1); G.parts.ear = 1;
       story(`Gave Sprocket a bent satellite dish. He welded it to the roof of the ${RIG.name}, slightly crooked. Unknown signals now come through as sounds.`);
-      G.greeting = '"BEEP. I CAN HEAR SPACE NOW. SPACE IS VERY LOUD. ONE OF THE SIGNALS IS MOOING."'; toast("Sprocket's Ear installed: unknown signals now tell you what they sound like."); sfx.pickup(); } renderPanel(); return; }
-  if (a === 'part') { const P = PARTS.find(x => x.id === arg); if (P && G.at === 2 && !G.parts[P.id] && G.money >= P.cost) { G.money -= P.cost; G.parts[P.id] = 1; story(`Had Sprocket bolt a ${P.name.toLowerCase()} onto the ${RIG.name}.`); G.greeting = '"BEEP. INSTALLED. IT IS NOW 4% MORE YOU."'; } renderPanel(); return; }
+      G.greeting = '"BEEP. I CAN HEAR SPACE NOW. SPACE IS VERY LOUD. ONE OF THE SIGNALS IS MOOING."'; bigBanner("SPROCKET'S EAR", 'New gear: unknown signals now tell you what they sound like.', '#a5dccb', 'gear'); renderHud(); } renderPanel(); return; }
+  if (a === 'part') { const P = PARTS.find(x => x.id === arg); if (P && G.at === 2 && !G.parts[P.id] && G.money >= P.cost) { G.money -= P.cost; G.parts[P.id] = 1; story(`Had Sprocket bolt a ${P.name.toLowerCase()} onto the ${RIG.name}.`); G.greeting = '"BEEP. INSTALLED. IT IS NOW 4% MORE YOU."'; bigBanner(P.name.toUpperCase(), 'New gear: ' + P.note, '#f0b43a', 'gear'); renderHud(); } renderPanel(); return; }
   if (a === 'heist') { heistAct(arg); renderPanel(); return; }
   if (a === 'race') { const r = raceToday(G.at); if (r && !raceBlocked(r)) enterRace(r); renderPanel(); return; }
   if (a === 'mission') { const M = missionOffer(G.at); if (M) acceptMission(M); renderPanel(); return; }
@@ -1343,6 +1391,8 @@ function act(a, arg) {
   else if (a === 'tow') { if (G.mode === 'fly' || G.mode === 'correct') openEncounter('adrift'); return; }
   else if (a === 'newgame') { askDlg('Start a new season?', 'This one ends here. Dusty will be insufferable about it.', 'newgameGo', 'New season'); return; }
   else if (a === 'newgameGo') { newGame(); return; }
+  else if (a === 'siphon') { if (docked()) siphon(); }
+  else if (a === 'gbed' || a === 'gplant' || a === 'gcancel') { if (G.at !== 6 || !docked() || !gardenOk()) return; gardenAct(a, arg); }
   renderPanel();
 }
 // Waiting at a dock plays out: the clock runs fast for a moment so you watch the planets slide round, then the
@@ -1397,6 +1447,7 @@ function wobble(bx, by) {  // a worn hull makes burns imprecise
 }
 function launchRoute() {
   const r = G.route, [bx, by, coughed] = wobble(r.bx, r.by);
+  if (G.flags.nitro) { G.flags.nitro = 0; const save = Math.round(r.dv * 0.3); G.fuel += save; toast(`Rhonda's nitro kicked in: the burn cost ${save} less fuel.`); }
   G.drain = { from: G.fuel, to: G.fuel - r.dv, t0: r.tL, dur: Math.max(0.5, r.arrive - r.delay) };
   pulse(G.at, '#e4472d');
   G.fuel -= r.dv; G.T = r.tL;
@@ -1405,8 +1456,77 @@ function launchRoute() {
   G.fixAt = simState(G.ship, r.target).hit ? 0 : G.T + 0.8;   // knocked off course? the navigator speaks up shortly
   sfx.launch(); if (coughed) { toast('The engine coughed and the burn went wide. The navigator is pretending not to have noticed.'); sfx.wobble(); }
   clearRoutes(); G.mode = 'fly'; G.lastBurnT = G.T; renderPanel();
+  if (r.from != null) maybeChase(r.from);
+  if (cam.mode === 'system' || cam.mode === 'dock') {   // ride along with the ship, unless you've set up your own view
+    const q = stationPos(r.target, G.T); cam.auto = { prev: cam.mode, to: r.target, d0: Math.max(60, Math.hypot(G.ship.x - q[0], G.ship.y - q[1])) }; cam.mode = 'ship'; cam.zoomMul = 1; renderHud();
+  }
   navSay(['race', 'sunward', 'sling', 'express'].includes(G.lane) ? G.lane : r.dv > 40 ? 'expensive' : r.dv < 10 ? 'cheap' : 'launch', true);
 }
+// ---- the police chase: run hot cargo and a Port patrol skiff may come after you, lights and all ----
+// It launches from the dock you left a moment after you do and flies straight at you. Dock first, or open up enough space, and it gives up.
+// If Grin's crew likes you, they may cut across its nose and drag it off after them.
+const CHASE = { delay: 1.6, speed: 1.3, catchR: 14, loseR: 300, maxT: 26 };
+const hotCargo = () => !!((G.cargo && G.cargo.shady) || (G.cargo2 && G.cargo2.shady) || G.flags.wanted);
+function maybeChase(from) {
+  G.chase = null;
+  if (COACH.on || G.race || onGetaway() || !hotCargo()) return;
+  const p = G.flags.wanted ? 0.55 : G.news.inspectors ? 0.6 : 0.35;
+  if (Math.random() >= p) return;
+  const q = stationPos(from, G.T);
+  G.chase = { x: q[0], y: q[1], vx: 0, vy: 0, t0: G.T + CHASE.delay, start: G.T, from, decoy: null, warned: 0 };
+}
+function chaseTick() {
+  const C = G.chase, S = G.ship; if (!C || !S) return false;
+  if (G.T < C.t0) return false;
+  if (!C.warned) { C.warned = 1; C.v = Math.max(60, Math.hypot(S.vx, S.vy)) * CHASE.speed; sfx.siren(); toast('A Port patrol skiff lights up behind you. Outrun it, or dock before it catches you.'); navSay('chase', true); }
+  const v = C.v;   // its top speed is set when it launches: quicker than you were then, so a fast lane or a hard burn is how you lose it
+  let tx = S.x, ty = S.y;
+  if (C.decoy) { C.decoy.x += C.decoy.vx * CONFIG.dt; C.decoy.y += C.decoy.vy * CONFIG.dt; tx = C.decoy.x; ty = C.decoy.y; }
+  const dx = tx - C.x, dy = ty - C.y, d = Math.hypot(dx, dy) || 1;
+  C.vx = dx / d * v; C.vy = dy / d * v; C.x += C.vx * CONFIG.dt; C.y += C.vy * CONFIG.dt;
+  const gap = Math.hypot(S.x - C.x, S.y - C.y);
+  if (!C.decoy && !C.decoyTried && gap < 70 && (G.rel.grin >= 2 || G.flags.grinSaved)) {
+    C.decoyTried = 1;
+    if (Math.random() < 0.7) { const a = Math.atan2(S.vy, S.vx) + Math.PI / 2; C.decoy = { x: (S.x + C.x) / 2, y: (S.y + C.y) / 2, vx: Math.cos(a) * v * 0.9, vy: Math.sin(a) * v * 0.9, until: G.T + 6 };
+      toast("A teacup-shaped pirate cutter screams across the patrol's nose, flashing a rude word in lights. The patrol takes the bait. Grin's crew says hi."); relAdd('grin', 0); story("Grin's crew pulled a Port patrol off my tail. I owe them a pie."); }
+  }
+  if (C.decoy && G.T > C.decoy.until) { G.chase = null; G.flags.wanted = 0; toast('The patrol chases the pirates off into the dark. You are, technically, free.'); return false; }
+  if (!C.decoy && gap < CHASE.catchR) { G.chase = null; openEncounter('pulled_over'); return true; }
+  if (!C.decoy && (gap > CHASE.loseR || G.T - C.t0 > CHASE.maxT)) { G.chase = null; G.respect += 1; G.flags.wanted = 0; achieve('outran'); toast('The patrol skiff falls back, flashes its lights at you sulkily, and turns for home. +1 respect.'); sfx.pickup(); }
+  return false;
+}
+function chaseItems(items) {
+  const C = G.chase; if (!C || G.T < C.t0 - 0.2) return;
+  items.push({ y: proj(C.x, C.y)[1], draw: () => {
+    rocket(C.x, C.y, C.vx || 1, C.vy || 0, '#2d4fae', CREAM, true, 0, NPC_HULL.patrol);
+    const s = proj(C.x, C.y), bs = BS();
+    // 8-bit light bar: a red and a blue block that swap, each throwing a dithered pixel glow that flips side with it
+    const ph = Math.floor(nowS() * 6) % 4, red = ph < 2, strobe = ph % 2 === 0;
+    if (sprOn()) sprPush(s[1] + 1, g => {
+      const [nx, ny] = SPR.geo.N(s[0], s[1]), by = ny - 8, R = 9;   // the bar floats just above the hull so it never sinks into the paint
+      const px = (x, y, c) => { g.fillStyle = c; g.fillRect(x, y, 1, 1); };
+      const glowX = red ? nx - 2 : nx + 1, gc = red ? '#e4472d' : '#5aa0ff';
+      for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {   // diamond of ordered-dither pixels, thinning outward
+        const d = (Math.abs(dx) + Math.abs(dy) * 1.4) / R; if (d >= 1) continue;
+        if (bay(glowX + dx, by + dy) < (1 - d) * (strobe ? 0.6 : 0.35)) px(glowX + dx, by + dy, gc);
+      }
+      for (let x = nx - 4; x <= nx + 3; x++) { px(x, by - 2, '#08080f'); px(x, by + 1, '#08080f'); }   // a dark housing round the bar
+      px(nx - 4, by - 1, '#08080f'); px(nx - 4, by, '#08080f'); px(nx + 3, by - 1, '#08080f'); px(nx + 3, by, '#08080f');
+      for (const x of [nx - 3, nx - 2, nx - 1]) { px(x, by, red ? '#ff5a3a' : '#4a1410'); px(x, by - 1, red ? (strobe ? '#fff0e8' : '#ff8a6a') : '#2a0c0a'); }
+      for (const x of [nx, nx + 1, nx + 2]) { px(x, by, red ? '#0c1430' : '#6ab0ff'); px(x, by - 1, red ? '#080c20' : (strobe ? '#f0f8ff' : '#a8d4ff')); }
+    });
+    else { const u = Math.max(2, Math.round(2 * bs)); ctx.fillStyle = red ? '#ff5a3a' : '#5a1a10'; ctx.fillRect(Math.round(s[0]) - 2 * u, Math.round(s[1] - 10 * bs), 2 * u, u); ctx.fillStyle = red ? '#1c2850' : '#6ab0ff'; ctx.fillRect(Math.round(s[0]), Math.round(s[1] - 10 * bs), 2 * u, u); }
+    if (!C.decoy) label('PORT PATROL', s[0] + 12, s[1] + 16, red ? '#e4472d' : '#5aa0ff', 10.5, true);
+    if (C.decoy) { const d = C.decoy; rocket(d.x, d.y, d.vx, d.vy, '#8cc63f', INK, true, 0, null); }
+  } });
+}
+const PULLED_OVER = { who: 'patrol', title: 'Pulled over',
+  text: () => `The patrol skiff pulls alongside with every light it owns going at once. An officer in a helmet two sizes too big knocks on your windshield. "License, registration, and whatever is ${G.cargo && G.cargo.shady ? 'humming in your cargo bay' : 'the Port thinks you did'}."`,
+  choices: () => [
+    { label: 'Pay the fine', note: G.cargo && G.cargo.shady ? '−40 cr · cargo confiscated' : '−40 cr', go: () => { const c = G.cargo, shady = c && c.shady; if (shady) G.cargo = null; G.flags.wanted = 0; return fx({ money: -Math.min(40, G.money), respect: -1 }, shady ? `They impound ${c.name} and write you a ticket on the back of it. You watch your payday fly away in a patrol skiff.` : 'They write you a ticket for "general suspiciousness." It\'s a real form. The Port has a form for everything.', 'Got pulled over by the Port patrol.'); } },
+    { label: 'Name-drop the Governor', note: 'only works if he likes you', show: () => G.rel.gov >= 2, go: () => { G.flags.wanted = 0; return fx({ rel: { gov: -1 } }, 'You mention you and Governor Pomp are close. The officer radios in, goes pale, and waves you on. Pomp will hear you used his name.', 'Talked my way out of a ticket with the Governor\'s name.'); } },
+    { label: 'Hand over a Solar Pie', note: 'cops love pie', show: () => hasItem('solarpie') || hasItem('hotcherry'), go: () => { G.flags.wanted = 0; return fx({ take: hasItem('hotcherry') ? 'hotcherry' : 'solarpie' }, 'The officer takes the pie, says "this is not a bribe," eats it right there with the visor up, and waves you on with a burnt mouth.', 'Paid off a patrol with pie.'); } },
+  ] };
 function offerFix(reason) {
   const t = navTarget(); G.fixAt = 0;
   G.fix = t == null ? null : { ...(findFix(G.ship, t) || { dv: null }), reason, target: t };
@@ -1441,6 +1561,7 @@ function commitBurn() {
 }
 function flyTick() {
   step(G.ship); G.T = G.ship.t; dustyTick(); spinWatch(); sunWatch();
+  if (chaseTick()) return true;
   if (G.trail.length < 6000 && Math.round(G.T / CONFIG.dt) % 2 === 0) G.trail.push([G.ship.x, G.ship.y]);
   const r = check(G.ship);
   if (r && r.dock != null) { arriveAt(r.dock); return true; }
@@ -1526,6 +1647,7 @@ const hasItem = id => G.hold.some(i => i.id === id);
 function takeItem(id) { const k = G.hold.findIndex(i => i.id === id); return k >= 0 ? G.hold.splice(k, 1)[0] : null; }
 function addItem(id) {
   if (id === 'random') id = randomFind();
+  if (G.seen) G.seen['i_' + id] = 1;   // remembered for the who's-where board
   const I = ITEMS[id], name = typeof I.name === 'function' ? I.name() : I.name;
   if (G.hold.length >= holdMax()) { toast(`Hold full. The ${name} floats off into the dark, unloved.`); return null; }
   const it = { id, name, note: name === 'Bent Satellite Dish' && !hasEar() ? 'Bent, rusty and pointed at nothing. Sprocket at the Junkyard would love this. Do not sell it.' : I.note(), born: G.T };
@@ -1583,7 +1705,9 @@ function useItem(it) {
 }
 function itemIcon(k) {
   const S = b => `<svg viewBox="0 0 40 40">${b}</svg>`, o = `stroke="${INK}" stroke-width="2"`;
+  if (GARDEN_ART[k]) return S(GARDEN_ART[k](o));
   switch (k) {
+    case 'mic': return S(`<rect x="15" y="6" width="10" height="16" rx="5" fill="#9a9a9a" ${o}/><path d="M11 18q0 8 9 8t9-8" fill="none" ${o}/><line x1="20" y1="26" x2="20" y2="33" ${o}/><rect x="13" y="32" width="14" height="3" fill="#2a8c83" ${o}/><circle cx="29" cy="8" r="3" fill="#e4472d"/>`);
     case 'bag': return S(`<rect x="8" y="14" width="24" height="18" rx="3" fill="#e4472d" ${o}/><path d="M15 14v-4h10v4" fill="none" ${o}/><line x1="8" y1="22" x2="32" y2="22" ${o}/>`);
     case 'tiara': return S(`<path d="M7 28l3-14 6 8 4-12 4 12 6-8 3 14z" fill="#f0b43a" ${o}/><circle cx="20" cy="22" r="3" fill="#e46a9c" ${o}/>`);
     case 'hat': return S(`<rect x="12" y="6" width="16" height="22" fill="#2d4fae" ${o}/><rect x="7" y="27" width="26" height="5" fill="#2d4fae" ${o}/><rect x="12" y="21" width="16" height="4" fill="#e4472d"/>`);
@@ -1826,6 +1950,36 @@ const MORE_ENC = {
       { label: 'Keep it', note: '', go: () => { G.flags.did_duchess_envoy = 1; return fx({}, '"Very well," she says, writing something in a small gold book. You have a feeling you are in it now.'); } }] },
 };
 Object.assign(ENC, MORE_ENC);
+ENC.rhonda_dusty = { who: 'rhonda', weight: () => G.found[9] && day() >= 8 && once('rhonda_dusty') ? 3 : 0, title: 'Two racers, one lane',
+  text: () => 'Rocket Rhonda and Dusty Valentine are parked nose to nose across the lane, shouting over open radios about who really won the Sun Loop eleven years ago. Both of them see you at the same time. "YOU," they say together. "Settle this."',
+  choices: () => [
+    { label: 'Back Rhonda', note: "Dusty won't like it", go: () => fx({ rel: { rhonda: 2, dusty: -2 } }, 'You tell the radio Rhonda was robbed. Rhonda whoops so loudly the lane lights flicker. Dusty tips his hat at you, slowly, in a way that is not friendly.', 'Took Rhonda\'s side against Dusty.') },
+    { label: 'Back Dusty', note: "Rhonda won't like it", go: () => fx({ rel: { dusty: 2, rhonda: -2 } }, 'You say a win\'s a win. Dusty grins and peels off. Rhonda doesn\'t say anything at all, which is worse.', 'Took Dusty\'s side against Rhonda.') },
+    { label: 'Make them race for it', note: 'loser pays Mabel\'s tab', show: () => G.rel.mabel >= 1, go: () => { G.flags.rivalsRace = 1; return fx({ respect: 2, rel: { mabel: 1, rhonda: 1, dusty: 1 } }, 'One lap of Old Heavy, loser pays Mabel\'s tab for the season. Rhonda wins by a fishbowl. Dusty pays up, grinning anyway. Mabel frames the receipt.', 'Settled Rhonda and Dusty\'s feud with a race. Mabel\'s tab got paid.'); } },
+  ] };
+ENC.sauce_war = { who: 'mabel', title: 'The sauce war',
+  text: () => 'You walk into Mabel\'s and the whole diner goes quiet. Taped to the door: a flyer for THE SCORCH DINER, NOW WITH PIE. Mabel is holding a bottle of Scorch Sauce like it is evidence. On the radio, Flambé is advertising live. Lou has stopped frying. Dot has stopped pretending not to listen. Everybody looks at you, because you grew the chiles.',
+  choices: () => [
+    { label: 'Broker a deal', note: 'sauce on the pie · both sides happy', go: () => { G.flags.sauceDone = 'deal'; return fx({ respect: 2, rel: { mabel: 1, flambe: 1 }, item: 'hotcherry' }, 'You get them both on the radio. Forty minutes later: a handshake, through the radio, and a new menu item. HOT CHERRY PIE: Mabel\'s cherry, a ribbon of Scorch Sauce. Mabel hands you the first slice to go. "It\'s good, hon. Don\'t tell him it\'s good."', 'Brokered peace between Mabel and Flambé. The Hot Cherry Pie is on the menu at both places.'); } },
+    { label: "Stand with Mabel", note: "Flambé won't forget", go: () => { G.flags.sauceDone = 'mabel'; return fx({ rel: { mabel: 2, flambe: -2 } }, 'You tell the radio that there is one diner in this system and it is this one. The diner cheers. Lou rings the order bell eleven times. Out on the Scorch, Flambé quietly raises his fuel prices.', 'Sided with Mabel in the sauce war. The Scorch\'s fuel costs more now.'); } },
+    { label: 'Back Flambé', note: "Mabel won't forget", go: () => { G.flags.sauceDone = 'flambe'; return fx({ rel: { flambe: 2, mabel: -2 } }, 'You say a little competition never hurt anybody. Mabel sets down the coffee pot very, very gently. Flambé shouts something joyful on the radio and knocks his fuel down to almost nothing for you, specifically. Mabel charges you for the water.', 'Backed Flambé in the sauce war. Mabel is not speaking to you, except to say the price.'); } },
+  ] };
+// Rhonda's shop and the GNN tower
+POI_ACTS[9] = [
+  { id: 'nitro', label: 'Nitro tune-up', note: '25 cr · your next launch burns 30% less fuel', repeat: true, ok: () => G.money >= 25 && !G.flags.nitro, go: () => { G.money -= 25; G.flags.nitro = 1; renderHud(); return 'Rhonda pours something green into your tank and slaps the hull twice. "That\'s the good stuff. Don\'t smoke near it. Don\'t think near it."'; } },
+  { id: 'gossip', label: 'Ask about Dusty', note: 'Rhonda likes that', ok: () => !G.flags.rhondaGossip, go: () => { G.flags.rhondaGossip = 1; relAdd('rhonda', 1); return '"Three years, never late. Not once. You know what\'s near the sun? Cheap fuel that nobody writes down. You fly sunward some day after the first week, you keep your eyes open. That\'s all I\'m saying. That\'s a lot I\'m saying."'; } },
+];
+const SCOOPS = [
+  { id: 'grin', label: 'Pirate captain found in a boot', pay: 50, ok: () => G.flags.grinSaved, go: () => { relAdd('grin', -2); relAdd('anchor', 1); return 'Chet reads it live with a straight face. Somewhere out at the Junkyard, a pirate who was hiding very successfully stops hiding very successfully. Grin will hear about this.'; } },
+  { id: 'dusty', label: "The champion's dirty fuel", pay: 80, ok: () => G.flags.did_dusty_secret && !G.flags.dustyScandal, go: () => { G.flags.dustyScandal = 1; G.dusty.money -= 120; G.dusty.respect -= 3; relAdd('dusty', -3); relAdd('rhonda', 2); relAdd('anchor', 2); return 'BREAKING: THREE-TIME CHAMPION FUELS UP ON PIRATE GAS. Chet does the voice of Dusty. It is not a good voice. Out at the Speed Shop, Rocket Rhonda is reportedly dancing.'; } },
+  { id: 'tiara', label: 'Honest trucker returns tiara', pay: 30, ok: () => G.flags.tiaraReturned, go: () => { G.respect += 1; relAdd('anchor', 1); return 'A heartwarming segment. Chet tears up on cue. Your mother calls in. You don\'t have a mother in this system. Somebody\'s mother calls in.'; } },
+  { id: 'hat', label: "The Governor's hat was in a wreck", pay: 40, ok: () => G.missions.hat && G.missions.hat.status === 'done', go: () => { relAdd('gov', -2); relAdd('anchor', 2); return 'HATGATE. Governor Pomp issues a forty-page denial, written on the back of the hat. He will not forget who leaked it.'; } },
+  { id: 'sauce', label: 'The sauce war', pay: 35, ok: () => G.flags.sauceDone, go: () => { relAdd('anchor', 1); return 'Chet hosts a live taste test. He tries the Scorch Sauce and is off the air for the rest of the hour.'; } },
+  { id: 'heist', label: 'Who robbed the Lucky Seven', pay: 90, ok: () => G.flags.bigScore, go: () => { relAdd('vance', -3); relAdd('gov', -2); relAdd('anchor', 2); G.flags.wanted = 1; return 'You sell it anonymously. Chet calls you "a source close to the vault." The Port patrol watches the broadcast twice, then starts watching the lanes. Carefully. For you.'; } },
+];
+POI_ACTS[10] = SCOOPS.map(sc => ({ id: 's_' + sc.id, label: 'Sell a scoop: ' + sc.label, note: `+${sc.pay} cr · somebody won't like it`, ok: () => !G.flags['scoop_' + sc.id] && sc.ok(), hide: () => !sc.ok(),
+  go: () => { G.flags['scoop_' + sc.id] = 1; G.money += sc.pay; story(`Sold GNN the scoop: "${sc.label}". +${sc.pay} cr.`); return sc.go(); } }));
+ENC.pulled_over = PULLED_OVER;
 const taxDue = () => Math.max(15, Math.round(G.money * 0.1));
 ENC.royal_guard = { who: 'envoy', weight: () => paintIs('purple') && (hasItem('jewel') || hasItem('tiara')) && once('royal_guard') ? 4 : 0, title: 'A royal escort pulls alongside',
   text: () => 'Two gilded patrol ships flank your purple rig. Their captain squints at the jewel humming in your hold, then at your paint, then bows deeply. "Your Grace. We did not know you were traveling incognito."',
@@ -1833,7 +1987,7 @@ ENC.royal_guard = { who: 'envoy', weight: () => paintIs('purple') && (hasItem('j
     { label: 'Wave regally', note: '+50 cr "travel stipend" · +2 respect', go: () => { G.flags.did_royal_guard = 1; return fx({ money: 50, respect: 2 }, 'You wave the way you imagine royalty waves. They escort you halfway across the system and press a purse of credits on you "for refreshments."', 'Was mistaken for royalty by the Duchess\'s escort. Did not correct them.'); } },
     { label: 'Admit you drive a truck', note: '+respect', go: () => { G.flags.did_royal_guard = 1; return fx({ respect: 1, rel: { gov: 1 } }, 'The captain blushes to the tips of her ears. "An honest trucker! Rarer than royalty." He salutes you anyway.'); } }] };
 const fanKnows = () => G.respect >= 10 && !paintIs('teal');   // teal rigs get mistaken for Dusty
-const FLIGHT_ENC = ['royal_guard', 'grin_rescue', 'pirates', 'dusty_race', 'customs', 'hitch', 'debris', 'salvage', 'space_whale', 'stranded_family', 'mime', 'cop_chase', 'radio_quiz', 'ghost_ship', 'traffic_jam', 'love_letter', 'tax_man', 'pirate_job', 'dusty_breakdown', 'meteors', 'fan', 'mutineers', 'dusty_secret', 'duchess_envoy'];
+const FLIGHT_ENC = ['rhonda_dusty', 'royal_guard', 'grin_rescue', 'pirates', 'dusty_race', 'customs', 'hitch', 'debris', 'salvage', 'space_whale', 'stranded_family', 'mime', 'cop_chase', 'radio_quiz', 'ghost_ship', 'traffic_jam', 'love_letter', 'tax_man', 'pirate_job', 'dusty_breakdown', 'meteors', 'fan', 'mutineers', 'dusty_secret', 'duchess_envoy'];
 
 // ---- things that happen while you're docked ----
 const DOCK_ENC = {
@@ -2117,7 +2271,7 @@ function scenePlate(key) {
   if (im === undefined) { im = SCENE_IMG[key] = new Image(); im.onerror = () => { SCENE_IMG[key] = null; }; im.src = `art/scenes/${key}.png`; }
   return im && im.complete && im.naturalWidth ? im : null;
 }
-const POI_PLATE = { 3: 'pip', 4: 'scorch', 5: 'valiant', 6: 'earl', 7: 'comet', 8: 'casino' };
+const POI_PLATE = { 3: 'pip', 4: 'scorch', 5: 'valiant', 6: 'earl', 7: 'comet', 8: 'casino', 9: 'rhonda', 10: 'gnn' };
 function tvLockup(c, t, W, H, id) {   // the brief's layout: portrait circle left (art 75,42 r34), name plate lower right, your rig upper right
   const who = ENC[id] ? ENC[id].who : 'terry', img = portraitImg(who), y = 84 + Math.round(Math.sin(t * 2.2) * 2) * 2;
   c.save(); c.beginPath(); c.arc(150, y, 62, 0, TAU); c.clip(); if (img.complete) c.drawImage(img, 88, y - 62, 124, 124); c.restore();
@@ -2440,6 +2594,7 @@ function rigHull(R) {   // fill in hull fields on rigs saved before the forge (w
 const NPC_HULL = {
   dusty: { hullType: 'fighter', hullSeed: 412, decal: 'stripes', hex: '#2a8c83', trim: '#f0b43a', glass: '#8ce6ff', engine: '#599eff' },
   rhonda: { hullType: 'fighter', hullSeed: 77, decal: 'flames', hex: '#e46a9c', trim: '#f6ecd6', glass: '#fff5b8', engine: '#e4472d' },
+  patrol: { hullType: 'fighter', hullSeed: 901, decal: 'stripes', hex: '#2d4fae', trim: '#f6ecd6', glass: '#8ce6ff', engine: '#5aa0ff' },
   pete: { hullType: 'bomber', hullSeed: 233, decal: 'none', hex: '#f0b43a', trim: '#6f6b5f', glass: '#a5dccb', engine: '#f0b43a' },
 };
 function npcHull(name, hex, trim) {
@@ -2848,7 +3003,8 @@ const ACH = {
   quest3: ['Errand Runner', 'Three favors done. People have started calling you when they need things moved. Mostly sofas.', 'Reward: more errands.'],
   royalty: ['Your Grace', 'Mistaken for royalty, and you did not correct anyone. The navigator respects the hustle.', 'Reward: a bow, received.'],
   sunlap: ['Scenic Route', 'You went all the way around the sun. Twice. In one trip. The cargo has asked if you are lost. You have told the cargo to mind its own business.', 'Reward: a tan on both sides, and a navigator who has stopped making eye contact.'],
-  spin: ['Spin Move', 'A full loop-de-loop in under six seconds. You shouted the name of the move out loud, didn\'t you. The cabin mic heard you.', 'Reward: mild nausea, and the respect of anyone who names their own moves.'],
+  outran: ['Lights in the Mirror', 'You outran a Port patrol skiff. In a cargo rig. With cargo in it.', 'Reward: a ticket you will never have to pay, framed.'],
+  spin: ['SPIN MOVE!', 'A full loop-de-loop in under six seconds. You shouted the name of the move out loud, didn\'t you. The cabin mic heard you.', 'Reward: mild nausea, and the respect of anyone who names their own moves.'],
   ghost: ['Ghost Hunter', 'You boarded a haunted freighter on purpose. The navigator is reconsidering who it works for.', 'Reward: a deep, quiet unease.'],
 };
 // Many achievements fire straight from what goes into the road stories.
@@ -2888,13 +3044,17 @@ const ALMANAC = [
   'The Valiant was the finest freighter of her day. Her day was a Tuesday, and it ended badly.',
   'Little Pickle is a planet. This is the most flattering thing that can be said about it, and Earl says it often.',
   "Comet Camp orbits the sun backwards, on the theory that if you can't get ahead you may as well get behind. It is the calmest place in the system, which nobody finds calming.",
+  // 9 and 10 are added after the array
   'The Lucky Seven Casino has never had a winner. This is not technically a crime, because Velvet Vance wrote the law. In velvet.',
 ];
+ALMANAC[9] = "Rhonda's Speed Shop is the fastest garage in the system, a claim it has never been able to prove, because Dusty Valentine keeps getting there first.";
+ALMANAC[10] = 'GNN Tower broadcasts news to the whole system around the clock. About a third of it has happened. The rest is being worked on.';
 
 // ---- the navigator's running commentary: rate-limited, never repeats until a pool runs dry ----
 const NAV_LINES = {
   launch: ['Engines lit. Try not to hit anything famous.', "And we're off. Statistically, most of you comes back.", 'Burn complete. The navigator accepts no responsibility for what happens next.', 'Launching. Please keep your arms inside the vacuum.', 'Off we go. The navigator has done the math. The math are nervous.'],
   arrive: ['Docked. Nobody died. The navigator is as surprised as you.', 'Arrived. You may now unclench.', 'Docking complete. That was the easy part. The people are the hard part.', 'We have arrived. The navigator will be accepting compliments in the usual manner.', 'Docked. Do try to make friends. Or at least fewer enemies.'],
+  chase: ['Patrol on our tail. The navigator suggests going faster, which is also its suggestion for most things.', 'Lights behind us. Dock before they catch up, or burn hard and lose them.'],
   lowfuel: ['Fuel is low. The navigator recommends not running out, as a general strategy.', 'Fuel warning. You are now driving on vibes.', 'The tank is mostly air. Expensive air. Find a pump.'],
   lowhull: ["Hull integrity is now best described as 'decorative.' Find a mechanic.", 'Your hull is held together by optimism. Optimism is not structural.', 'The hull is making a noise. The navigator would describe the noise as "final."'],
   lateRisk: ['Your delivery is due in five seconds. The navigator is not saying panic. The navigator is thinking it, loudly.', 'Clock check: almost late. Your client is already rehearsing their disappointed face.'],
@@ -3144,7 +3304,7 @@ function navHtml() {
         <div class="meta">arrive in ${r.arrive.toFixed(1)}s · ${r.delay ? 'burn in ' + r.delay + 's' : 'burn now'}${late ? ' · <b class="neg">LATE</b>' : ''}</div>
         <small>${r.improvised ? 'The only way the basic navigator could find.' : L.blurb}${poor ? ' Not enough fuel.' : ''}</small></div>`;
     }).join('');
-    body = cards ? (G.sel && G.routes[G.sel] ? plotStrip(G.routes[G.sel], G.sel) : '') + cards : `<p class="note">No route to ${placeShort(G.dest)} right now. Physics is being difficult. Kill some time and ask again.</p>`;
+    body = cards ? cards : `<p class="note">No route to ${placeShort(G.dest)} right now. Physics is being difficult. Kill some time and ask again.</p>`;
   }
   return `<div class="dests">${dests}</div>${sigs}${body}`;
 }
@@ -3221,13 +3381,26 @@ function hudSvc(kind) {
   const c = Math.ceil((100 - G.hull) * fixPrice());
   return `<button class="gsv" data-act="repair" ${G.money < fixPrice() || lock ? 'disabled' : ''}>REPAIR · ${c} cr</button>`;
 }
+// Gear you've earned, as chips on the ship panel, so you can see at a glance what's bolted on.
+function gearChips() {
+  const g = [G.flags.nitro && ['Nitro', 'Your next launch burns 30% less fuel.'], G.up.slicks && ['Racing slicks', 'Race purses pay 25% more.'], G.up.hollis && ['Hollis', 'Fuel and repairs cost 20% less.'], G.up.qcd && ['Q.U.A.C.K.', 'Routes cost a quarter less fuel. It rounds down.'], hasEar() && ["Sprocket's Ear", 'Unknown signals tell you what they sound like.'], G.parts.tank && ['Long tank', '+30 fuel capacity'], G.parts.rack && ['Hold rack', '+2 hold slots'], G.parts.bumper && ['Bumper armor', '30% less hull damage']].filter(Boolean);
+  return g.length ? `<div class="gear">${g.map(([n, t]) => `<span class="gchip" title="${t}">${n}</span>`).join('')}</div>` : '';
+}
+// A big card that slams onto the map for moments that should stand out: a new day, new gear.
+function bigBanner(big, small, color = '#f0b43a', sound = 'newday') {
+  let el = document.getElementById('bigban'); if (!el) { el = document.createElement('div'); el.id = 'bigban'; document.body.appendChild(el); }
+  el.innerHTML = `<div class="bb-in" style="--bc:${color}"><div class="bb-big">${big}</div><div class="bb-small">${small}</div></div>`;
+  el.className = ''; void el.offsetWidth; el.className = 'on';
+  clearTimeout(bigBanner.t); bigBanner.t = setTimeout(() => { el.className = ''; }, 3200);
+  if (sfx[sound]) sfx[sound]();
+}
 function renderHud() {
   const c = G.cargo, p = G.passenger, rk = rankOf(G.respect);
   document.getElementById('hudTop').innerHTML = `
     <div class="tbcol"><div class="tb tb-status"><span class="hi">${HI.status}</span><div><div class="tl">YOUR SHIP: <b class="shipnm">${RIG.name.toUpperCase()}</b></div><div class="status" id="status">${statusHtml()}</div>
       <div class="gauge"><span>FUEL</span><div class="track"><div class="fill fuel" id="fuelFill"></div></div><span id="fuelTxt"></span>${hudSvc('fuel')}</div>
       <div class="gauge"><span>HULL</span><div class="track"><div class="fill hull" id="hullFill"></div></div><span id="hullTxt"></span>${hudSvc('hull')}</div>
-      <div class="pred">Navigator knows <b id="lanesTxt">${LANE_ORDER.filter(laneOpen).length} of 4</b> lanes${burnErr() > 0.01 ? ' · <span class="neg">hull wobble</span>' : ''}</div></div></div>
+      <div class="pred">Navigator knows <b id="lanesTxt">${LANE_ORDER.filter(laneOpen).length} of 4</b> lanes${burnErr() > 0.01 ? ' · <span class="neg">hull wobble</span>' : ''}</div>${gearChips()}</div></div>
     <div class="tbrow"><div class="tb tb-credits"><span class="hi">${HI.credits}</span><div><div class="tl">CREDITS</div><div class="big" id="money"></div></div></div>
     <div class="tb tb-respect" title="Season points = credits + 15 × respect"><span class="hi">${HI.respect}</span><div><div class="tl">RESPECT</div><div class="big"><span id="resp"></span> <small>${rk.name}</small></div>${rk.next ? `<div class="tv2">${rk.next[1]} at ${rk.next[0]}</div>` : ''}</div></div>
     </div></div><div class="tb tb-cargo"><span class="hi">${HI.cargo}</span><div><div class="tl">CARGO${c && c.double ? ' <span class="loads">2 LOADS</span>' : ''}</div>${c ? (c.double ? [c, c.double].map((r, k) => `<div class="tv1 load"><i class="crate">${k + 1}</i><b>${r.name}</b><span class="lp">${r.pay} cr</span>${r.shady ? '<span class="tag shady">SHADY</span>' : ''}</div>`).join('') + '<div class="tv2 over">OVERLOADED · more likely to meet trouble</div>' : `<div class="tv1"><b>${c.name}</b>${c.shady ? '<span class="tag shady">SHADY</span>' : ''}</div>`) + `<div class="tv2">to ${STN[c.to].short} · ${c.pay + (c.double ? c.double.pay : 0)} cr · <span id="due"></span></div>` : '<div class="tv1">Empty</div><div class="tv2">Take a job at a dock</div>'}${aboard().length ? `<div class="aboard"><span class="ab-l">ABOARD</span>${aboard().map(m => `<span class="mini${m.hot ? ' hot' : ''}" title="${m.name} · ${m.tag}">${portrait(m.face)}</span>`).join('')}${aboard().length === 1 ? `<span class="ab-n">${aboard()[0].name}${p && p.known ? ' <span class="neg">WANTED</span>' : ''}</span>` : ''}</div>` : ''}</div>
@@ -3243,12 +3416,33 @@ function renderHud() {
     <div class="camctl">${[['ship', 'Ship', 'F'], ['system', 'Sun', 'C']].map(([m, l, k]) => `<button class="btn ${cam.mode === m ? 'on' : ''}" data-cam="${m}" title="Key ${k}">${l}</button>`).join('')}<button class="btn" data-cam="rotL" title="Key Q">⟲</button><button class="btn" data-cam="rotR" title="Key E">⟳</button><button class="btn" data-cam="out" title="Key −">−</button><button class="btn" data-cam="in" title="Key +">+</button></div>
     <div class="camctl">${MAIN.map(i => `<button class="btn ${cam.mode === 'dock' && cam.dock === i ? 'on' : ''}" data-cam="dock" data-arg="${i}">${STN[i].short.replace('the ', '')}</button>`).join('')}</div>`;
 }
+// Is this item wanted for a favor? Then the hold says so, so you don't sell it by accident.
+function wantedFor(id) {
+  for (const M of MISSIONS) { const m = G.missions[M.id]; if (m && m.status === 'done') continue; if (!(M.take || []).includes(id) || !found(M.giver)) continue;
+    return `${CHAR[STN[M.giver].who].name} wants it for "${M.title}"${m ? '' : ' (not started yet)'}`; }
+  if (id === 'junk' && !hasEar()) return null;
+  return null;
+}
+// Stuck with too little fuel and nowhere to buy it (the Wreck sells none)? Once a season, feed the hold to the engine.
+const stranded = () => G.at >= 0 && !STN[G.at].fuel && G.fuel < 30 && !(G.at === 7 && (hasItem('ice') || G.money >= 10)) && !G.flags.siphoned;   // nowhere to buy fuel and nothing to melt
+function siphonBtn(lock) {
+  if (!stranded()) return '';
+  return `<button class="btn hot" data-act="siphon" ${lock}>${G.at === 5 ? 'Let Hollis hotwire the reactor' : 'Ask the monks for a miracle'}<small>free · once a season · gets you out of a bind</small></button>`;
+}
+function siphon() {
+  if (!stranded()) return; G.flags.siphoned = 1;
+  const gain = Math.min(tankMax() - G.fuel, 45); G.fuel += gain; sfx.refuel(gain / tankMax());
+  story(`Got stranded at ${STN[G.at].short} with an empty tank. ${G.at === 5 ? 'Hollis spent the last of the Valiant\'s reactor on me.' : 'The monks found some fuel. Nobody will say where.'} +${gain} fuel.`);
+  G.greeting = G.at === 5 ? `Hollis flickers. "Hold on. The Valiant's reactor has about four seconds of life left in it. Let's spend them on you." The lights dim across the whole wreck. Your tank glugs. +${gain} fuel. "Don't get stuck here again. That was the last four seconds."`
+    : `A monk opens one eye, sighs, and floats into the back. There is a long silence and a faint glugging. +${gain} fuel. "That was the only miracle we keep in stock. It will not be restocked this season."`;
+}
 function holdHtml() {
   const docked = G.mode === 'docked' && G.at >= 0, who = docked ? STN[G.at].who : null;
   if (!G.hold.length) return '<section class="hold"><h2>an empty hold</h2><p>Out in the lanes you\'ll run into things worth grabbing: junk, mostly, and sometimes trouble. Sell it, gift it to someone who\'ll love it, or use it to talk your way out of a jam.</p></section>';
   return `<section class="hold"><div class="dim" style="margin-bottom:8px">${G.hold.length} of ${holdMax()} slots · ${docked ? `prices and gifts at ${STN[G.at].name}` : 'dock somewhere to sell or gift'}</div>${G.hold.map((it, k) => {
     const I = ITEMS[it.id], pr = docked ? priceAt(it, G.at) : 0, lk = docked ? likesAt(it, G.at) : 0;
-    return `<div class="item"><span class="ico">${itemIcon(I.icon)}</span><div class="it-body"><b>${it.name}</b><div class="it-desc">${it.note}</div><div class="it-act">${docked && pr ? `<button class="btn" data-act="sell" data-arg="${k}">Sell · ${pr} cr</button>` : ''}${docked && lk ? `<button class="btn hot" data-act="gift" data-arg="${k}">Gift to ${CHAR[who].name.split(' ').pop()}</button>` : ''}${I.use ? `<button class="btn" data-act="use" data-arg="${k}">${I.useLabel}</button>` : ''}<button class="btn ghost" data-act="toss" data-arg="${k}">Toss</button></div></div></div>`;
+    const want = wantedFor(it.id);
+    return `<div class="item"><span class="ico">${itemIcon(I.icon)}</span><div class="it-body"><b>${it.name}</b>${want ? `<div class="it-want">KEEP IT · ${want}</div>` : ''}<div class="it-desc">${it.note}</div><div class="it-act">${docked && pr ? `<button class="btn" data-act="sell" data-arg="${k}">Sell · ${pr} cr</button>` : ''}${docked && lk ? `<button class="btn hot" data-act="gift" data-arg="${k}">Gift to ${CHAR[who].name.split(' ').pop()}</button>` : ''}${I.use ? `<button class="btn" data-act="use" data-arg="${k}">${I.useLabel}</button>` : ''}<button class="btn ghost" data-act="toss" data-arg="${k}">Toss</button></div></div></div>`;
   }).join('')}</section>`;
 }
 function offerRows(lock) {
@@ -3266,7 +3460,7 @@ function poiPanel() {
     ${fold('almanac', "TRUCKER'S ALMANAC", '', `<div class="almanac">${ALMANAC[i]}</div>`, false)}
     ${G.offers.length ? fold('jobs', 'JOB BOARD', `${G.offers.filter(o => !o.taken).length} open`, offerRows(lock), true) : ''}
     ${fold('nav', 'NAVIGATOR', navSummary(), navHtml(), true)}
-    ${fold('services', 'SERVICES', [st.fuel ? `fuel ${fuelCost} cr` : '', st.fix ? `hull ${fixCost} cr` : ''].filter(Boolean).join(' · ') || 'kill time', `<div class="svc">${st.fuel ? `<button class="btn" data-act="refuel" ${G.fuel >= tankMax() || G.money < fp || lock ? 'disabled' : ''}>Fill the tank<small>${fuelCost} cr · ${fp} cr/unit</small></button>` : ''}${st.fix ? `<button class="btn" data-act="repair" ${G.hull >= 100 || G.money < fixPrice() || lock ? 'disabled' : ''}>Patch the hull<small>${fixCost} cr to 100%</small></button>` : ''}<button class="btn" data-act="rest" ${lock}>Kill time<small>wait 3s for the planets</small></button></div>`, false)}
+    ${fold('services', 'SERVICES', [st.fuel ? `fuel ${fuelCost} cr` : '', st.fix ? `hull ${fixCost} cr` : ''].filter(Boolean).join(' · ') || 'kill time', `<div class="svc">${siphonBtn(lock)}${st.fuel ? `<button class="btn" data-act="refuel" ${G.fuel >= tankMax() || G.money < fp || lock ? 'disabled' : ''}>Fill the tank<small>${fuelCost} cr · ${fp} cr/unit</small></button>` : ''}${st.fix ? `<button class="btn" data-act="repair" ${G.hull >= 100 || G.money < fixPrice() || lock ? 'disabled' : ''}>Patch the hull<small>${fixCost} cr to 100%</small></button>` : ''}<button class="btn" data-act="rest" ${lock}>Kill time<small>wait 3s for the planets</small></button></div>`, false)}
     </section>`;
 }
 function renderPanel() {
@@ -3282,7 +3476,7 @@ function renderPanel() {
     const counter = REGULARS[G.at].map(r => `<div class="reg"><span class="mini">${portrait(r.face)}</span><div><b>${r.name}</b><br>${(G.visit.lines = G.visit.lines || {})[r.id] || (G.visit.lines[r.id] = regularLine(r))}</div></div>`).join('')
       + (p && G.at === 1 ? `<div class="row" style="margin-top:8px"><button class="btn" data-act="turnin" ${lock}>Turn in ${p.name}<small>${p.known ? '60 cr bounty, if the rumors are true' : 'on a hunch'}</small></button></div>` : '');
     const jobs = G.offers.map((o, i) => `<div class="offer ${o.taken ? 'taken' : ''}"><div><b class="nm">${o.name}</b>${o.shady ? '<span class="tag shady">SHADY</span>' : ''}${o.official ? '<span class="tag off">OFFICIAL</span>' : ''}${o.far ? '<span class="tag far">OUTER RUN</span>' : ''}${o.taken && G.rel.dusty <= -2 && i === 0 ? '<span class="tag dusty">DUSTY TOOK IT</span>' : ''}<div class="meta">to ${STN[o.to].short} · <b>${o.pay} cr</b> · due in ${Math.max(0, Math.round(o.due - G.T))}s</div></div>${jobBtn(o, i, lock)}</div>`).join('');
-    const services = `<div class="svc">
+    const services = `<div class="svc">${siphonBtn(lock)}
         <button class="btn" data-act="refuel" ${G.fuel >= tankMax() || G.money < fp || lock ? 'disabled' : ''}>Fill the tank<small>${fuelCost} cr · ${fp} cr/unit</small></button>
         <button class="btn" data-act="repair" ${G.hull >= 100 || G.money < fixPrice() || lock ? 'disabled' : ''}>Patch the hull<small>${fixCost} cr to 100%</small></button>
         <button class="btn" data-act="rest" ${lock}>Kill time<small>wait 3s for the planets</small></button></div>`;
@@ -3346,7 +3540,7 @@ function floater(text, good, anchorId) {
 function updateLive() {
   const $ = id => document.getElementById(id);
   const m = Math.round(G.money);
-  if (lastMoney != null && m !== lastMoney) { const d = m - lastMoney; floater((d > 0 ? '+' : '−') + Math.abs(d) + ' cr', d > 0, 'money'); (d > 0 ? sfx.chaching : sfx.lose)(); }
+  if (lastMoney != null && m !== lastMoney) { const d = m - lastMoney; floater((d > 0 ? '+' : '−') + Math.abs(d) + ' cr', d > 0, 'money'); (d > 0 ? sfx.chaching : sfx.spend)(); }
   if (lastResp != null && G.respect !== lastResp) { const d = G.respect - lastResp; floater((d > 0 ? '+' : '−') + Math.abs(d) + ' respect', d > 0, 'resp'); }
   const ln = LANE_ORDER.filter(laneOpen).length;
   if (lastLanes != null && ln > lastLanes) { floater('+' + (ln - lastLanes) + ' lane', true, 'lanesTxt'); sfx.deliver(); }
@@ -3357,7 +3551,7 @@ function updateLive() {
   $('scMe').textContent = me; $('scDu').textContent = du;
   $('barMe').style.width = Math.max(0, me / mx * 100) + '%'; $('barDu').style.width = Math.max(0, du / mx * 100) + '%';
   const fs = fuelShown();
-  $('fuelFill').style.width = (fs / tankMax() * 100) + '%'; $('fuelTxt').textContent = Math.round(fs);
+  $('fuelFill').style.width = Math.min(100, fs / tankMax() * 100) + '%'; $('fuelTxt').textContent = Math.round(fs);
   $('hullFill').style.width = G.hull + '%'; $('hullFill').className = 'fill hull' + (G.hull < 40 ? ' low' : ''); $('hullTxt').textContent = Math.round(G.hull) + '%';
   if (G.cargo && $('due')) { const left = Math.min(G.cargo.due, G.cargo.double ? G.cargo.double.due : Infinity) - G.T; $('due').innerHTML = left >= 0 ? `due in ${Math.ceil(left)}s` : '<b class="neg">LATE</b>'; }
   if ($('progFill')) $('progFill').style.width = (G.progress * 100) + '%';
@@ -3463,12 +3657,16 @@ const sfx = {
   deliver: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.07, 0.14, 'square', 0.03)),
   late: () => tone(260, 0, 0.32, 'square', 0.045, 150),
   chaching: () => { noise(0, 0.07, 0.12, 5000); tone(2093, 0.04, 0.12, 'triangle', 0.05); tone(1568, 0.12, 0.45, 'triangle', 0.06); },
+  spend: () => [0, 0.06, 0.13, 0.17].forEach((t0, i) => { tone(2350 - i * 160 + Math.random() * 180, t0, 0.07, 'triangle', 0.03, 1900 - i * 120); noise(t0, 0.025, 0.035, 6500); }),   // coins dropping onto a counter
   lose: () => [392, 330, 247].forEach((f, i) => tone(f, i * 0.13, 0.2, 'square', 0.03)),
   alert: () => [988, 740, 988, 1319].forEach((f, i) => tone(f, i * 0.11, 0.1, 'square', 0.035)),
   crash: () => { noise(0, 0.6, 0.3, 250); tone(90, 0, 0.5, 'sawtooth', 0.06, 35); },
   wobble: () => tone(180, 0, 0.25, 'sawtooth', 0.04, 120),
   fix: () => { noise(0, 0.25, 0.07, 1200); tone(660, 0, 0.12, 'triangle', 0.05, 880); },
   card: () => noise(0, 0.05, 0.1, 2500),
+  siren: () => { for (let i = 0; i < 4; i++) { tone(960, i * 0.36, 0.17, 'square', 0.03); tone(720, i * 0.36 + 0.18, 0.17, 'square', 0.03); } },
+  newday: () => { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.07, 0.18, 'square', 0.03)); noise(0.36, 0.25, 0.05, 5000); },
+  gear: () => { [392, 523, 659, 784].forEach((f, i) => tone(f, i * 0.06, 0.2, 'triangle', 0.06)); tone(1568, 0.3, 0.5, 'triangle', 0.05); },
   ach: () => { [659, 988, 1319].forEach((f, i) => tone(f, i * 0.09, 0.16, 'triangle', 0.05)); noise(0.27, 0.15, 0.05, 6000); },
   pickup: () => [660, 880, 1320].forEach((f, i) => tone(f, i * 0.06, 0.12, 'triangle', 0.05)),
   // the pump: nozzle clunk, a run of glugs climbing in pitch as the tank fills, then the auto shut-off click
@@ -4293,6 +4491,42 @@ function sprComet(g, c) {   // the camp rides an icy nucleus; its tail always st
 // Casino: every few seconds the three reels spin and stop one after another; now and then it hits 777 and the marquee goes wild
 const REEL = { 7: [['rrr', '..r', '.r.', '.r.', '.r.'], ['rr', '.r', '.r'], 'r'], bar: [['...', 'ggg', 'iii', 'ggg', '...'], ['..', 'gg', '..'], 'g'], cherry: [['..G', '.GG', 'G.G', 'r.r', 'r.r'], ['.G', 'rr', 'rr'], 'p'], bell: [['.g.', 'ggg', 'ggg', 'ggg', '.k.'], ['gg', 'gg', '.g'], 'y'] };
 const REEL_KEYS = ['7', 'bar', 'cherry', 'bell'];
+// Pixel sprites for the two newest outposts: paint a cell grid, then ring every filled cell with a dark outline.
+function sprCells(W, H, paint) {
+  const A = []; for (let y = 0; y < H; y++) A.push(new Array(W).fill(null));
+  paint((x, y, col) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < W && y < H) A[y][x] = col; });
+  const [tc, tg] = sprTmp(W, H); tg.clearRect(0, 0, W, H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    let col = A[y][x];
+    if (!col && ((A[y - 1] && A[y - 1][x]) || (A[y + 1] && A[y + 1][x]) || A[y][x - 1] || A[y][x + 1])) col = '#08080f';
+    if (col) { tg.fillStyle = col; tg.fillRect(x, y, 1, 1); }
+  }
+  return tc;
+}
+// Rhonda's Speed Shop: a lumpy asteroid with a pink garage on top, a checkered band and a beacon that blinks like a starting light
+function sprRhonda(g, c) {
+  const L = sprLod(), t = nowS(), S = [8, 13, 20][L], W = S + 4, H = Math.round(S * 1.1) + 4;
+  sprStamp(g, sprCells(W, H, set => {
+    const cx = W / 2, by = H - 2, rx = S * 0.5, ry = Math.max(2, S * 0.22);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - (by - ry)) / ry; if (dx * dx + dy * dy <= 1 && y >= by - ry * 1.2) set(x, y, (x < cx && y < by - ry * 0.6) ? '#9a9a9a' : '#6f6b5f'); }
+    const gw = Math.max(4, Math.round(S * 0.62)), gh = Math.max(3, Math.round(S * 0.42)), gx = Math.round(cx - gw / 2), gy = Math.round(by - ry * 1.5 - gh);
+    for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) set(gx + x, gy + y, y === 0 ? ((x + Math.floor(t * 4)) % 2 ? '#1d1b22' : '#f6ecd6') : (L && y > gh * 0.4 && x > gw * 0.25 && x < gw * 0.75) ? (y % 2 ? '#c9bfa9' : '#f6ecd6') : x < gw / 2 ? '#e46a9c' : '#c44f83');
+    set(gx + gw - 1, gy - 1, '#9a9a9a'); if (L) set(gx + gw - 1, gy - 2, '#9a9a9a');
+    set(gx + gw - 1, gy - (L ? 3 : 2), ['#e4472d', '#f0b43a', '#8cc63f'][Math.floor(t * 1.5) % 3]);
+  }), c);
+}
+// GNN Tower: a satellite with two solar wings, a dish on top and an ON AIR light that never goes off for long
+function sprGNN(g, c) {
+  const L = sprLod(), t = nowS(), S = [8, 13, 20][L], W = Math.round(S * 1.9) + 4, H = S + 4;
+  sprStamp(g, sprCells(W, H, set => {
+    const cx = Math.floor(W / 2), cy = Math.floor(H / 2) + 1, bw = Math.max(2, Math.round(S * 0.32)), bh = Math.max(3, Math.round(S * 0.55)), pw = Math.round(S * 0.62), ph = Math.max(2, Math.round(S * 0.28));
+    for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) set(cx - (bw >> 1) + x, cy - (bh >> 1) + y, x < bw / 2 ? '#3fae9f' : '#2a8c83');
+    for (const sd of [-1, 1]) { const x0 = sd < 0 ? cx - (bw >> 1) - 1 - pw : cx - (bw >> 1) + bw + 1; set(sd < 0 ? x0 + pw : x0 - 1, cy, '#9a9a9a');
+      for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) set(x0 + x, cy - (ph >> 1) + y, L && (x % 3 === 2 || y % 3 === 2) ? '#8ce6ff' : '#2d4fae'); }
+    const dy = cy - (bh >> 1) - 1; set(cx, dy, '#9a9a9a'); for (let x = -Math.max(1, S >> 3); x <= Math.max(1, S >> 3); x++) set(cx + x, dy - 1 - (Math.abs(x) < 1 ? 0 : 0), '#f6ecd6');
+    set(cx + (bw >> 1), cy + (bh >> 1) - 1, (Math.sin(t * 5) > -0.6) ? '#e4472d' : '#5a1a10');
+  }), c);
+}
 function sprCasino(g, c) {
   const L = sprLod(), t = nowS(), cyc = Math.floor(t / 6), ph = t - cyc * 6, h = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const jackpot = h(cyc) < 0.2, flash = jackpot && ph > 1.3;
@@ -4440,7 +4674,10 @@ function updateCamera(real) {
   const p = shipPos(), R = Math.max(600, G.ship ? Math.hypot(p[0], p[1]) + 90 : 0);
   cam.zFit = fitZoom(600);
   let f = [0, 0], z = fitZoom(R);
-  if (cam.mode === 'ship') { f = p; z = cam.zFit * 3; }
+  if (cam.auto && (!G.ship || cam.mode !== 'ship')) { cam.auto = null; if (cam.mode === 'ship') { if (G.at >= 0) { cam.mode = 'dock'; cam.dock = G.at; cam.zoomMul = clamp(cam.zoom / (cam.zFit * 3.2), 0.35, 4); } else { cam.mode = 'system'; cam.zoomMul = 1; } try { renderHud(); } catch (e) { } } }   // landed: stay zoomed in on the dock you're at
+  if (cam.mode === 'ship' && cam.auto) {   // auto-follow: wide while you cross the system, closing in as the destination nears
+    const q = stationPos(cam.auto.to, G.T), near = 1 - clamp(Math.hypot(p[0] - q[0], p[1] - q[1]) / cam.auto.d0, 0, 1); f = p; z = cam.zFit * (1.4 + 2.2 * near * near);
+  } else if (cam.mode === 'ship') { f = p; z = cam.zFit * 3; }
   else if (cam.mode === 'dock') { f = stationPos(cam.dock, G.T); z = cam.zFit * 3.2; }
   else if (cam.mode === 'free') { f = cam.free; z = cam.zFit; }
   z *= cam.zoomMul;
@@ -4459,6 +4696,7 @@ function updateCamera(real) {
 const zMulMax = () => cam.mode === 'free' ? 12.8 : 4;   // free pan counts zoom from the whole-system view, so it needs more headroom
 const camLetGo = () => { cam.zoomMul = cam.zoom / cam.zFit; cam.free = [cam.fx, cam.fy]; cam.mode = 'free'; cam.anchor = null; };   // stop following, keep the view exactly where it is
 function camAct(m, arg) {
+  cam.auto = null;   // any camera button means you're driving the view now
   if (m === 'ship' && cam.mode === 'ship') camLetGo();   // clicking a lit target button again lets go of it
   else if (m === 'dock' && cam.mode === 'dock' && cam.dock === +arg) camLetGo();
   else if (m === 'ship' || m === 'system') { cam.mode = m; cam.zoomMul = 1; }
@@ -5131,6 +5369,7 @@ function draw() {
     const x = mx + mx / n * bulge, y = my + my / n * bulge;
     items.push({ y: proj(x, y)[1], draw: () => { const f = FAR(); if (f <= 0.01) return; ctx.globalAlpha = 0.6 * f; rocket(x, y, b[0] - a[0], b[1] - a[1], tr.col, INK, false, 0, tr.hull || (tr.hull = npcHull('hauler' + tr.from + tr.to + Math.round(tr.t0), tr.col))); ctx.globalAlpha = 1; } });
   }
+  if (G.chase) chaseItems(items);
   const dp = dustyPos(); items.push({ y: proj(dp[0], dp[1])[1], draw: () => { rocket(dp[0], dp[1], dp[2], dp[3], '#2a8c83', '#f0b43a', true, 0, NPC_HULL.dusty); const s = proj(dp[0], dp[1]); faded(lodIn(0.6, 0.85), () => label('DUSTY', s[0] + 12, s[1] + 16, '#a5dccb', 11, true)); } });
   if (G.ship) items.push({ y: proj(G.ship.x, G.ship.y)[1] + 0.5, draw: () => { const s = proj(G.ship.x, G.ship.y); label(RIG.name.toUpperCase(), s[0] + 12, s[1] + 18, 'rgba(246,236,214,0.7)', 10.5, true); } });
   if (G.ship) items.push({ y: proj(G.ship.x, G.ship.y)[1], draw: () => { rocket(G.ship.x, G.ship.y, G.ship.vx, G.ship.vy, 'ME', 0, G.mode === 'fly' && simSpeed > 0 ? (G.T - G.lastBurnT < 1.2 ? 2 : 1) : 0); drawAboard(G.ship.x, G.ship.y); } });
@@ -5147,7 +5386,95 @@ function draw() {
   drawCountdown();
 }
 // ---- the outer system: Little Pickle, outposts, unknown signals ----
+// ============================ EARL'S GARDEN ============================
+// Once Earl trusts you (help with the herd, or bring Bessie home), he lends you three beds out back. Plant his mystery seeds,
+// or plant something odd from your hold and see what it turns into. You don't find out what grew until you harvest it.
+const CROPS = {
+  chile: { name: 'Hummingbird Chiles', w: 3, prices: [30, 20, 25], likes: { mabel: 1 }, note: 'They hum when they\'re ripe. These are humming.' },
+  tomato: { name: 'Cargo-Class Tomato', w: 3, prices: [25, 30, 20], likes: { gov: 1 }, note: 'One tomato. It filled a whole crate. Customs logged it as a vehicle.' },
+  corn: { name: 'Moon Corn (Glows)', w: 3, prices: [20, 25, 30], likes: { grin: 1 }, note: 'Glows in the dark. Earl uses an ear of it as a porch light.' },
+  tomatillo: { name: 'Tomatillos, Suspicious', w: 2, prices: [25, 25, 25], likes: {}, note: 'Little green lanterns in paper jackets. Salsa verde, waiting to happen.' },
+  pear: { name: 'Prickly Starfruit', w: 2, prices: [15, 20, 35], likes: { grin: 1 }, note: 'Pink, spiny and sweet. Pirates eat them skin and all, to prove a point.' },
+  squash: { name: 'Antigravity Squash', w: 2, prices: [20, 35, 20], likes: { gov: 1 }, note: 'Weighs less than nothing. It has to be tied down or it leaves.' },
+  sunflower: { name: 'Singing Sunflower', w: 0.8, prices: [40, 40, 40], likes: { mabel: 2 }, note: 'Faces the sun. Sings to it. Badly, and with feeling.' },
+  gold: { name: 'Golden Chile', w: 0.5, prices: [90, 100, 120], likes: { mabel: 2, gov: 1, grin: 1 }, note: 'Earl has grown exactly one of these in forty years. Now you have one too.' },
+  frost: { name: 'Frost Peppers', prices: [35, 25, 20], likes: { mabel: 1 }, note: 'You planted comet ice. It grew peppers that are spicy and freezing at the same time.' },
+  pieplant: { name: 'Pie Plant', prices: [45, 30, 25], likes: { mabel: 3 }, note: 'You planted a pie. A pie grew. It is still warm. Nobody can explain it.' },
+  bolt: { name: 'Bolt Bush', prices: [5, 5, 40], likes: { grin: 1 }, note: 'Grows hex bolts, two washers and, once, a spark plug. The Junkyard pays well.' },
+  eggplant: { name: 'An Actual Egg Plant', prices: [30, 30, 30], likes: { mabel: 1 }, note: 'You planted an egg. A plant grew. It is covered in eggs. Earl has stopped asking.' },
+  cocoa: { name: 'Chocolate Coin Tree', prices: [20, 10, 45], likes: { grin: 2 }, note: 'You planted a pirate doubloon. It grew a little tree of them. Chocolate inside, definitely.' },
+};
+const SEEDABLE = { pepperseed: 'chile', ice: 'frost', solarpie: 'pieplant', junk: 'bolt', egg: 'eggplant', doubloons: 'cocoa' };   // hold oddities and what they turn into
+for (const k in CROPS) { const c = CROPS[k]; ITEMS['g_' + k] = { name: c.name, icon: 'g_' + k, prices: c.prices, likes: c.likes, note: () => c.note }; }
+const EARL_GROW = ['"Patience, partner. Dirt don\'t hurry."', '"Water\'s in. Sun\'s out. Now we wait and pretend we ain\'t curious."', '"Somethin\'s comin\' up. Could be anything. Last time it was a trombone."'];
+const EARL_PICK = ['"Well, I\'ll be."', '"Huh. Never seen that come out of dirt before."', '"That\'s a good one, partner. Don\'t tell the cows."', '"Ain\'t that somethin\'."'];
+const gardenOk = () => !!(G.flags.herded || (G.rel.earl || 0) >= 1 || (G.missions.cow && G.missions.cow.status === 'done'));
+const gardenNow = () => G.garden || (G.garden = { beds: [null, null, null], pick: -1, harvests: 0 });
+function seedCrop() { const pool = Object.entries(CROPS).filter(([, c]) => c.w); let t = Math.random() * pool.reduce((a, [, c]) => a + c.w, 0); for (const [k, c] of pool) { t -= c.w; if (t < 0) return k; } return 'chile'; }
+function gardenAct(a, arg) {
+  const g = gardenNow(), D = CONFIG.dayLength;
+  if (a === 'gcancel') { g.pick = -1; return; }
+  if (a === 'gbed') {
+    const k = +arg, b = g.beds[k];
+    if (!b) { g.pick = g.pick === k ? -1 : k; return; }
+    if (G.T < b.ready) { G.greeting = pick(EARL_GROW) + ` It'll be ready day ${Math.floor(b.ready / D) + 1}.`; return; }
+    if (G.hold.length >= holdMax()) { G.greeting = '"Your hold\'s full, partner. Make some room and it\'ll keep."'; return; }
+    const it = addItem('g_' + b.crop), two = b.crop !== 'gold' && Math.random() < 0.3 && G.hold.length < holdMax() ? addItem('g_' + b.crop) : null;
+    g.beds[k] = null; g.harvests++;
+    if (g.harvests === 1) { relAdd('earl', 1); G.respect += 1; }
+    story(b.crop === 'gold' ? `Grew a Golden Chile in Earl's patch. Earl took his hat off for it.` : `Harvested ${it.name}${two ? ' (two of them)' : ''} from Earl's patch, grown from ${b.seed}.`);
+    G.greeting = `${pick(EARL_PICK)} From ${b.seed}, you pulled up <b>${it.name}</b>${two ? ', and a second one hiding under the leaves' : ''}. ${CROPS[b.crop].note}`;
+    return;
+  }
+  if (a === 'gplant') {
+    const k = g.pick; if (k < 0 || g.beds[k]) return;
+    let crop, seed;
+    if (arg === 'seeds') { if (G.money < 5) return; G.money -= 5; crop = seedCrop(); seed = "Professor Copperfield's Miracle Legumes"; }
+    else { if (!SEEDABLE[arg] || !hasItem(arg)) return; const it = takeItem(arg); crop = SEEDABLE[arg]; seed = 'your ' + it.name; if (arg !== 'pepperseed' && Math.random() < 0.15) crop = seedCrop(); }
+    g.beds[k] = { crop, seed, t: G.T, ready: (Math.floor(G.T / D) + 1) * D }; g.pick = -1;
+    G.greeting = arg === 'seeds' ? '"Professor Copperfield\'s Miracle Legumes. Feller sold me a whole case. Said they\'d grow anything. Didn\'t say what. Come back tomorrow and we\'ll both find out."' : `"You want to plant ${seed}? In the dirt?" Earl looks at you for a long time. "Alright. Your patch."`;
+  }
+}
+function gardenHtml(lock) {
+  if (!gardenOk()) return `<div class="garden"><div class="gh">EARL'S BACK PATCH</div><p class="note">Earl's got a spare patch of dirt out back. Lend him a hand with the herd and it's yours.</p></div>`;
+  const g = gardenNow(), D = CONFIG.dayLength;
+  const beds = g.beds.map((b, k) => {
+    const ready = b && G.T >= b.ready, icon = !b ? GARDEN_ART.dirt() : ready ? GARDEN_ART.grown() : GARDEN_ART.sprout();
+    const title = !b ? (g.pick === k ? 'Pick a seed' : 'Plant') : ready ? 'Harvest' : 'Growing', sub = !b ? 'empty bed' : ready ? 'something came up' : `ready day ${Math.floor(b.ready / D) + 1}`;
+    return `<button class="btn gbed ${g.pick === k ? 'on' : ''} ${ready ? 'ripe' : ''}" data-act="gbed" data-arg="${k}" ${lock}><span class="gpic"><svg viewBox="0 0 40 40">${icon}</svg></span>${title}<small>${sub}</small></button>`;
+  }).join('');
+  let pickH = '';
+  if (g.pick >= 0 && !g.beds[g.pick]) {
+    const odd = [...new Set(G.hold.map(it => it.id).filter(id => SEEDABLE[id]))];
+    pickH = `<div class="svc gpick"><button class="btn" data-act="gplant" data-arg="seeds" ${G.money < 5 || lock ? 'disabled' : ''}>Professor Copperfield's Miracle Legumes<small>5 cr · Earl bought a case off a traveling salesman</small></button>`
+      + odd.map(id => { const it = G.hold.find(x => x.id === id); return `<button class="btn" data-act="gplant" data-arg="${id}" ${lock}>Plant the ${it.name}<small>from your hold · Earl has questions</small></button>`; }).join('')
+      + `<button class="btn ghost" data-act="gcancel">Never mind</button></div>`;
+  }
+  return `<div class="garden"><div class="gh">YOUR PATCH AT EARL'S</div><div class="gbeds">${beds}</div>${pickH}</div>`;
+}
+// Garden art: the three bed states, then one picture per crop (40 x 40, ink outlines like the other hold icons).
+const GARDEN_ART = {
+  dirt: () => `<rect x="5" y="26" width="30" height="8" rx="2" fill="#7a4a2a" stroke="${INK}" stroke-width="2"/><path d="M10 29h3M18 31h3M26 29h3" stroke="#4a2c18" stroke-width="2"/>`,
+  sprout: () => `<rect x="5" y="26" width="30" height="8" rx="2" fill="#7a4a2a" stroke="${INK}" stroke-width="2"/><path d="M20 26v-8" stroke="${INK}" stroke-width="2"/><path d="M20 20q-7-1-8-7q7 0 8 7zM20 18q6-1 8-6q-7 0-8 6z" fill="#8cc63f" stroke="${INK}" stroke-width="2"/>`,
+  grown: () => `<rect x="5" y="28" width="30" height="7" rx="2" fill="#7a4a2a" stroke="${INK}" stroke-width="2"/><path d="M20 28V10" stroke="${INK}" stroke-width="2"/><path d="M20 22q-10-1-12-9q10 0 12 9zM20 18q9-2 11-10q-10 1-11 10zM20 12q-5-2-5-7q5 1 5 7z" fill="#8cc63f" stroke="${INK}" stroke-width="2"/><text x="27" y="31" font-size="10" font-weight="700" fill="#f0b43a">?</text>`,
+  g_chile: o => `<path d="M14 12q-2 14 14 20q-4-10-8-20z" fill="#e4472d" ${o}/><path d="M17 12q0-5 5-6" fill="none" stroke="#2a8c83" stroke-width="3"/><path d="M28 8l3-2M30 12l4 0" stroke="#f0b43a" stroke-width="2"/>`,
+  g_gold: o => `<path d="M14 12q-2 14 14 20q-4-10-8-20z" fill="#f0b43a" ${o}/><path d="M17 12q0-5 5-6" fill="none" stroke="#2a8c83" stroke-width="3"/><path d="M30 8l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#fff5b8"/>`,
+  g_frost: o => `<path d="M14 12q-2 14 14 20q-4-10-8-20z" fill="#8ce6ff" ${o}/><path d="M17 12q0-5 5-6" fill="none" stroke="#2a8c83" stroke-width="3"/><path d="M29 7v6M26 10h6" stroke="#f6ecd6" stroke-width="2"/>`,
+  g_tomato: o => `<circle cx="20" cy="22" r="12" fill="#e4472d" ${o}/><path d="M14 11l6 4 6-4-3 6h-6z" fill="#8cc63f" ${o}/>`,
+  g_tomatillo: o => `<path d="M20 8q13 4 10 18q-4 8-10 8q-6 0-10-8q-3-14 10-18z" fill="#f6ecd6" ${o}/><circle cx="20" cy="24" r="7" fill="#8cc63f" ${o}/>`,
+  g_corn: o => `<ellipse cx="20" cy="18" rx="6" ry="12" fill="#fff5b8" ${o}/><path d="M17 12h6M17 17h6M17 22h6" stroke="#f0b43a" stroke-width="2"/><path d="M14 30q-6-10 0-20M26 30q6-10 0-20" fill="none" stroke="#8cc63f" stroke-width="3"/>`,
+  g_pear: o => `<ellipse cx="20" cy="22" rx="10" ry="12" fill="#e46a9c" ${o}/><path d="M14 16l-3-2M26 16l3-2M13 25l-3 1M27 25l3 1M20 12v-4" stroke="${INK}" stroke-width="2"/>`,
+  g_squash: o => `<path d="M20 10q4 0 4 6q8 2 8 10q0 8-12 8q-12 0-12-8q0-8 8-10q0-6 4-6z" fill="#ef8a2a" ${o}/><path d="M20 10v-4" stroke="#2a8c83" stroke-width="3"/><path d="M6 36h6M28 36h6" stroke="#a5dccb" stroke-width="2"/>`,
+  g_sunflower: o => `<path d="M20 26v12" stroke="#2a8c83" stroke-width="3"/><circle cx="20" cy="16" r="11" fill="#f0b43a" ${o}/><circle cx="20" cy="16" r="5" fill="#7a4a2a" ${o}/><path d="M32 6v7l-3 1" fill="none" stroke="#f6ecd6" stroke-width="2"/>`,
+  g_pieplant: o => `<path d="M20 34V18" stroke="#2a8c83" stroke-width="3"/><path d="M20 26q-8 0-9-6q8 0 9 6z" fill="#8cc63f" ${o}/><path d="M8 18q12-14 24 0z" fill="#f0b43a" ${o}/><path d="M12 15h16" stroke="#e4472d" stroke-width="2"/>`,
+  g_bolt: o => `<circle cx="20" cy="22" r="12" fill="#2a8c83" ${o}/><path d="M14 17l3-2 3 2v3l-3 2-3-2z M22 24l3-2 3 2v3l-3 2-3-2z" fill="#9a9a9a" stroke="${INK}" stroke-width="1.5"/>`,
+  g_eggplant: o => `<path d="M20 34V12" stroke="#2a8c83" stroke-width="3"/><ellipse cx="13" cy="18" rx="4" ry="5" fill="${CREAM}" ${o}/><ellipse cx="27" cy="16" rx="4" ry="5" fill="${CREAM}" ${o}/><ellipse cx="22" cy="27" rx="4" ry="5" fill="${CREAM}" ${o}/>`,
+  g_cocoa: o => `<path d="M20 34V16" stroke="#7a4a2a" stroke-width="3"/><circle cx="20" cy="13" r="9" fill="#8cc63f" ${o}/><circle cx="16" cy="13" r="3" fill="#f0b43a" ${o}/><circle cx="24" cy="16" r="3" fill="#f0b43a" ${o}/><circle cx="22" cy="9" r="3" fill="#f0b43a" ${o}/>`,
+};
 Object.assign(ITEMS, {
+  mic: { name: 'GNN Microphone', icon: 'mic', prices: [5, 5, 5], likes: {}, note: () => 'Chet\'s spare microphone. It is always recording. It recorded you reading this.' },
+  pepperseed: { name: "Flambé's Pepper Seeds", icon: 'g_chile', prices: [5, 5, 5], likes: {}, note: () => 'A twist of foil, slightly singed. Plant them at Earl\'s: they only grow Hummingbird Chiles.' },
+  hotcherry: { name: 'Hot Cherry Pie', icon: 'pie', prices: [60, 55, 55], likes: { mabel: 2, gov: 2, grin: 2 }, note: () => "Mabel's cherry pie with a ribbon of Scorch Sauce. Sweet, then a slow, rising alarm. Everyone wants one." },
   solarpie: { name: 'Solar Pie (To Go)', icon: 'pie', prices: [30, 25, 20], likes: { mabel: 2, gov: 1, grin: 1 }, note: () => "Baked on the sun's doorstep. Still warm. Will be warm forever, probably." },
   cream: { name: 'Crate of Space Cream', icon: 'cream', prices: [45, 30, 20], likes: { mabel: 1 }, note: () => "From Earl's ranch. Mabel pays well for it. Keep it upright." },
 });
@@ -5262,9 +5589,11 @@ function drawPOI(i, q, T) {
   if (i === 5 && !sprOn()) { ctx.rotate(fxOn('spin') ? G.T * 0.15 : 0); ctx.fillStyle = '#9a9a9a'; ctx.fillRect(-14, -4, 12, 8); ctx.strokeRect(-14, -4, 12, 8); ctx.rotate(0.6); ctx.fillRect(2, -5, 13, 9); ctx.strokeRect(2, -5, 13, 9); disc(10, 0, 2, '#f0b43a'); }
   if (i === 6 && !sprOn()) { ctx.fillStyle = '#e4472d'; ctx.fillRect(-9, -4, 18, 12); ctx.strokeRect(-9, -4, 18, 12); ctx.fillStyle = '#b8935a'; poly([[-11, -4], [0, -13], [11, -4]]); ctx.fill(); ctx.stroke(); ctx.fillStyle = CREAM; ctx.fillRect(-3, 2, 6, 6); }
   if (i === 7 && !sprOn()) { const sun = proj(0, 0), a = Math.atan2(c[1] - sun[1], c[0] - sun[0]); ctx.rotate(a); disc(0, 0, 7, CREAM); ctx.stroke(); }
+  if (i === 9 && !sprOn()) { ctx.fillStyle = '#6f6b5f'; poly([[-12, 8], [-9, 1], [8, 0], [12, 8]]); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#e46a9c'; ctx.fillRect(-8, -9, 16, 10); ctx.strokeRect(-8, -9, 16, 10); for (let k = 0; k < 4; k++) { ctx.fillStyle = k % 2 ? INK : CREAM; ctx.fillRect(-8 + k * 4, -9, 4, 3); } }
+  if (i === 10 && !sprOn()) { ctx.fillStyle = '#2d4fae'; ctx.fillRect(-16, -3, 10, 6); ctx.strokeRect(-16, -3, 10, 6); ctx.fillRect(6, -3, 10, 6); ctx.strokeRect(6, -3, 10, 6); ctx.fillStyle = '#2a8c83'; ctx.fillRect(-5, -6, 10, 12); ctx.strokeRect(-5, -6, 10, 12); disc(0, -9, 2, Math.sin(nowS() * 4) > 0 ? '#e4472d' : '#5a1a10'); }
   if (i === 8 && !sprOn()) { ctx.fillStyle = '#e46a9c'; ctx.fillRect(-10, -12, 20, 22); ctx.strokeRect(-10, -12, 20, 22); for (let k = 0; k < 3; k++) { ctx.fillStyle = k % 2 ? CREAM : '#f0b43a'; ctx.fillRect(-8 + k * 6, -6, 4, 7); } ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(10, -6); ctx.lineTo(15, -12); ctx.stroke(); disc(15, -13, 2, '#e4472d'); ctx.fillStyle = '#f0b43a'; ctx.font = '700 7px sans-serif'; ctx.fillText('777', -7, 7); }
   ctx.restore();
-  if (sprOn() && [3, 4, 5, 6, 7, 8].includes(i)) { const cc = [c[0], c[1]], f = { 3: sprPip, 4: sprScorch, 5: sprValiant, 6: sprEarl, 7: sprComet, 8: sprCasino }[i]; sprPush(c[1], g => f(g, cc)); }
+  if (sprOn() && [3, 4, 5, 6, 7, 8, 9, 10].includes(i)) { const cc = [c[0], c[1]], f = { 3: sprPip, 4: sprScorch, 5: sprValiant, 6: sprEarl, 7: sprComet, 8: sprCasino, 9: sprRhonda, 10: sprGNN }[i]; sprPush(c[1], g => f(g, cc)); }
   dockTraffic(i, c, bs * k * 0.8, true, 1);
   if (fxOn('beacons') && Math.sin(t * 3 + i) > 0.3) disc(c[0], c[1] - 16 * bs * k, 2, STN[i].color);
   const lx = c[0] + 18 * bs * k + (k - 1) * 12;
@@ -5297,6 +5626,27 @@ function favorCard(i) {
     <button class="btn" data-act="mission" ${G.mode !== 'docked' ? 'disabled' : ''}>Take it on<small>${rewardText(M.reward)}${M.timed ? ' · on the clock' : ''}</small></button></div>`;
 }
 function rewardText(r) { const b = []; if (r.money) b.push(`+${r.money} cr`); if (r.respect) b.push(`+${r.respect} respect`); if (r.item) b.push(ITEMS[r.item].name); if (r.rel) for (const k in r.rel) if (r.rel[k] > 0) b.push(`${CHAR[k].name} likes it`); return b.join(' · '); }
+// Who's who: every place you've found, who's there, what they want from you, and what in your hold they'll pay or thank you for.
+function whosWhoHtml() {
+  const rows = STN.map((st, i) => {
+    if (!found(i)) return '';
+    const who = st.who, regs = isPoi(i) ? [] : REGULARS[i].filter(r => r.id !== 'board').map(r => r.name.split(',')[0]);
+    const bits = [];
+    for (const M of MISSIONS) { const m = G.missions[M.id];
+      if (M.giver === i && !m && (M.needs || []).every(found) && (!M.pre || (G.missions[M.pre] && G.missions[M.pre].status === 'done'))) bits.push(`<span class="ww-fav">FAVOR WAITING</span> ${M.title}`);
+      else if (m && m.status === 'active' && (M.giver === i || M.targets(m).includes(i))) bits.push(`<span class="ww-go">${M.turnIn === i && M.ready(m) ? 'TURN IN HERE' : M.giver === i ? 'YOUR FAVOR' : 'GO HERE FOR'}</span> ${M.title}`); }
+    const loves = Object.keys(ITEMS).filter(k => (ITEMS[k].likes || {})[who] >= 2 && G.seen && (G.seen['i_' + k] || hasItem(k))).map(k => ITEMS[k].name);
+    const gifts = [...new Set(G.hold.filter(it => (ITEMS[it.id].likes || {})[who] > 0).map(it => it.name))];
+    const best = [...new Set(G.hold.filter(it => { const pr = priceAt(it, i); return pr && MAIN.every(j => priceAt(it, j) <= pr); }).map(it => `${it.name} (${priceAt(it, i)} cr)`))];
+    if (gifts.length) bits.push(`<span class="ww-gift">WOULD LOVE</span> ${gifts.join(', ')} from your hold`);
+    if (best.length) bits.push(`<span class="ww-sell">BEST PRICE</span> ${best.join(', ')}`);
+    if (loves.length && !gifts.length) bits.push(`<span class="ww-dim">LOVES</span> ${loves.slice(0, 4).join(', ')}`);
+    const svc = [st.fuel ? 'fuel' : i === 7 ? 'ice for fuel' : 'no fuel', st.fix ? 'repairs' : i === 7 ? 'free mending' : 'no repairs'].join(' · ');
+    const rel = G.rel[who] || 0, mood = rel >= 2 ? 'a friend' : rel >= 1 ? 'warm' : rel <= -2 ? 'holds a grudge' : rel < 0 ? 'cool' : '';
+    return `<div class="ww${G.at === i ? ' here' : ''}"><span class="mini">${portrait(who)}</span><div><b>${st.name}</b><div class="dim">${CHAR[who].name}${mood ? ` (${mood})` : ''}${regs.length ? ' · ' + regs.join(', ') : ''} · ${svc}</div>${bits.map(b => `<div class="ww-b">${b}</div>`).join('')}</div></div>`;
+  }).join('');
+  return `<h3>WHO'S WHERE</h3><p class="dim" style="margin:0 0 4px">Everywhere you've found, and what they want from you right now.</p>${rows}`;
+}
 function questsHtml() {
   const act = activeMissions(), past = MISSIONS.filter(M => G.missions[M.id] && G.missions[M.id].status !== 'active');
   const row = M => { const m = G.missions[M.id], left = m.by != null ? Math.max(0, m.by - G.T) : null;
@@ -5305,7 +5655,7 @@ function questsHtml() {
   const races = RACES.map(r => `<div class="dim">${r.name}: days ${r.days.join(', ')} at ${STN[r.host].short}</div>`).join('');
   const H = G.heist, heist = !H ? (day() >= 4 ? '<p class="dim">Grin has a proposition for you at the Junkyard.</p>' : '') : `<div class="quest ${H.stage === 'done' ? 'done' : H.stage === 'failed' ? 'failed' : 'active'}"><div class="kicker">THE BIG SCORE · ${H.stage === 'recruit' ? 'PLANNING' : H.stage.toUpperCase()}</div>${['brains', 'distraction', 'inside'].map(r => `<div class="dim">${ROLES[r]}: <b>${crewOf(r) ? crewOf(r).name : 'needed'}</b></div>`).join('')}<div class="dim">Cased the joint: ${H.cased}/2 (once is enough; twice is clever)</div><p>${H.stage === 'recruit' ? (heistReady() ? 'Ready. Go to the Lucky Seven and run the job.' : 'Recruit a crew from your friends, then case the casino.') : H.stage === 'getaway' ? 'Get to the Junkyard before casino security catches up.' : H.stage === 'done' ? `Done. You kept ${H.take} credits.` : 'Caught. Fined, famous, and free.'}</p></div>`;
   return `<section class="quests">${heist ? `<h3 style="margin-top:0">THE BIG SCORE</h3>${heist}` : ''}<h3 ${heist ? '' : 'style="margin-top:0"'}>FAVORS (${act.length}/${MAX_MISSIONS})</h3>${act.length ? act.map(row).join('') : '<p>No favors on the go. Characters will ask when they know you; outposts have their own.</p>'}
-    ${past.length ? `<h3>FINISHED</h3>${past.map(row).join('')}` : ''}<h3>RACE CALENDAR</h3>${races}</section>`;
+    ${whosWhoHtml()}${past.length ? `<h3>FINISHED</h3>${past.map(row).join('')}` : ''}<h3>RACE CALENDAR</h3>${races}</section>`;
 }
 // ---- the map: checkpoints, rival ghosts, quest stars ----
 function drawRaceAndQuests(T) {
@@ -5364,7 +5714,9 @@ function actionsFor(x, i) {   // what you can do with this person, right here in
   if (x.key === 'owner') {
     if (isPoi(i)) {
       const acts = POI_ACTS[i] || [];
-      if (acts.length) h += `<div class="svc">${acts.map((a, k) => `<button class="btn" data-act="poi" data-arg="${k}" ${G.visit['p' + k] || (a.ok && !a.ok()) || lock ? 'disabled' : ''}>${a.label}<small>${G.visit['p' + k] ? 'done this visit' : a.note}</small></button>`).join('')}</div>`;
+      if (i === 10 && !acts.some(a => a.ok())) h += `<p class="note">Chet flips through your logbook. "Nothing I can run. Go do something newsworthy. Rescue a pirate. Find a hat. Rob a casino. I didn't say that."</p>`;
+      if (acts.length) h += `<div class="svc">${acts.map((a, k) => a.hide && a.hide() ? '' : `<button class="btn" data-act="poi" data-arg="${k}" ${G.visit['p' + k] || (a.ok && !a.ok()) || lock ? 'disabled' : ''}>${a.label}<small>${G.visit['p' + k] ? 'done this visit' : a.note}</small></button>`).join('')}</div>`;
+      if (i === 6) h += gardenHtml(lock);
     } else {
       const u = UPG[i], so = SOCIAL[i];
       h += `<div class="svc"><button class="btn" data-act="social" ${G.visit.social || !so.ok() || lock ? 'disabled' : ''}>${so.label}<small>${G.visit.social ? 'done this visit' : so.note}</small></button>
@@ -5464,6 +5816,10 @@ function updateBubbles() {
   const w = el.offsetWidth || 340, h = el.offsetHeight || 200;
   const left = clamp(BUB.min ? ax : ax - 13, 16, mapW - w - 16), top = BUB.min ? ay : ay - 11;   // 13/11 = bubble border + padding
   el.style.left = left + 'px'; el.style.top = top + 'px';
+  if (!BUB.min) {   // a tall card (Earl's garden, a long favor) scrolls rather than running under the bottom HUD
+    const hb = document.getElementById('hudBot'), floor = hb && hb.getBoundingClientRect().top > 0 ? hb.getBoundingClientRect().top - 10 : innerHeight - 16;
+    el.style.maxHeight = Math.max(180, floor - Math.max(top, hudBottom() + 60)) + 'px'; el.style.overflowY = 'auto';
+  }
   if (el.style.setProperty) el.style.setProperty('--tx', clamp(c[0] - left - 9, 12, w - 30) + 'px');
   const sy0 = top - cam.off;   // where the bubble would start with no nudge; slide the view so all of it fits
   // Only when the camera is on the dock or the whole system, and only a little: while you pan or follow the ship,
@@ -5685,7 +6041,7 @@ function loadGame() {
   const d = readSave(); if (!d) return false;
   world = d.world; G = d.G; if (d.rig) RIG = d.rig;
   if (G.rel.vance == null) G.rel.vance = G.flags.bigScore ? -3 : G.flags.heistCaught ? -2 : 0;   // older saves
-  G.mode = 'docked'; G.ship = null; G.countdown = 0;
+  G.mode = 'docked'; G.ship = null; G.countdown = 0; G.fuel = Math.min(G.fuel, tankMax());   // saves from the tank-carryover bug
   lastDay = day(); lastMoney = lastResp = lastLanes = null;
   hideModal(); renderPanel(); renderHud(); updateLive();
   return true;
@@ -5871,7 +6227,7 @@ document.addEventListener('click', e => {
 // Skippable at any point; replay any time from the console's 'how to play' button.
 const COACH_STEPS = [
   { id: 'goal', at: () => document.querySelector('.tb-points'), next: 'Show me the ropes',
-    text: () => `Welcome to the outer orbits, hon. Here's the deal: you've got <b>12 days</b> to out-haul Dusty Valentine and win <b>Trucker of the Year</b>. That purse is the only way I keep this diner out of Velvet Vance's hands. No pressure.<p>Your <b>season points</b> are up here. Credits and respect both count. Most points on day 12 takes the trophy.</p>` },
+    text: () => `Welcome to the outer orbits, hon. Here's the deal: you've got <b>${CONFIG.seasonDays} days</b> to out-haul Dusty Valentine and win <b>Trucker of the Year</b>. That purse is the only way I keep this diner out of Velvet Vance's hands. No pressure.<p>Your <b>season points</b> are up here. Credits and respect both count. Most points on day ${CONFIG.seasonDays} takes the trophy.</p>` },
   { id: 'job', at: () => coachFold('jobs'), done: () => !!G.cargo,
     text: () => `First, a job. Everything on the board pays <b>credits</b> and has a <b>deadline</b>. Pick one and hit <b>Take it</b>.`, wait: 'take a job to carry on' },
   { id: 'lanes', at: () => coachFold('nav'), done: () => !!G.sel && !G.search, next: 'Got it',
@@ -5976,7 +6332,7 @@ cv.addEventListener('mousemove', e => { SPOT.x = e.clientX; SPOT.y = e.clientY; 
 cv.addEventListener('mouseleave', () => { SPOT.on = false; TGT.hov = -1;  const el = document.getElementById('maptip'); if (el) el.className = ''; });
 cv.addEventListener('wheel', e => {   // zoom toward the cursor: the spot under the pointer stays put while everything else scales around it
   e.preventDefault();
-  if (cam.mode === 'ship' || cam.mode === 'dock') { cam.zoomMul = clamp(cam.zoomMul * Math.exp(-e.deltaY * 0.0015), 0.35, zMulMax()); return; }   // following a target: scrolling zooms in and out on it and stays locked on
+  if (cam.mode === 'ship' || cam.mode === 'dock') { if (cam.auto) { cam.zoomMul = cam.zoom / (cam.zFit * 3); cam.auto = null; } cam.zoomMul = clamp(cam.zoomMul * Math.exp(-e.deltaY * 0.0015), 0.35, zMulMax()); return; }   // following a target: scrolling zooms in and out on it and stays locked on
   if (cam.mode !== 'free') { cam.zoomMul = cam.zoom / cam.zFit; cam.free = [cam.fx, cam.fy]; cam.mode = 'free'; try { renderHud(); updateLive(); } catch (err) { } }
   if (LAB_ON && SPR.zsteps) {   // zoom in fixed steps: each notch lands on a set level, so pixel sizes change in clean jumps
     const L = [0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8, 12]; SPR.wacc = (SPR.wacc || 0) + e.deltaY; if (Math.abs(SPR.wacc) < 40) return;
